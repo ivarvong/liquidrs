@@ -1,0 +1,1596 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "doc"
+    ],
+    "doc": "implementers/partials.md"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_basic",
+      "template": "{% render 'snippet' %}",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "hello from snippet"
+      },
+      "expected": "hello from snippet",
+      "complexity": 200,
+      "hint": "The render tag includes a partial template. The partial name must be a\nstring literal (not a variable). This is the recommended way to include\npartials in modern Liquid.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_with_parameter",
+      "template": "{% render 'greeting', name: 'World' %}",
+      "filesystem": {
+        "__keys__": [
+          "greeting"
+        ],
+        "greeting": "Hello {{ name }}!"
+      },
+      "expected": "Hello World!",
+      "complexity": 200,
+      "hint": "Parameters are passed to the partial as local variables. The partial\ncan access 'name' but nothing else from the outer scope.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_with_multiple_parameters",
+      "template": "{% render 'card', title: 'Product', price: 99, active: true %}",
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "{{ title }}: ${{ price }} ({{ active }})"
+      },
+      "expected": "Product: $99 (true)",
+      "complexity": 200,
+      "hint": "Multiple parameters can be passed, separated by commas.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_with_variable_expression",
+      "template": "{% assign count = items | size %}{% render 'show', value: count %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "show"
+        ],
+        "show": "Count: {{ value }}"
+      },
+      "expected": "Count: 3",
+      "complexity": 200,
+      "hint": "Parameter values can be variable expressions. Use assign first if you need\nto apply filters, then pass the result. Direct filter expressions in render\narguments may not be evaluated (implementation-dependent).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_isolated_from_outer_variables",
+      "template": "{% assign outer = 'visible' %}{% render 'snippet' %}",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "[{{ outer }}]"
+      },
+      "expected": "[]",
+      "complexity": 200,
+      "hint": "Variables assigned outside are NOT visible inside a rendered partial.\nThis is the key difference from include - render creates an isolated scope.\nThe partial cannot \"see\" outer variables unless explicitly passed.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_does_not_leak_variables",
+      "template": "{% render 'snippet' %}[{{ inner }}]",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "{% assign inner = 'leaked' %}"
+      },
+      "expected": "[]",
+      "complexity": 100,
+      "hint": "Variables assigned inside a rendered partial are NOT visible outside.\nThe partial's scope is completely isolated - assignments don't leak.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_explicit_passing_required",
+      "template": "{% assign product = 'Widget' %}{% render 'show', item: product %}",
+      "filesystem": {
+        "__keys__": [
+          "show"
+        ],
+        "show": "Item: {{ item }}"
+      },
+      "expected": "Item: Widget",
+      "complexity": 200,
+      "hint": "To pass data to a rendered partial, you must explicitly pass it as a\nparameter. Here 'product' is passed as 'item' to the partial.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_with_binds_to_partial_name",
+      "template": "{% render 'product' with featured %}",
+      "environment": {
+        "__keys__": [
+          "featured"
+        ],
+        "featured": "Widget"
+      },
+      "filesystem": {
+        "__keys__": [
+          "product"
+        ],
+        "product": "Product: {{ product }}"
+      },
+      "expected": "Product: Widget",
+      "complexity": 200,
+      "hint": "The 'with' variant binds a value to a variable named after the partial.\n{% render 'product' with x %} makes 'product' available inside the partial.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_with_alias",
+      "template": "{% render 'card' with featured as item %}",
+      "environment": {
+        "__keys__": [
+          "featured"
+        ],
+        "featured": "Widget"
+      },
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "Card: {{ item }}"
+      },
+      "expected": "Card: Widget",
+      "complexity": 200,
+      "hint": "The 'as' keyword provides an alias - the value is bound to 'item'\ninstead of the partial name.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_with_and_parameters",
+      "template": "{% render 'card' with featured as item, price: 99 %}",
+      "environment": {
+        "__keys__": [
+          "featured"
+        ],
+        "featured": "Widget"
+      },
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "{{ item }}: ${{ price }}"
+      },
+      "expected": "Widget: $99",
+      "complexity": 200,
+      "hint": "'with' can be combined with additional parameters.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_iterates",
+      "template": "{% render 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "[{{ item }}]"
+      },
+      "expected": "[a][b][c]",
+      "complexity": 200,
+      "hint": "The 'for' variant iterates over a collection, rendering the partial\nonce per element. Each element is bound to a variable named after the partial.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_with_alias",
+      "template": "{% render 'card' for products as product %}",
+      "environment": {
+        "__keys__": [
+          "products"
+        ],
+        "products": [
+          "Widget",
+          "Gadget"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "[{{ product }}]"
+      },
+      "expected": "[Widget][Gadget]",
+      "complexity": 200,
+      "hint": "The 'as' keyword provides an alias for the iteration variable.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_provides_forloop",
+      "template": "{% render 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ forloop.index }}"
+      },
+      "expected": "123",
+      "complexity": 200,
+      "hint": "IMPORTANT: render with 'for' provides a forloop object inside the partial.\nThis is different from include, which does NOT provide forloop.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_forloop_first_last",
+      "template": "{% render 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{% if forloop.first %}[{% endif %}{{ item }}{% if forloop.last %}]{% endif %}"
+      },
+      "expected": "[abc]",
+      "complexity": 200,
+      "hint": "forloop.first and forloop.last work as expected in render for.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_forloop_index0",
+      "template": "{% render 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ forloop.index0 }}"
+      },
+      "expected": "012",
+      "complexity": 200,
+      "hint": "forloop.index0 provides 0-based index in render for.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_forloop_length",
+      "template": "{% render 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ forloop.length }}"
+      },
+      "expected": "333",
+      "complexity": 200,
+      "hint": "forloop.length is available and constant throughout iteration.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_forloop_rindex",
+      "template": "{% render 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ forloop.rindex }}"
+      },
+      "expected": "321",
+      "complexity": 200,
+      "hint": "forloop.rindex counts down from the end (1-based).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_with_parameters",
+      "template": "{% render 'item' for items, prefix: '>' %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ prefix }}{{ item }}"
+      },
+      "expected": ">a>b",
+      "complexity": 200,
+      "hint": "Additional parameters can be passed alongside 'for' iteration.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_empty_array",
+      "template": "[{% render 'item' for items %}]",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ item }}"
+      },
+      "expected": "[]",
+      "complexity": 200,
+      "hint": "When iterating over an empty array, the partial is never rendered.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_fresh_scope_each_iteration",
+      "template": "{% render 'counter' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "counter"
+        ],
+        "counter": "{% assign x = counter %}{{ x }}"
+      },
+      "expected": "abc",
+      "complexity": 200,
+      "hint": "Each iteration of render for gets a fresh isolated scope.\nVariables assigned in one iteration don't persist to the next.\nNote: without 'as', the variable is named after the partial ('counter').\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_contains_break",
+      "template": "{% for i in (1..3) %}{{ i }}{% render 'break_partial' %}{{ i }}{% endfor %}",
+      "filesystem": {
+        "__keys__": [
+          "break_partial"
+        ],
+        "break_partial": "{% break %}"
+      },
+      "expected": "112233",
+      "complexity": 210,
+      "hint": "CRITICAL: A break inside a rendered partial does NOT affect the outer loop.\nThe break is contained within the partial's isolated context. All three\niterations complete normally.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_contains_continue",
+      "template": "{% for i in (1..3) %}{{ i }}{% render 'continue_partial' %}{{ i }}{% endfor %}",
+      "filesystem": {
+        "__keys__": [
+          "continue_partial"
+        ],
+        "continue_partial": "{% continue %}"
+      },
+      "expected": "112233",
+      "complexity": 210,
+      "hint": "Similarly, continue inside a rendered partial has no effect on outer loops.\nThe interrupt is discarded when the partial returns.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_break_in_partial_for_loop",
+      "template": "{% render 'loop' %}",
+      "filesystem": {
+        "__keys__": [
+          "loop"
+        ],
+        "loop": "{% for i in (1..5) %}{% if i == 3 %}{% break %}{% endif %}{{ i }}{% endfor %}"
+      },
+      "expected": "12",
+      "complexity": 210,
+      "hint": "break works normally WITHIN a for loop inside the partial itself.\nIt just doesn't escape the partial boundary.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_isolates_increment",
+      "template": "{% increment x %}{% increment x %}{% render 'incr' %}{% increment x %}",
+      "filesystem": {
+        "__keys__": [
+          "incr"
+        ],
+        "incr": "{% increment x %}"
+      },
+      "expected": "0102",
+      "complexity": 210,
+      "hint": "increment/decrement counters are isolated in render. The outer context\nhas its own counter (0, 1, 2) and the partial has its own (starts at 0).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_isolates_decrement",
+      "template": "{% decrement x %}{% decrement x %}{% render 'decr' %}{% decrement x %}",
+      "filesystem": {
+        "__keys__": [
+          "decr"
+        ],
+        "decr": "{% decrement x %}"
+      },
+      "expected": "-1-2-1-3",
+      "complexity": 210,
+      "hint": "decrement counters are also isolated. The partial's counter is independent.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_counter_resets_each_call",
+      "template": "{% render 'incr' %}{% render 'incr' %}{% render 'incr' %}",
+      "filesystem": {
+        "__keys__": [
+          "incr"
+        ],
+        "incr": "{% increment x %}"
+      },
+      "expected": "000",
+      "complexity": 210,
+      "hint": "Each render call gets a fresh counter state. The counter doesn't persist\nbetween render calls.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_basic",
+      "template": "{% include 'snippet' %}",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "hello from snippet"
+      },
+      "expected": "hello from snippet",
+      "complexity": 200,
+      "hint": "The include tag is the older, deprecated way to include partials.\nBasic usage looks similar to render.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_with_parameter",
+      "template": "{% include 'greeting', name: 'World' %}",
+      "filesystem": {
+        "__keys__": [
+          "greeting"
+        ],
+        "greeting": "Hello {{ name }}!"
+      },
+      "expected": "Hello World!",
+      "complexity": 200,
+      "hint": "Parameters work similarly to render.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_sees_outer_variables",
+      "template": "{% assign outer = 'visible' %}{% include 'snippet' %}",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "[{{ outer }}]"
+      },
+      "expected": "[visible]",
+      "complexity": 200,
+      "hint": "CRITICAL DIFFERENCE: Variables assigned outside ARE visible inside an\nincluded partial. This is the \"leaky\" behavior that makes include problematic.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_leaks_variables",
+      "template": "{% include 'snippet' %}[{{ inner }}]",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "{% assign inner = 'leaked' %}"
+      },
+      "expected": "[leaked]",
+      "complexity": 200,
+      "hint": "Variables assigned inside an included partial ARE visible outside.\nThis side-effect behavior is why include is deprecated.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_auto_binds_by_name",
+      "template": "{% assign product = 'Widget' %}{% include 'product' %}",
+      "filesystem": {
+        "__keys__": [
+          "product"
+        ],
+        "product": "Product: {{ product }}"
+      },
+      "expected": "Product: Widget",
+      "complexity": 200,
+      "hint": "include has automatic variable binding: if a variable exists with the\nsame name as the partial, it's automatically bound. This is implicit\nand can lead to confusing behavior.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_overwrites_outer_variable",
+      "template": "{% assign x = 'outer' %}{% include 'snippet' %}{{ x }}",
+      "filesystem": {
+        "__keys__": [
+          "snippet"
+        ],
+        "snippet": "{% assign x = 'inner' %}"
+      },
+      "expected": "inner",
+      "complexity": 200,
+      "hint": "Because scope is shared, assignments in partials can overwrite outer\nvariables. This is a dangerous side effect of include.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_dynamic_name_variable",
+      "template": "{% assign template_name = 'greeting' %}{% include template_name %}",
+      "filesystem": {
+        "__keys__": [
+          "greeting"
+        ],
+        "greeting": "Hello!"
+      },
+      "expected": "Hello!",
+      "complexity": 200,
+      "hint": "include allows dynamic template names via variables. This is powerful\nbut makes static analysis impossible - you can't know at parse time\nwhich template will be included.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_dynamic_name_from_object",
+      "template": "{% include item.template %}",
+      "environment": {
+        "__keys__": [
+          "item"
+        ],
+        "item": {
+          "__keys__": [
+            "template"
+          ],
+          "template": "card"
+        }
+      },
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "Card content"
+      },
+      "expected": "Card content",
+      "complexity": 200,
+      "hint": "The template name can come from an object property.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_with_binds_to_partial_name",
+      "template": "{% include 'product' with featured %}",
+      "environment": {
+        "__keys__": [
+          "featured"
+        ],
+        "featured": "Widget"
+      },
+      "filesystem": {
+        "__keys__": [
+          "product"
+        ],
+        "product": "Product: {{ product }}"
+      },
+      "expected": "Product: Widget",
+      "complexity": 200,
+      "hint": "The 'with' variant works similarly to render, binding the value to\na variable named after the partial.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_with_alias",
+      "template": "{% include 'card' with featured as item %}",
+      "environment": {
+        "__keys__": [
+          "featured"
+        ],
+        "featured": "Widget"
+      },
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "Card: {{ item }}"
+      },
+      "expected": "Card: Widget",
+      "complexity": 200,
+      "hint": "The 'as' keyword provides an alias in include as well.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_for_iterates",
+      "template": "{% include 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "[{{ item }}]"
+      },
+      "expected": "[a][b][c]",
+      "complexity": 200,
+      "hint": "The 'for' variant iterates over a collection in include.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_for_no_forloop",
+      "template": "{% include 'item' for items %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "[{{ forloop.index }}]"
+      },
+      "expected": "[][][]",
+      "complexity": 200,
+      "hint": "IMPORTANT DIFFERENCE: include with 'for' does NOT provide a forloop object.\nforloop.index is nil (outputs empty). This is different from render.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_for_shared_scope",
+      "template": "{% include 'counter' for items %}{{ count }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "counter"
+        ],
+        "counter": "{% assign count = count | default: 0 | plus: 1 %}"
+      },
+      "expected": "3",
+      "complexity": 200,
+      "hint": "include for shares scope across iterations. Variables persist and\naccumulate, unlike render for which resets each iteration.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_propagates_break",
+      "template": "{% for i in (1..3) %}{{ i }}{% include 'break_partial' %}{{ i }}{% endfor %}",
+      "filesystem": {
+        "__keys__": [
+          "break_partial"
+        ],
+        "break_partial": "{% break %}"
+      },
+      "expected": "1",
+      "complexity": 210,
+      "hint": "CRITICAL DIFFERENCE: A break inside an included partial DOES affect\nthe outer loop. The break propagates up, exiting the caller's loop.\nOnly \"1\" is output before the loop exits.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_propagates_continue",
+      "template": "{% for i in (1..3) %}{{ i }}{% include 'continue_partial' %}{{ i }}{% endfor %}",
+      "filesystem": {
+        "__keys__": [
+          "continue_partial"
+        ],
+        "continue_partial": "{% continue %}"
+      },
+      "expected": "123",
+      "complexity": 210,
+      "hint": "continue also propagates, skipping the rest of each outer iteration.\nThe second {{ i }} is never reached in any iteration.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_break_exits_innermost_for_loop",
+      "template": "{% for i in (1..3) %}{% for j in (1..3) %}{% include 'breaker' %}{{ i }}{{ j }}{% endfor %}{% endfor %}",
+      "filesystem": {
+        "__keys__": [
+          "breaker"
+        ],
+        "breaker": "{% if j == 2 %}{% break %}{% endif %}"
+      },
+      "expected": "112131",
+      "complexity": 210,
+      "hint": "break from include exits the INNERMOST for loop of the caller.\nFor each i (1,2,3), the inner j loop breaks when j==2, outputting only j==1.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_shares_increment",
+      "template": "{% increment x %}{% increment x %}{% include 'incr' %}",
+      "filesystem": {
+        "__keys__": [
+          "incr"
+        ],
+        "incr": "{% increment x %}"
+      },
+      "expected": "012",
+      "complexity": 210,
+      "hint": "increment/decrement counters are SHARED with include. The partial\ncontinues the counter from 2, outputting 2.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_shares_decrement",
+      "template": "{% decrement x %}{% decrement x %}{% include 'decr' %}",
+      "filesystem": {
+        "__keys__": [
+          "decr"
+        ],
+        "decr": "{% decrement x %}"
+      },
+      "expected": "-1-2-3",
+      "complexity": 210,
+      "hint": "decrement counters are also shared. The partial continues from -3.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "errors",
+        "render_errors",
+        "required_features",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_prohibits_include",
+      "template": "{% render 'outer' %}",
+      "filesystem": {
+        "__keys__": [
+          "outer",
+          "inner"
+        ],
+        "outer": "{% include 'inner' %}",
+        "inner": "should not render"
+      },
+      "errors": {
+        "__keys__": [
+          "output"
+        ],
+        "output": [
+          "include usage is not allowed in this context"
+        ]
+      },
+      "render_errors": true,
+      "required_features": [
+        "inline_errors"
+      ],
+      "complexity": 220,
+      "hint": "Using include inside a rendered partial is an ERROR. This prevents\nthe scope isolation of render from being bypassed.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "errors",
+        "render_errors",
+        "required_features",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_prohibits_include_nested",
+      "template": "{% render 'level1' %}",
+      "filesystem": {
+        "__keys__": [
+          "level1",
+          "level2",
+          "inner"
+        ],
+        "level1": "{% render 'level2' %}",
+        "level2": "{% include 'inner' %}",
+        "inner": "should not render"
+      },
+      "errors": {
+        "__keys__": [
+          "output"
+        ],
+        "output": [
+          "include usage is not allowed in this context"
+        ]
+      },
+      "render_errors": true,
+      "required_features": [
+        "inline_errors"
+      ],
+      "complexity": 220,
+      "hint": "The include prohibition applies transitively. Even deeply nested\nrender calls cannot use include.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_allows_nested_render",
+      "template": "{% render 'outer' %}",
+      "filesystem": {
+        "__keys__": [
+          "outer",
+          "inner"
+        ],
+        "outer": "{% render 'inner' %}",
+        "inner": "nested render works"
+      },
+      "expected": "nested render works",
+      "complexity": 220,
+      "hint": "render CAN nest other render calls - only include is prohibited.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_parameter_evaluated_in_outer_context",
+      "template": "{% assign x = 'outer' %}{% render 'show', value: x %}",
+      "filesystem": {
+        "__keys__": [
+          "show"
+        ],
+        "show": "{% assign x = 'inner' %}{{ value }}"
+      },
+      "expected": "outer",
+      "complexity": 300,
+      "hint": "Parameter expressions are evaluated in the OUTER context before the\npartial runs. Even though the partial reassigns x, the parameter\nwas already evaluated to 'outer'.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_nil_value_with",
+      "template": "{% render 'product' with missing %}",
+      "filesystem": {
+        "__keys__": [
+          "product"
+        ],
+        "product": "[{{ product }}]"
+      },
+      "expected": "[]",
+      "complexity": 300,
+      "hint": "When 'with' passes nil/undefined, the variable is nil inside the partial.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_nested_both_share_scope",
+      "template": "{% assign x = 1 %}{% include 'outer' %}{{ x }}",
+      "filesystem": {
+        "__keys__": [
+          "outer",
+          "inner"
+        ],
+        "outer": "{% assign x = 2 %}{% include 'inner' %}",
+        "inner": "{% assign x = 3 %}"
+      },
+      "expected": "3",
+      "complexity": 300,
+      "hint": "Nested includes all share the same scope. Each can see and modify\nthe same variables.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_with_objects",
+      "template": "{% render 'card' for products as product %}",
+      "environment": {
+        "__keys__": [
+          "products"
+        ],
+        "products": [
+          {
+            "__keys__": [
+              "name",
+              "price"
+            ],
+            "name": "Widget",
+            "price": 10
+          },
+          {
+            "__keys__": [
+              "name",
+              "price"
+            ],
+            "name": "Gadget",
+            "price": 20
+          }
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "card"
+        ],
+        "card": "{{ product.name }}:${{ product.price }} "
+      },
+      "expected": "Widget:$10 Gadget:$20 ",
+      "complexity": 300,
+      "hint": "render for works with arrays of objects. Property access works as expected.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_modify_environment_object",
+      "template": "{% include 'modifier' %}{{ user.name }}",
+      "environment": {
+        "__keys__": [
+          "user"
+        ],
+        "user": {
+          "__keys__": [
+            "name"
+          ],
+          "name": "Alice"
+        }
+      },
+      "filesystem": {
+        "__keys__": [
+          "modifier"
+        ],
+        "modifier": "{% assign user = nil %}"
+      },
+      "expected": "",
+      "complexity": 300,
+      "hint": "include can even overwrite environment variables due to shared scope.\nThis demonstrates why include is dangerous.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_cannot_modify_environment",
+      "template": "{% render 'modifier' %}{{ user.name }}",
+      "environment": {
+        "__keys__": [
+          "user"
+        ],
+        "user": {
+          "__keys__": [
+            "name"
+          ],
+          "name": "Alice"
+        }
+      },
+      "filesystem": {
+        "__keys__": [
+          "modifier"
+        ],
+        "modifier": "{% assign user = nil %}"
+      },
+      "expected": "Alice",
+      "complexity": 100,
+      "hint": "render cannot affect the outer environment - isolation is complete.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "errors",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_static_name_only",
+      "template": "{% assign name = 'snippet' %}{% render name %}",
+      "filesystem": {
+        "__keys__": [
+          "snippet",
+          "name"
+        ],
+        "snippet": "hello",
+        "name": "wrong"
+      },
+      "errors": {
+        "__keys__": [
+          "parse_error"
+        ],
+        "parse_error": [
+          "syntax error",
+          "Template name must be a quoted string"
+        ]
+      },
+      "complexity": 300,
+      "hint": "render requires a STRING LITERAL for the partial name. Using a variable\nis a syntax error. This enables static analysis of templates.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_for_non_iterable_nil",
+      "template": "[{% render 'item' for missing %}]",
+      "filesystem": {
+        "__keys__": [
+          "item"
+        ],
+        "item": "{{ item }}"
+      },
+      "expected": "[]",
+      "complexity": 100,
+      "hint": "When the collection is nil/undefined, no iterations occur.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "filesystem",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_for_propagates_break_to_outer",
+      "template": "{% for outer in (1..2) %}{% include 'iterator' for items as item %}{{ outer }}{% endfor %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "filesystem": {
+        "__keys__": [
+          "iterator"
+        ],
+        "iterator": "{% if item == 'b' %}{% break %}{% endif %}{{ item }}"
+      },
+      "expected": "a",
+      "complexity": 300,
+      "hint": "break inside include for propagates to the OUTER for loop, not just\nthe include's implicit loop. This is consistent with include's\ninterrupt propagation behavior.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "render_errors",
+        "required_features",
+        "errors",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_infinite_recursion",
+      "template": "{% render 'recursive' %}",
+      "filesystem": {
+        "__keys__": [
+          "recursive"
+        ],
+        "recursive": "{% render 'recursive' %}"
+      },
+      "render_errors": true,
+      "required_features": [
+        "inline_errors"
+      ],
+      "errors": {
+        "__keys__": [
+          "output"
+        ],
+        "output": [
+          "nesting too deep"
+        ]
+      },
+      "complexity": 300,
+      "hint": "A template that renders itself infinitely must be caught and produce\na \"nesting too deep\" error. Implementations should track render depth\nand fail when it exceeds a limit (typically 100).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "render_errors",
+        "required_features",
+        "errors",
+        "complexity",
+        "hint"
+      ],
+      "name": "include_infinite_recursion",
+      "template": "{% include 'recursive' %}",
+      "filesystem": {
+        "__keys__": [
+          "recursive"
+        ],
+        "recursive": "{% include 'recursive' %}"
+      },
+      "render_errors": true,
+      "required_features": [
+        "inline_errors"
+      ],
+      "errors": {
+        "__keys__": [
+          "output"
+        ],
+        "output": [
+          "nesting too deep"
+        ]
+      },
+      "complexity": 300,
+      "hint": "A template that includes itself infinitely must be caught and produce\na \"nesting too deep\" error. Same depth limiting as render.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "render_errors",
+        "required_features",
+        "errors",
+        "complexity",
+        "hint"
+      ],
+      "name": "render_mutual_recursion",
+      "template": "{% render 'a' %}",
+      "filesystem": {
+        "__keys__": [
+          "a",
+          "b"
+        ],
+        "a": "{% render 'b' %}",
+        "b": "{% render 'a' %}"
+      },
+      "render_errors": true,
+      "required_features": [
+        "inline_errors"
+      ],
+      "errors": {
+        "__keys__": [
+          "output"
+        ],
+        "output": [
+          "nesting too deep"
+        ]
+      },
+      "complexity": 300,
+      "hint": "Mutual recursion (a renders b, b renders a) must also be caught.\nThe depth limit applies to total nesting, not just self-recursion."
+    }
+  ]
+}

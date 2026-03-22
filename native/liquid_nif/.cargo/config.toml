@@ -1,0 +1,8 @@
+# Required for Rustler NIFs on macOS. The BEAM VM provides NIF symbols at
+# runtime via dynamic linking, so the linker must allow undefined symbols
+# during the crate build. This flag is ignored on non-macOS targets.
+[target.'cfg(target_os = "macos")']
+rustflags = [
+    "-C", "link-arg=-undefined",
+    "-C", "link-arg=dynamic_lookup",
+]

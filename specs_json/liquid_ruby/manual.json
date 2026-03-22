@@ -1,0 +1,950 @@
+[
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name"
+    ],
+    "template": "{%- assign min_aspect_ratio = 2.0 -%}{{ min_aspect_ratio }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "2.0",
+    "name": "Float serialization with zero in decimal place"
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name"
+    ],
+    "template": "{%- assign min_aspect_ratio = 0.000000000000000000000000001 -%}{{ min_aspect_ratio }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "1.0e-27",
+    "name": "Float serialization with very long float"
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name"
+    ],
+    "template": "{%- assign min_aspect_ratio = 2.1 -%}{{ min_aspect_ratio }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "2.1",
+    "name": "Float serialization with non-zero in decimal place"
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "name",
+      "filesystem",
+      "render_errors",
+      "required_features",
+      "errors"
+    ],
+    "template": "{% include 'locale_variables' echo1: 'test123' %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "name": "Rendering include tag with variables and file does not exist",
+    "filesystem": {
+      "__keys__": [
+
+      ]
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors",
+      "shopify_error_format"
+    ],
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": [
+        "Could not find asset locale_variables"
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "name",
+      "filesystem",
+      "render_errors",
+      "required_features",
+      "errors"
+    ],
+    "template": "{% include 'foo.liquid' %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "name": "Rendering include tag with file does not exist does not repeat .liquid extension",
+    "filesystem": {
+      "__keys__": [
+
+      ]
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors",
+      "shopify_error_format"
+    ],
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": [
+        "Could not find asset foo.liquid"
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "filesystem",
+      "render_errors",
+      "required_features",
+      "errors"
+    ],
+    "name": "Rendering include asset not found error from snippet",
+    "template": "{% include 'foo' %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "filesystem": {
+      "__keys__": [
+        "foo"
+      ],
+      "foo": "{% include 'bar' %}"
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors",
+      "shopify_error_format"
+    ],
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": [
+        "Could not find asset bar"
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name",
+      "issue"
+    ],
+    "template": "{% for i in (1..1) %}{{ x }} {% assign x = 2 %}{{ x }}{% endfor %}",
+    "environment": {
+      "__keys__": [
+        "x"
+      ],
+      "x": 1
+    },
+    "expected": "1 2",
+    "name": "Find variable before assign in subscope",
+    "issue": "https://github.com/Shopify/liquid-wasm/issues/477"
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name",
+      "issue"
+    ],
+    "template": "{{ foo }}{% increment foo %} {{ foo }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "0 1",
+    "name": "Find variable before initialization through increment",
+    "issue": "https://github.com/Shopify/liquid-wasm/issues/477"
+  },
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name",
+      "issue"
+    ],
+    "template": "{{ foo }}{% decrement foo %} {{ foo }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "-1 -1",
+    "name": "Find variable before initialization through decrement",
+    "issue": "https://github.com/Shopify/liquid-wasm/issues/477"
+  },
+  {
+    "__keys__": [
+      "name",
+      "environment",
+      "template",
+      "filesystem",
+      "errors",
+      "render_errors",
+      "required_features",
+      "hint"
+    ],
+    "name": "Liquid error in snippet",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "template": "start,{% render 'part' %},end",
+    "filesystem": {
+      "__keys__": [
+        "part"
+      ],
+      "part": "before\n{{ \"input\" | truncate: 1.5 | default: \"unused\" }}\nafter"
+    },
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": [
+        "start,before",
+        "invalid integer",
+        "after,end"
+      ]
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "hint": "Tests inline error rendering in a partial. The error occurs on line 2\nof the partial (truncate filter with float argument). Output should\ncontain: \"start,before\", \"invalid integer\" error, and \"after,end\".\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "filesystem"
+    ],
+    "name": "Comparing float greater or equal than integer",
+    "template": "{% if 1.5 >= 1 %}YES{% endif %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "YES",
+    "filesystem": {
+      "__keys__": [
+
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "filesystem"
+    ],
+    "name": "For loop with limit that is an undefined variable",
+    "template": "{% for item in array limit:a %}NO{% endfor %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "filesystem": {
+      "__keys__": [
+
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "filesystem"
+    ],
+    "name": "For loop with offset that is an undefined variable",
+    "template": "{% for item in array offset:a %}NO{% endfor %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "filesystem": {
+      "__keys__": [
+
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "filesystem"
+    ],
+    "name": "Comparing undefined variables in if statement",
+    "template": "{% if a <= b %}NO{% endif %}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "filesystem": {
+      "__keys__": [
+
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected"
+    ],
+    "name": "Lookup first on hash",
+    "template": "{{ my_hash.first }}",
+    "environment": {
+      "__keys__": [
+        "my_hash"
+      ],
+      "my_hash": {
+        "__keys__": [
+          "hello",
+          "foo"
+        ],
+        "hello": "world",
+        "foo": "bar"
+      }
+    },
+    "expected": "helloworld"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected"
+    ],
+    "name": "Lookup first on hash gives priority to existing key",
+    "template": "{{ my_hash.first }}",
+    "environment": {
+      "__keys__": [
+        "my_hash"
+      ],
+      "my_hash": {
+        "__keys__": [
+          "hello",
+          "foo",
+          "first"
+        ],
+        "hello": "world",
+        "foo": "bar",
+        "first": "priority"
+      }
+    },
+    "expected": "priority"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected"
+    ],
+    "name": "Lookup last on hash returns none",
+    "template": "{{ my_hash.last }}",
+    "environment": {
+      "__keys__": [
+        "my_hash"
+      ],
+      "my_hash": {
+        "__keys__": [
+          "hello",
+          "foo"
+        ],
+        "hello": "world",
+        "foo": "bar"
+      }
+    },
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Lookup first on range",
+    "template": "{% assign my_range = (3..5) %}{{ my_range.first }}",
+    "expected": "3"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected"
+    ],
+    "name": "Lookup last on range",
+    "template": "{% assign my_range = (3..5) %}{{ my_range.last }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "5"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected"
+    ],
+    "name": "Range bound lax int string parsing",
+    "template": "{{ (2..end) }}",
+    "environment": {
+      "__keys__": [
+        "end"
+      ],
+      "end": "6b"
+    },
+    "expected": "2..6"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "required_features",
+      "errors"
+    ],
+    "name": "Range bound dynamic type check rejects float",
+    "template": "{{ (1..end) }}",
+    "environment": {
+      "__keys__": [
+        "end"
+      ],
+      "end": 2.5
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": [
+        "invalid integer"
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Tablerow renders empty string when lookup returns nil",
+    "template": "{% tablerow a in b %}{% endtablerow %}",
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Tablerow renders single column when lookup is a string and limit is less than 1",
+    "template": "{% tablerow a in 'abc' limit: 0 %}{{ a }}{% endtablerow %}",
+    "expected": "<tr class=\"row1\">\n<td class=\"col1\">abc</td></tr>\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Tablerow renders single column when lookup is a string and offset is greater than 1",
+    "template": "{% tablerow a in 'abc' offset: 9999 %}{{ a }}{% endtablerow %}",
+    "expected": "<tr class=\"row1\">\n<td class=\"col1\">abc</td></tr>\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "required_features",
+      "errors"
+    ],
+    "name": "Tablerow throws invalid integer error when limit isn't a number",
+    "template": "{% tablerow a in '' limit: true %}{{ a }}{% endtablerow %}",
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": [
+        "invalid integer"
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Tablerow doesn't throw error when limit isn't a number and lookup is undefined",
+    "template": "{% tablerow a in b limit: true %}{{ a }}{% endtablerow %}",
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Tablerow with nil collection doesn't pop parent iterator",
+    "template": "{% for i in (0..1) %}{% tablerow a in b %}{{ a }}{% endtablerow %}{{ i }}{% endfor %}",
+    "expected": "01"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Comparing empty and blank resolves to false",
+    "template": "{% if blank == empty %}NOPE{% endif %}",
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Comparing empty and empty resolves to false",
+    "template": "{% if empty == empty %}NOPE{% endif %}",
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Comparing blank and blank resolves to false",
+    "template": "{% if blank == blank %}NOPE{% endif %}",
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "environment",
+      "template",
+      "expected"
+    ],
+    "name": "Reading a variable before assigning it in a local scope",
+    "environment": {
+      "__keys__": [
+        "x"
+      ],
+      "x": 1
+    },
+    "template": "{% for i in (1..1) %}{{ x }}{% assign x = 2 %}{{ x }}{% endfor %}",
+    "expected": "12"
+  },
+  {
+    "__keys__": [
+      "name",
+      "environment",
+      "template",
+      "expected"
+    ],
+    "name": "Truncatewords only splits by UTF-8 ASCII whitespaces",
+    "environment": {
+      "__keys__": [
+        "x"
+      ],
+      "x": "There is non breaking whitespace here"
+    },
+    "template": "{{ x | truncatewords: 3}}",
+    "expected": "There is non breaking..."
+  },
+  {
+    "__keys__": [
+      "name",
+      "environment",
+      "template",
+      "expected"
+    ],
+    "name": "Truncatewords replaces UTF-8 ASCII whitespaces to a space character",
+    "environment": {
+      "__keys__": [
+        "x"
+      ],
+      "x": "\u000bGround\tcontrol\nto\rMajor\nTom."
+    },
+    "template": "{{ x | truncatewords: 3}}",
+    "expected": "Ground control to..."
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected"
+    ],
+    "name": "Tablerow renders empty string when collection is false",
+    "template": "{% tablerow a in collection %}{{ a }}{% endtablerow %}",
+    "environment": {
+      "__keys__": [
+        "collection"
+      ],
+      "collection": false
+    },
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Case statement flows through multiple truthy cases",
+    "template": "{% case 'value' %}\n  {%- when 'value' -%}\n    hello\n  {%- when 'value' -%}\n    world\n  {%- else -%}\n    else\n{%- endcase -%}",
+    "expected": "helloworld"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Case statement flows through multiple Else cases",
+    "template": "{% case 'value' %}\n  {%- else -%}\n    {%- case 'value' -%}\n      {%- when 'value' -%}\n        hello\n      {%- else -%}\n        not here\n    {%- endcase -%}\n  {%- else  -%}\n    world\n  {%- when 'value' -%}\n    !\n  {%- else -%}\n    another else\n{%- endcase -%}",
+    "expected": "helloworld!"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Case tag with Else case in between when",
+    "template": "{% case 'value' %}\n  {%- when 'not_value' -%}\n    not_value\n  {%- else -%}\n    hello\n  {%- when 'value' -%}\n    world\n  {%- when 'value' -%}\n    !\n  {%- else -%}\n    another else\n{%- endcase -%}",
+    "expected": "helloworld!"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected"
+    ],
+    "name": "Case tag inside a Case tag",
+    "template": "{%- case 'value' -%}\n  {%- when 'value' -%}\n    hello\n    {%- case 'value' -%}\n      {%- else -%}\n        world\n    {%- endcase -%}\n  {%- else -%}\n  else\n{%- endcase -%}",
+    "expected": "helloworld"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "environment"
+    ],
+    "name": "Short circuit operator precedence",
+    "template": "{% if true and true and true %}a{% else %}b{% endif %}{% if true and true or true %}a{% else %}b{% endif %}{% if true or true and true %}a{% else %}b{% endif %}{% if true or true or true %}a{% else %}b{% endif %}{% if true and true and false %}a{% else %}b{% endif %}{% if true and true or false %}a{% else %}b{% endif %}{% if true or true and false %}a{% else %}b{% endif %}{% if true or true or false %}a{% else %}b{% endif %}{% if true and false and true %}a{% else %}b{% endif %}{% if true and false or true %}a{% else %}b{% endif %}{% if true or false and true %}a{% else %}b{% endif %}{% if true or false or true %}a{% else %}b{% endif %}{% if true and false and false %}a{% else %}b{% endif %}{% if true and false or false %}a{% else %}b{% endif %}{% if true or false and false %}a{% else %}b{% endif %}{% if true or false or false %}a{% else %}b{% endif %}{% if false and true and true %}a{% else %}b{% endif %}{% if false and true or true %}a{% else %}b{% endif %}{% if false or true and true %}a{% else %}b{% endif %}{% if false or true or true %}a{% else %}b{% endif %}{% if false and true and false %}a{% else %}b{% endif %}{% if false and true or false %}a{% else %}b{% endif %}{% if false or true and false %}a{% else %}b{% endif %}{% if false or true or false %}a{% else %}b{% endif %}{% if false and false and true %}a{% else %}b{% endif %}{% if false and false or true %}a{% else %}b{% endif %}{% if false or false and true %}a{% else %}b{% endif %}{% if false or false or true %}a{% else %}b{% endif %}{% if false and false and false %}a{% else %}b{% endif %}{% if false and false or false %}a{% else %}b{% endif %}{% if false or false and false %}a{% else %}b{% endif %}{% if false or false or false %}a{% else %}b{% endif %}{% unless true and true and true %}a{% else %}b{% endunless %}{% unless true and true or true %}a{% else %}b{% endunless %}{% unless true or true and true %}a{% else %}b{% endunless %}{% unless true or true or true %}a{% else %}b{% endunless %}{% unless true and true and false %}a{% else %}b{% endunless %}{% unless true and true or false %}a{% else %}b{% endunless %}{% unless true or true and false %}a{% else %}b{% endunless %}{% unless true or true or false %}a{% else %}b{% endunless %}{% unless true and false and true %}a{% else %}b{% endunless %}{% unless true and false or true %}a{% else %}b{% endunless %}{% unless true or false and true %}a{% else %}b{% endunless %}{% unless true or false or true %}a{% else %}b{% endunless %}{% unless true and false and false %}a{% else %}b{% endunless %}{% unless true and false or false %}a{% else %}b{% endunless %}{% unless true or false and false %}a{% else %}b{% endunless %}{% unless true or false or false %}a{% else %}b{% endunless %}{% unless false and true and true %}a{% else %}b{% endunless %}{% unless false and true or true %}a{% else %}b{% endunless %}{% unless false or true and true %}a{% else %}b{% endunless %}{% unless false or true or true %}a{% else %}b{% endunless %}{% unless false and true and false %}a{% else %}b{% endunless %}{% unless false and true or false %}a{% else %}b{% endunless %}{% unless false or true and false %}a{% else %}b{% endunless %}{% unless false or true or false %}a{% else %}b{% endunless %}{% unless false and false and true %}a{% else %}b{% endunless %}{% unless false and false or true %}a{% else %}b{% endunless %}{% unless false or false and true %}a{% else %}b{% endunless %}{% unless false or false or true %}a{% else %}b{% endunless %}{% unless false and false and false %}a{% else %}b{% endunless %}{% unless false and false or false %}a{% else %}b{% endunless %}{% unless false or false and false %}a{% else %}b{% endunless %}{% unless false or false or false %}a{% else %}b{% endunless %}",
+    "expected": "aaaabaaabaaabbaabbaabbbabbbabbbbbbbbabbbabbbaabbaabbaaabaaabaaaa",
+    "environment": {
+      "__keys__": [
+
+      ]
+    }
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for with alias and args that match alias",
+    "template": "{% render 'child' for items as item item:item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ item }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": 123
+    },
+    "expected": "123"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for with alias and args where arg value equals alias value",
+    "template": "{% render 'child' for items as item x:item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ x }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for with alias and args where arg value equals alias and arg is defined",
+    "template": "{% render 'child' for items as item x:item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ x }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items",
+        "x"
+      ],
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "x": "a"
+    },
+    "expected": ""
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for with no args",
+    "template": "{% render 'child' for items as item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ item }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": "123"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for and arg name value equal to forloop drop name and value",
+    "template": "{% render 'item' for items x:item %}",
+    "filesystem": {
+      "__keys__": [
+        "item"
+      ],
+      "item": "{{ item }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": "123"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "expected"
+    ],
+    "name": "Render for with args where arg is assigned",
+    "template": "{% assign item = 0 %}{% render 'child' for items as item item:item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ item }}"
+    },
+    "expected": "0"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for with args where arg is assigned and items has values",
+    "template": "{% assign item = 0 %}{% render 'child' for items as item item:item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ item }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": "123"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Render for with string as collection",
+    "template": "{% render 'child' for 'abd' as item item:item %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "{{ item }}"
+    },
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": "abd"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "expected"
+    ],
+    "name": "Parameter cannot access previous parameter",
+    "template": "{% render 'child' a: 1, b: 2, c: a %}",
+    "filesystem": {
+      "__keys__": [
+        "child"
+      ],
+      "child": "c:{{ c }}"
+    },
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "c:"
+  }
+]

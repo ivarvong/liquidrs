@@ -1,0 +1,23 @@
+{
+  "__keys__": [
+    "name",
+    "description",
+    "default",
+    "hint",
+    "required_features",
+    "defaults"
+  ],
+  "name": "Basics",
+  "description": "Essential Liquid features every implementation must support - start here",
+  "default": true,
+  "hint": "These specs cover the fundamental Liquid features documented at https://shopify.github.io/liquid/\nEvery Liquid implementation should pass these tests. They are ordered from simplest to most complex.\nIf you're building a new Liquid implementation, start here and work through each failure.\n",
+  "required_features": [
+
+  ],
+  "defaults": {
+    "__keys__": [
+      "render_errors"
+    ],
+    "render_errors": false
+  }
+}

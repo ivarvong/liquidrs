@@ -1,0 +1,9 @@
+<div class="sidebar-widget sidebar-widget--about">
+  <h3 class="sidebar-widget__title">About {{ blog.name }}</h3>
+  <p>{{ blog.description }}</p>
+  <div class="sidebar-widget__stats">
+    <div class="stat"><span class="stat__value">{{ blog.post_count }}</span><span class="stat__label">Articles</span></div>
+    <div class="stat"><span class="stat__value">{{ blog.author_count }}</span><span class="stat__label">Authors</span></div>
+    <div class="stat"><span class="stat__value">{{ blog.subscriber_count | divided_by: 1000 }}K</span><span class="stat__label">Readers</span></div>
+  </div>
+</div>

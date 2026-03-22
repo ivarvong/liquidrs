@@ -1,0 +1,234 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint",
+      "doc",
+      "required_features",
+      "data_files"
+    ],
+    "hint": "Real Shopify Dream theme benchmark — requires shopify_filters feature",
+    "doc": "implementers/shopify-theme-filters.md",
+    "required_features": [
+      "shopify_filters"
+    ],
+    "data_files": [
+      "_data/theme_database.yml"
+    ]
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "shopify_theme_product_page",
+      "template": "<div class=\"template-product\">\n  <div class=\"container\">\n    <nav class=\"breadcrumbs\" aria-label=\"Breadcrumbs\">\n      <ol class=\"breadcrumbs__list\">\n        <li class=\"breadcrumbs__item\"><a href=\"/\">Home</a></li>\n        {% if collection %}\n          <li class=\"breadcrumbs__item\"><a href=\"{{ collection.url }}\">{{ collection.title }}</a></li>\n        {% endif %}\n        <li class=\"breadcrumbs__item\"><span aria-current=\"page\">{{ product.title }}</span></li>\n      </ol>\n    </nav>\n\n    <div class=\"product\">\n      <div class=\"product__media\">\n        <div class=\"product__gallery\">\n          <div class=\"product__main-image\">\n            <img src=\"{{ product.featured_image | product_img_url: 'large' }}\" alt=\"{{ product.title | escape }}\">\n          </div>\n          <div class=\"product__thumbnails\">\n            {% for image in product.images %}\n              <button class=\"product__thumbnail-item\" data-image-index=\"{{ forloop.index }}\">\n                <img src=\"{{ image | product_img_url: 'small' }}\" alt=\"{{ product.title | escape }} - {{ forloop.index }}\">\n              </button>\n            {% endfor %}\n          </div>\n        </div>\n      </div>\n\n      <div class=\"product__details\">\n        <h1 class=\"product__title\">{{ product.title }}</h1>\n\n        <div class=\"product__pricing\">\n          {% if product.compare_at_price > product.price %}\n            <span class=\"product__price product__price--sale\">{{ product.price | money }}</span>\n            <span class=\"product__price product__price--compare\">{{ product.compare_at_price | money }}</span>\n            <span class=\"product__badge\">Sale</span>\n          {% else %}\n            <span class=\"product__price\">{{ product.price | money }}</span>\n          {% endif %}\n        </div>\n\n        <div class=\"product__description\">\n          {{ product.description }}\n        </div>\n\n        <form method=\"post\" action=\"/cart/add\" id=\"product-form\" class=\"product-form\">\n          {% if product.has_only_default_variant %}\n            <input type=\"hidden\" name=\"id\" value=\"{{ product.variants.first.id }}\">\n          {% else %}\n            <div class=\"product-form__variants\">\n              <select name=\"id\" id=\"ProductSelect\" class=\"product-form__select\">\n                {% for variant in product.variants %}\n                  <option value=\"{{ variant.id }}\" {% if variant.available == false %}disabled{% endif %}>\n                    {{ variant.title }} - {{ variant.price | money }}{% if variant.available == false %} - Sold out{% endif %}\n                  </option>\n                {% endfor %}\n              </select>\n            </div>\n          {% endif %}\n\n          <div class=\"product-form__quantity\">\n            <label for=\"Quantity\">Quantity</label>\n            <input type=\"number\" id=\"Quantity\" name=\"quantity\" value=\"1\" min=\"1\" class=\"product-form__input\">\n          </div>\n\n          <div class=\"product-form__submit\">\n            <button type=\"submit\" name=\"add\" class=\"button button--primary button--full product-form__add-to-cart\">\n              {% if product.available %}\n                Add to Cart\n              {% else %}\n                Sold Out\n              {% endif %}\n            </button>\n          </div>\n        </form>\n\n        <div class=\"product__meta\">\n          {% if product.vendor %}\n            <div class=\"product__vendor\">Vendor: {{ product.vendor }}</div>\n          {% endif %}\n          {% if product.type %}\n            <div class=\"product__type\">Type: {{ product.type }}</div>\n          {% endif %}\n        </div>\n\n        <div class=\"product__tags\">\n          <h3>Tags:</h3>\n          <ul class=\"tag-list\">\n            {% for tag in product.tags %}\n              <li class=\"tag-list__item\">\n                <a href=\"/collections/all/{{ tag | handle }}\" class=\"tag\">{{ tag }}</a>\n              </li>\n            {% endfor %}\n          </ul>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"product-tabs\">\n      <div class=\"tabs\">\n        <button class=\"tab-button active\" data-tab=\"description\">Description</button>\n        <button class=\"tab-button\" data-tab=\"details\">Details</button>\n        <button class=\"tab-button\" data-tab=\"shipping\">Shipping</button>\n      </div>\n      <div class=\"tab-content\">\n        <div id=\"description\" class=\"tab-panel active\">\n          {{ product.description }}\n        </div>\n        <div id=\"details\" class=\"tab-panel\">\n          <table class=\"product-details-table\">\n            <tbody>\n              {% for option in product.options_with_values %}\n                <tr>\n                  <th>{{ option.name }}</th>\n                  <td>\n                    {% for value in option.values %}\n                      {{ value }}{% unless forloop.last %}, {% endunless %}\n                    {% endfor %}\n                  </td>\n                </tr>\n              {% endfor %}\n              {% if product.vendor %}\n                <tr>\n                  <th>Vendor</th>\n                  <td>{{ product.vendor }}</td>\n                </tr>\n              {% endif %}\n              {% if product.type %}\n                <tr>\n                  <th>Type</th>\n                  <td>{{ product.type }}</td>\n                </tr>\n              {% endif %}\n            </tbody>\n          </table>\n        </div>\n        <div id=\"shipping\" class=\"tab-panel\">\n          <p>We ship worldwide. Standard shipping takes 3-7 business days. Express shipping is available.</p>\n          <p>Free shipping on orders over $100.</p>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"section\">\n      <div class=\"section__header\">\n        <h2 class=\"section__title\">You Might Also Like</h2>\n      </div>\n      <div class=\"product-grid\">\n        {% assign current_product_handle = product.handle %}\n        {% for related_product in collections.all.products limit: 4 %}\n          {% if related_product.handle != current_product_handle %}\n            {% assign product = related_product %}\n            {% include 'product-card' %}\n          {% endif %}\n        {% endfor %}\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "filesystem": {
+        "__keys__": [
+          "product-card.liquid"
+        ],
+        "product-card.liquid": "{% comment %}\n  Reusable product card for collection grids and featured products\n{% endcomment %}\n<div class=\"product-card\">\n  <a href=\"{{ product.url }}\" class=\"product-card__link\">\n    <div class=\"product-card__image\">\n      <img src=\"{{ product.featured_image | product_img_url: 'medium' }}\" alt=\"{{ product.title | escape }}\">\n    </div>\n    <div class=\"product-card__info\">\n      <h3 class=\"product-card__title\">{{ product.title }}</h3>\n      <div class=\"product-card__price\">\n        {% if product.compare_at_price > product.price %}\n          <span class=\"product-card__price--sale\">{{ product.price | money }}</span>\n          <span class=\"product-card__price--compare\">{{ product.compare_at_price | money }}</span>\n        {% else %}\n          <span class=\"product-card__price--regular\">{{ product.price | money }}</span>\n        {% endif %}\n      </div>\n    </div>\n  </a>\n  <form action=\"/cart/add\" method=\"post\" class=\"product-card__form\">\n    <input type=\"hidden\" name=\"id\" value=\"{{ product.variants.first.id }}\">\n    <button type=\"submit\" class=\"product-card__button\">Add to Cart</button>\n  </form>\n</div>\n"
+      },
+      "environment": {
+        "__keys__": [
+          "product",
+          "collection"
+        ],
+        "product": {
+          "__keys__": [
+            "id",
+            "title",
+            "handle",
+            "type",
+            "vendor",
+            "price",
+            "compare_at_price",
+            "available",
+            "has_only_default_variant",
+            "url",
+            "featured_image",
+            "images",
+            "description",
+            "tags",
+            "options_with_values",
+            "variants"
+          ],
+          "id": 1,
+          "title": "Arbor Pro Draft",
+          "handle": "arbor-pro-draft",
+          "type": "Snowboards",
+          "vendor": "Arbor",
+          "price": 2000,
+          "compare_at_price": 2800,
+          "available": true,
+          "has_only_default_variant": false,
+          "url": "/products/arbor-pro-draft",
+          "featured_image": "products/arbor-pro-draft.jpg",
+          "images": [
+            "products/arbor-pro-draft_1.jpg",
+            "products/arbor-pro-draft_2.jpg"
+          ],
+          "description": "<p>The Arbor Pro Draft is our latest snowboard from Arbor. Designed for performance\nand versatility, this snowboard delivers exceptional quality in any conditions.</p>\n<p>Featuring advanced technology and a refined design. Perfect for beginners and\nadvanced riders. Available in 3 length options and 3 style choices.</p>\n",
+          "tags": [
+            "park",
+            "freeride",
+            "eco-friendly",
+            "freestyle"
+          ],
+          "options_with_values": [
+            {
+              "__keys__": [
+                "name",
+                "values"
+              ],
+              "name": "Length",
+              "values": [
+                "157cm",
+                "163cm",
+                "154cm"
+              ]
+            },
+            {
+              "__keys__": [
+                "name",
+                "values"
+              ],
+              "name": "Style",
+              "values": [
+                "Regular",
+                "Wide",
+                "Mid-Wide"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 1,
+              "title": "157cm / Regular",
+              "price": 2000,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 2,
+              "title": "157cm / Wide",
+              "price": 2500,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 3,
+              "title": "157cm / Mid-Wide",
+              "price": 3000,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 4,
+              "title": "163cm / Regular",
+              "price": 3500,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 5,
+              "title": "163cm / Wide",
+              "price": 4000,
+              "available": false
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 6,
+              "title": "163cm / Mid-Wide",
+              "price": 4500,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 7,
+              "title": "154cm / Regular",
+              "price": 2000,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 8,
+              "title": "154cm / Wide",
+              "price": 2500,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "id",
+                "title",
+                "price",
+                "available"
+              ],
+              "id": 9,
+              "title": "154cm / Mid-Wide",
+              "price": 3000,
+              "available": true
+            }
+          ]
+        },
+        "collection": {
+          "__keys__": [
+            "title",
+            "url"
+          ],
+          "title": "Snowboards",
+          "url": "/collections/snowboards"
+        }
+      },
+      "expected_pattern": "(?m)template-product.*Arbor Pro Draft.*product__pricing.*\\$.*Sale.*product-form.*variant.*You Might Also Like.*product-card"
+    }
+  ]
+}

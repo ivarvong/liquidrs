@@ -1,0 +1,756 @@
+[
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "AssignTest#test_assign_uses_error_mode_2aa5686f",
+    "template": "{% assign foo = ('X' | downcase) %}",
+    "render_errors": false,
+    "expected": "",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/assign_test.rb#L48"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ExpressionTest#test_quirky_negative_sign_expression_markup_38c519e4",
+    "template": "{{ - 'theme.css' - }}",
+    "render_errors": false,
+    "expected": "",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/expression_test.rb#L65"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_variable_lookup_should_not_hang_with_invalid_syntax_00f36f01",
+    "template": "{{[['1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890']}}",
+    "environment": {
+      "__keys__": [
+        "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+      ],
+      "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890": "bar"
+    },
+    "render_errors": false,
+    "expected": "bar",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L201"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_variable_lookup_should_not_hang_with_invalid_syntax_4d71bcb6",
+    "template": "{{['foo'}}",
+    "environment": {
+      "__keys__": [
+        "foo"
+      ],
+      "foo": "bar"
+    },
+    "render_errors": false,
+    "expected": "bar",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L181"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_variable_lookup_should_not_hang_with_invalid_syntax_82e496c1",
+    "template": "{{['1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890']}}",
+    "environment": {
+      "__keys__": [
+        "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+      ],
+      "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890": "bar"
+    },
+    "render_errors": false,
+    "expected": "bar",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L201"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_variable_lookup_should_not_hang_with_invalid_syntax_c2a63c68",
+    "template": "{{['1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890'}}",
+    "environment": {
+      "__keys__": [
+        "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+      ],
+      "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890": "bar"
+    },
+    "render_errors": false,
+    "expected": "bar",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L201"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "render_errors",
+      "required_features",
+      "hint"
+    ],
+    "name": "Conditional tag returns false when the operator is unknown",
+    "template": "{% if a true %}{% endif %}",
+    "expected": "",
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "hint": "Lax mode quirk: unknown operators in conditions with empty bodies are\nsilently swallowed (no error in output). Requires render_errors: true\nso the runner doesn't raise exceptions, allowing the swallowing to occur.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "render_errors",
+      "required_features",
+      "hint"
+    ],
+    "name": "Ignore unknown operators when the tags body is empty",
+    "template": "{% if true true %}{% endif %}",
+    "expected": "",
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "hint": "Lax mode quirk: blank tag bodies swallow render errors entirely.\nRequires render_errors: true so the runner doesn't raise exceptions,\nallowing the swallowing behavior to be observed.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "render_errors",
+      "required_features",
+      "hint"
+    ],
+    "name": "Does not ignore unknown operators when the tags body is empty but there is an else",
+    "template": "{% if true true %}{% else %}1{% endif %}",
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": "Unknown operator true"
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "hint": "Even in lax mode, errors are shown when there's an else block with content.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "hint"
+    ],
+    "name": "Does not output error when unknown operators are used in elsif but if is true",
+    "template": "{% if true %}a{% elsif true true %}b{% endif %}",
+    "expected": "a",
+    "hint": "Lax mode quirk: short-circuit evaluation means the invalid elsif is never evaluated.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "render_errors",
+      "required_features",
+      "hint"
+    ],
+    "name": "Correct error when unknown operators are used in elsif and if is false",
+    "template": "{% if false %}\n  a\n{% elsif true true %}\n  b\n{% endif %}",
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": "Unknown operator true"
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "hint": "When the if branch is false, the elsif is evaluated and the error is shown.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "render_errors",
+      "required_features",
+      "hint"
+    ],
+    "name": "Unsupported operators render an error",
+    "template": "{% if 0 = 0 %}NOPE{% endif %}",
+    "errors": {
+      "__keys__": [
+        "output"
+      ],
+      "output": "Unknown operator ="
+    },
+    "render_errors": true,
+    "required_features": [
+      "inline_errors"
+    ],
+    "hint": "The = operator is not valid in conditions (use ==). Shows error because body has content.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "hint"
+    ],
+    "name": "Does not output error when short circuit evaluation avoids using the unknown operator",
+    "template": "{% if dynamic and true true %}a{% else %}b{% endif %}",
+    "environment": {
+      "__keys__": [
+        "dynamic"
+      ],
+      "dynamic": false
+    },
+    "expected": "b",
+    "hint": "Lax mode quirk: short-circuit 'and' with false left side skips evaluating the invalid right side.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ExpressionTest#test_float_2c801dcf",
+    "template": "{% if expect == 0.....5 %}pass{% else %}got {{ 0.....5 }}{% endif %}",
+    "environment": {
+      "__keys__": [
+        "expect"
+      ],
+      "expect": 0.0
+    },
+    "render_errors": false,
+    "expected": "pass",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/expression_test.rb#L188"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ExpressionTest#test_float_4df3871b",
+    "template": "{{ 2.5 }}",
+    "render_errors": false,
+    "expected": "2.5",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/expression_test.rb#L28"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ExpressionTest#test_float_a51318b5",
+    "template": "{% if expect == 1.5 %}pass{% else %}got {{ 1.5 }}{% endif %}",
+    "environment": {
+      "__keys__": [
+        "expect"
+      ],
+      "expect": 1.5
+    },
+    "render_errors": false,
+    "expected": "pass",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/expression_test.rb#L188"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ExpressionTest#test_float_f59f1120",
+    "template": "{{ -17.42 }}",
+    "render_errors": false,
+    "expected": "-17.42",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/expression_test.rb#L27"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ExpressionTest#test_float_fe5f0ea0",
+    "template": "{% if expect == -0..1 %}pass{% else %}got {{ -0..1 }}{% endif %}",
+    "environment": {
+      "__keys__": [
+        "expect"
+      ],
+      "expect": 0.0
+    },
+    "render_errors": false,
+    "expected": "pass",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/expression_test.rb#L188"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_extra_dots_in_ranges_7fd3eb68",
+    "template": "{% for i in (1...5) %}{{ i }}{% endfor %}",
+    "render_errors": false,
+    "expected": "12345",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L117"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_0df26ec6",
+    "template": "{% liquid assign foo = false -\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L145"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_2e34cd32",
+    "template": "{{ false a }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L143"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_3bb9999b",
+    "template": "{% liquid assign foo = false <\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L147"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_483bdf31",
+    "template": "{{ false < }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L139"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_958fd29b",
+    "template": "{% liquid assign foo = false !\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L149"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_964c15a8",
+    "template": "{{ false = }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L140"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_9b821c25",
+    "template": "{{ false > }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L138"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_a2518791",
+    "template": "{% liquid assign foo = false a\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L151"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_a962b3d5",
+    "template": "{% liquid assign foo = false 1\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L150"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_c86efe3e",
+    "template": "{% liquid assign foo = false >\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L146"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_e17d48d7",
+    "template": "{{ false 1 }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L142"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_e4cdcba5",
+    "template": "{{ false ! }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L141"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_f519e0f7",
+    "template": "{% liquid assign foo = false =\n%}{{ foo }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L148"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_incomplete_expression_f810d354",
+    "template": "{{ false - }}",
+    "render_errors": false,
+    "expected": "false",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L137"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_invalid_variables_work_3ad65c15",
+    "template": "{% assign 123foo = 'bar' %}{{ 123foo }}",
+    "render_errors": false,
+    "expected": "bar",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L110"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_invalid_variables_work_c591fc55",
+    "template": "{% assign 123 = 'bar' %}{{ 123 }}",
+    "render_errors": false,
+    "expected": "123",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L111"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_meaningless_parens_lax_2b178582",
+    "template": "{% if a == 'foo' or (b == 'bar' and c == 'baz') or false %} YES {% endif %}",
+    "environment": {
+      "__keys__": [
+        "b",
+        "c"
+      ],
+      "b": "bar",
+      "c": "baz"
+    },
+    "render_errors": false,
+    "expected": " YES ",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L76"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_unanchored_filter_arguments_5d63f826",
+    "template": "{{ 'hi there' | split$$$:' ' | first }}",
+    "render_errors": false,
+    "expected": "hi",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L97"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_unanchored_filter_arguments_6359f918",
+    "template": "{{ 'hi there' | split:\"t\"\" | reverse | first}}",
+    "render_errors": false,
+    "expected": "here",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L103"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_unanchored_filter_arguments_6a4840e2",
+    "template": "{{ 'X' | downcase) }}",
+    "render_errors": false,
+    "expected": "x",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L99"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_unanchored_filter_arguments_cdc4e1f9",
+    "template": "{{ 'hi there' | split:\"t\"\" | remove:\"i\" | first}}",
+    "render_errors": false,
+    "expected": "hi ",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L104"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_unexpected_characters_silently_eat_logic_lax_c09d88a9",
+    "template": "{% if false || true %} YES {% endif %}",
+    "render_errors": false,
+    "expected": "",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L85"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "ParsingQuirksTest#test_unexpected_characters_silently_eat_logic_lax_f36cba0f",
+    "template": "{% if true && false %} YES {% endif %}",
+    "render_errors": false,
+    "expected": " YES ",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/parsing_quirks_test.rb#L83"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_combining_trailing_comma_and_empty_args_a5567786",
+    "template": "{{ \"test\" | append: \"x\", | upcase: }}",
+    "render_errors": false,
+    "expected": "TESTX",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L274"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_filter_chain_with_colon_no_args_03bd2a06",
+    "template": "{{ \"test\" | append: \"x\" | upcase: }}",
+    "render_errors": false,
+    "expected": "TESTX",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L261"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_filter_with_colon_but_no_arguments_cc1b5865",
+    "template": "{{ \"test\" | upcase: }}",
+    "render_errors": false,
+    "expected": "TEST",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L248"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_filter_with_single_trailing_comma_9b8ce678",
+    "template": "{{ \"hello\" | append: \"world\", }}",
+    "render_errors": false,
+    "expected": "helloworld",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L222"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "render_errors",
+      "expected",
+      "url"
+    ],
+    "name": "VariableTest#test_multiple_filters_with_trailing_commas_94aa0134",
+    "template": "{{ \"hello\" | append: \"1\", | append: \"2\", }}",
+    "render_errors": false,
+    "expected": "hello12",
+    "url": "https://github.com/Shopify/liquid/blob/584d703aa7552a31d90d09ee6a05416957b7696d/test/integration/variable_test.rb#L235"
+  }
+]

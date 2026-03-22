@@ -1,0 +1,654 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "doc",
+      "hint"
+    ],
+    "doc": "implementers/tablerow.md",
+    "hint": "Tablerow generates HTML table rows. It's NOT just a for loop - it outputs\n<tr> and <td> tags with specific whitespace and class names.\n\nRun: liquid-spec docs tablerow\n"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_index",
+      "template": "{% tablerow item in items %}{{ tablerowloop.index }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">1</td><td class=\"col2\">2</td><td class=\"col3\">3</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.index is the 1-based iteration index, like forloop.index.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_index0",
+      "template": "{% tablerow item in items %}{{ tablerowloop.index0 }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">0</td><td class=\"col2\">1</td><td class=\"col3\">2</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.index0 is the 0-based iteration index.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_first_last",
+      "template": "{% tablerow item in items %}{% if tablerowloop.first %}F{% endif %}{{ item }}{% if tablerowloop.last %}L{% endif %}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">Fa</td><td class=\"col2\">b</td><td class=\"col3\">cL</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.first and .last work like forloop.first and .last.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_length",
+      "template": "{% tablerow item in items %}{{ tablerowloop.length }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">4</td><td class=\"col2\">4</td><td class=\"col3\">4</td><td class=\"col4\">4</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.length is the total number of items.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_col",
+      "template": "{% tablerow item in items cols:2 %}c{{ tablerowloop.col }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">c1</td><td class=\"col2\">c2</td></tr>\n<tr class=\"row2\"><td class=\"col1\">c1</td><td class=\"col2\">c2</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.col is the current column (1-based), resets each row.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_col0",
+      "template": "{% tablerow item in items cols:2 %}c{{ tablerowloop.col0 }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">c0</td><td class=\"col2\">c1</td></tr>\n<tr class=\"row2\"><td class=\"col1\">c0</td><td class=\"col2\">c1</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.col0 is 0-based column index.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_row",
+      "template": "{% tablerow item in items cols:2 %}r{{ tablerowloop.row }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">r1</td><td class=\"col2\">r1</td></tr>\n<tr class=\"row2\"><td class=\"col1\">r2</td><td class=\"col2\">r2</td></tr>\n<tr class=\"row3\"><td class=\"col1\">r3</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.row is the current row number (1-based).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_row_first_last",
+      "template": "{% tablerow item in items cols:2 %}{% if tablerowloop.col_first %}[{% endif %}{{ item }}{% if tablerowloop.col_last %}]{% endif %}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">[a</td><td class=\"col2\">b]</td></tr>\n<tr class=\"row2\"><td class=\"col1\">[c</td><td class=\"col2\">d]</td></tr>\n<tr class=\"row3\"><td class=\"col1\">[e</td></tr>\n",
+      "complexity": 250,
+      "hint": "tablerowloop.col_first is true at the first column of each row.\ntablerowloop.col_last is true at the final column position (cols:2 means col 2).\nSingle item 'e' in last row is at col 1, so col_last is false.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_limit",
+      "template": "{% tablerow item in items limit:2 %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">a</td><td class=\"col2\">b</td></tr>\n",
+      "complexity": 260,
+      "hint": "limit restricts how many items to process.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_offset",
+      "template": "{% tablerow item in items offset:2 %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">c</td><td class=\"col2\">d</td><td class=\"col3\">e</td></tr>\n",
+      "complexity": 260,
+      "hint": "offset skips the first N items.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_limit_offset",
+      "template": "{% tablerow item in items limit:2 offset:1 %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">b</td><td class=\"col2\">c</td></tr>\n",
+      "complexity": 260,
+      "hint": "limit and offset work together.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_cols_limit",
+      "template": "{% tablerow item in items cols:2 limit:3 %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">a</td><td class=\"col2\">b</td></tr>\n<tr class=\"row2\"><td class=\"col1\">c</td></tr>\n",
+      "complexity": 260,
+      "hint": "cols and limit work together. Only 3 items, split into 2 rows.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_empty_collection",
+      "template": "{% tablerow item in items %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n</tr>\n",
+      "complexity": 280,
+      "hint": "QUIRK: Empty collection still produces tr tags with no td content.\nThis is surprising but matches liquid-ruby behavior.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_single_item",
+      "template": "{% tablerow item in items %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "only"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">only</td></tr>\n",
+      "complexity": 280,
+      "hint": "Single item still produces full tr/td structure.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_cols_uneven",
+      "template": "{% tablerow item in items cols:3 %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">a</td><td class=\"col2\">b</td><td class=\"col3\">c</td></tr>\n<tr class=\"row2\"><td class=\"col1\">d</td><td class=\"col2\">e</td></tr>\n",
+      "complexity": 280,
+      "hint": "When items don't divide evenly, last row has fewer columns.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_cols_one",
+      "template": "{% tablerow item in items cols:1 %}{{ item }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">a</td></tr>\n<tr class=\"row2\"><td class=\"col1\">b</td></tr>\n<tr class=\"row3\"><td class=\"col1\">c</td></tr>\n",
+      "complexity": 280,
+      "hint": "cols:1 creates one row per item.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_range",
+      "template": "{% tablerow n in (1..4) %}{{ n }}{% endtablerow %}",
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">1</td><td class=\"col2\">2</td><td class=\"col3\">3</td><td class=\"col4\">4</td></tr>\n",
+      "complexity": 280,
+      "hint": "tablerow works with ranges, not just arrays.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_with_conditional",
+      "template": "{% tablerow item in items %}{% if item > 2 %}big{% else %}small{% endif %}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">small</td><td class=\"col2\">small</td><td class=\"col3\">big</td><td class=\"col4\">big</td></tr>\n",
+      "complexity": 310,
+      "hint": "Conditionals work normally inside tablerow.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_with_filter",
+      "template": "{% tablerow item in items %}{{ item | upcase }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">A</td><td class=\"col2\">B</td><td class=\"col3\">C</td></tr>\n",
+      "complexity": 310,
+      "hint": "Filters work on the item variable.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_nested_in_for",
+      "template": "{% for group in groups %}Group {{ forloop.index }}:{% tablerow item in group cols:2 %}{{ item }}{% endtablerow %}{% endfor %}",
+      "environment": {
+        "__keys__": [
+          "groups"
+        ],
+        "groups": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "expected": "Group 1:<tr class=\"row1\">\n<td class=\"col1\">a</td><td class=\"col2\">b</td></tr>\n<tr class=\"row2\"><td class=\"col1\">c</td></tr>\nGroup 2:<tr class=\"row1\">\n<td class=\"col1\">x</td><td class=\"col2\">y</td></tr>\n",
+      "complexity": 310,
+      "hint": "tablerow can be nested inside for loops. Each tablerow starts fresh.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerow_with_assign",
+      "template": "{% tablerow item in items %}{% assign doubled = item | times: 2 %}{{ doubled }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">2</td><td class=\"col2\">4</td><td class=\"col3\">6</td></tr>\n",
+      "complexity": 310,
+      "hint": "assign works inside tablerow, creating/updating variables.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_length_with_limit",
+      "template": "{% tablerow item in items limit:3 %}{{ tablerowloop.length }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">3</td><td class=\"col2\">3</td><td class=\"col3\">3</td></tr>\n",
+      "complexity": 340,
+      "hint": "tablerowloop.length reflects the segment size (after limit/offset).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_rindex",
+      "template": "{% tablerow item in items %}{{ tablerowloop.rindex }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">3</td><td class=\"col2\">2</td><td class=\"col3\">1</td></tr>\n",
+      "complexity": 340,
+      "hint": "tablerowloop.rindex is the reverse index (items remaining including current).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_rindex0",
+      "template": "{% tablerow item in items %}{{ tablerowloop.rindex0 }}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">2</td><td class=\"col2\">1</td><td class=\"col3\">0</td></tr>\n",
+      "complexity": 340,
+      "hint": "tablerowloop.rindex0 is 0-based reverse index.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "tablerowloop_all_properties",
+      "template": "{% tablerow item in items cols:2 %}{{ tablerowloop.row }}.{{ tablerowloop.col }}{% if tablerowloop.first %}F{% endif %}{% if tablerowloop.last %}L{% endif %}{% endtablerow %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "expected": "<tr class=\"row1\">\n<td class=\"col1\">1.1F</td><td class=\"col2\">1.2</td></tr>\n<tr class=\"row2\"><td class=\"col1\">2.1</td><td class=\"col2\">2.2</td></tr>\n<tr class=\"row3\"><td class=\"col1\">3.1L</td></tr>\n",
+      "complexity": 340,
+      "hint": "Combining multiple tablerowloop properties. row.col with first/last markers.\n"
+    }
+  ]
+}

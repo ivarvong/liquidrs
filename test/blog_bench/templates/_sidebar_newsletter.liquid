@@ -1,0 +1,9 @@
+<div class="sidebar-widget sidebar-widget--newsletter">
+  <h3 class="sidebar-widget__title">Stay in the loop</h3>
+  <p>Get the best of {{ blog.name }} delivered to your inbox every week.</p>
+  <form class="newsletter-form" action="/subscribe" method="post">
+    <input type="email" name="email" placeholder="your@email.com" required class="newsletter-form__input">
+    <button type="submit" class="btn btn--primary btn--block">Subscribe &rarr;</button>
+  </form>
+  <p class="newsletter-form__note">{{ blog.subscriber_count | divided_by: 1000 }}K subscribers &middot; No spam, ever.</p>
+</div>

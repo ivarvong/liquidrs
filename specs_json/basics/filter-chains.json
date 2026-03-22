@@ -1,0 +1,735 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "doc"
+    ],
+    "doc": "implementers/filter-chains.md"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_string_transforms",
+      "template": "{{ text | downcase | capitalize }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "HELLO WORLD"
+      },
+      "expected": "Hello world",
+      "complexity": 300,
+      "hint": "downcase converts to \"hello world\", then capitalize uppercases first letter.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_array_transforms",
+      "template": "{{ items | sort | reverse | join: ', ' }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          3,
+          1,
+          4,
+          1,
+          5
+        ]
+      },
+      "expected": "5, 4, 3, 1, 1",
+      "complexity": 300,
+      "hint": "sort -> reverse -> join. Order matters.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_string_and_array",
+      "template": "{{ text | split: ' ' | sort | join: '-' }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "cherry apple banana"
+      },
+      "expected": "apple-banana-cherry",
+      "complexity": 300,
+      "hint": "split creates array, sort orders it, join combines back to string.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_math_filters",
+      "template": "{{ num | plus: 5 | times: 2 | minus: 3 }}",
+      "environment": {
+        "__keys__": [
+          "num"
+        ],
+        "num": 10
+      },
+      "expected": "27",
+      "complexity": 300,
+      "hint": "Math filters chain left to right: (10 + 5) * 2 - 3 = 27.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_truncate_upcase",
+      "template": "{{ text | truncate: 10 | upcase }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "hello world and more"
+      },
+      "expected": "HELLO W...",
+      "complexity": 300,
+      "hint": "truncate first (to 10 chars including ...), then upcase.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_replace_multiple",
+      "template": "{{ text | replace: 'a', 'X' | replace: 'e', 'Y' }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "abracadabra"
+      },
+      "expected": "XbrXcXdXbrX",
+      "complexity": 300,
+      "hint": "First replace all 'a' with 'X', then replace all 'e' with 'Y'.\nNo 'e' in input so second replace has no effect.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_four_string_filters",
+      "template": "{{ text | strip | downcase | split: ' ' | first }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "  HELLO WORLD  "
+      },
+      "expected": "hello",
+      "complexity": 330,
+      "hint": "strip -> downcase -> split -> first. Progressively transforms string.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_array_to_count",
+      "template": "{{ items | compact | uniq | sort | size }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          3,
+          null,
+          1,
+          3,
+          null,
+          2,
+          1
+        ]
+      },
+      "expected": "3",
+      "complexity": 330,
+      "hint": "compact removes nils, uniq removes duplicates, sort orders,\nsize counts. Result: 3 unique non-nil items.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_complex_string_processing",
+      "template": "{{ text | strip | downcase | replace: ' ', '-' | prepend: 'slug-' }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "  Hello World  "
+      },
+      "expected": "slug-hello-world",
+      "complexity": 330,
+      "hint": "Common pattern for creating URL slugs.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_nested_property_map",
+      "template": "{{ products | map: 'price' | sort | reverse | first }}",
+      "environment": {
+        "__keys__": [
+          "products"
+        ],
+        "products": [
+          {
+            "__keys__": [
+              "name",
+              "price"
+            ],
+            "name": "Widget",
+            "price": 25
+          },
+          {
+            "__keys__": [
+              "name",
+              "price"
+            ],
+            "name": "Gadget",
+            "price": 50
+          },
+          {
+            "__keys__": [
+              "name",
+              "price"
+            ],
+            "name": "Gizmo",
+            "price": 15
+          }
+        ]
+      },
+      "expected": "50",
+      "complexity": 330,
+      "hint": "Extract prices, sort ascending, reverse to descending, take first (max).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_where_map_join",
+      "template": "{{ items | where: 'active' | map: 'name' | join: ', ' }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          {
+            "__keys__": [
+              "name",
+              "active"
+            ],
+            "name": "Alice",
+            "active": true
+          },
+          {
+            "__keys__": [
+              "name",
+              "active"
+            ],
+            "name": "Bob",
+            "active": false
+          },
+          {
+            "__keys__": [
+              "name",
+              "active"
+            ],
+            "name": "Carol",
+            "active": true
+          }
+        ]
+      },
+      "expected": "Alice, Carol",
+      "complexity": 330,
+      "hint": "Filter to active items, extract names, join with comma.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_split_slice_join",
+      "template": "{{ text | split: ',' | slice: 1, 3 | join: '-' }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "a,b,c,d,e,f"
+      },
+      "expected": "b-c-d",
+      "complexity": 330,
+      "hint": "Split by comma, take 3 items starting at index 1, join with dash.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_default_in_middle",
+      "template": "{{ val | default: 'fallback' | upcase }}",
+      "environment": {
+        "__keys__": [
+          "val"
+        ],
+        "val": null
+      },
+      "expected": "FALLBACK",
+      "complexity": 360,
+      "hint": "default provides fallback for nil, then upcase transforms it.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_compact_then_process",
+      "template": "{{ items | compact | map: 'name' | sort | first }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          {
+            "__keys__": [
+              "name"
+            ],
+            "name": "Zeta"
+          },
+          null,
+          {
+            "__keys__": [
+              "name"
+            ],
+            "name": "Alpha"
+          },
+          null
+        ]
+      },
+      "expected": "Alpha",
+      "complexity": 360,
+      "hint": "compact removes nulls first, then map/sort/first works on clean array.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_where_empty_result",
+      "template": "{{ items | where: 'active' | map: 'name' | default: 'none' | upcase }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          {
+            "__keys__": [
+              "name",
+              "active"
+            ],
+            "name": "Alice",
+            "active": false
+          },
+          {
+            "__keys__": [
+              "name",
+              "active"
+            ],
+            "name": "Bob",
+            "active": false
+          }
+        ]
+      },
+      "expected": "NONE",
+      "complexity": 360,
+      "hint": "where returns empty array, map returns empty, default activates, upcase applies.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_nil_safe_with_size",
+      "template": "{{ items | compact | size | default: 0 }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": null
+      },
+      "expected": "0",
+      "complexity": 360,
+      "hint": "nil | compact may return nil or empty. size of nil is often empty string.\ndefault: 0 ensures numeric output.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_first_of_empty_default",
+      "template": "{{ items | first | default: 'empty' }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+
+        ]
+      },
+      "expected": "empty",
+      "complexity": 360,
+      "hint": "first of empty array is nil, default provides fallback.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_uniq_on_nils",
+      "template": "{{ items | uniq | compact | join: ',' }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          1,
+          null,
+          2,
+          null,
+          1,
+          null
+        ]
+      },
+      "expected": "1,2",
+      "complexity": 360,
+      "hint": "uniq keeps one null, compact removes it, join combines remaining.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_math_with_coercion",
+      "template": "{{ price | times: quantity | plus: shipping | round: 2 }}",
+      "environment": {
+        "__keys__": [
+          "price",
+          "quantity",
+          "shipping"
+        ],
+        "price": "19.99",
+        "quantity": 3,
+        "shipping": "5.50"
+      },
+      "expected": "65.47",
+      "complexity": 390,
+      "hint": "String prices coerced to numbers for math operations.\n19.99 * 3 + 5.50 = 65.47\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_array_math_aggregation",
+      "template": "{{ prices | map: 'amount' | sum | divided_by: prices.size | round: 2 }}",
+      "environment": {
+        "__keys__": [
+          "prices"
+        ],
+        "prices": [
+          {
+            "__keys__": [
+              "amount"
+            ],
+            "amount": 10
+          },
+          {
+            "__keys__": [
+              "amount"
+            ],
+            "amount": 20
+          },
+          {
+            "__keys__": [
+              "amount"
+            ],
+            "amount": 30
+          }
+        ]
+      },
+      "expected": "20",
+      "complexity": 390,
+      "hint": "Map amounts, sum them, divide by count for average.\n60 / 3 = 20 (integer division). sum filter may not exist in all implementations.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_conditional_filter_result",
+      "template": "{% assign filtered = items | where: 'stock', true %}{{ filtered | map: 'name' | sort | first | default: 'None in stock' }}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          {
+            "__keys__": [
+              "name",
+              "stock"
+            ],
+            "name": "Widget",
+            "stock": false
+          },
+          {
+            "__keys__": [
+              "name",
+              "stock"
+            ],
+            "name": "Gadget",
+            "stock": true
+          },
+          {
+            "__keys__": [
+              "name",
+              "stock"
+            ],
+            "name": "Alpha",
+            "stock": true
+          }
+        ]
+      },
+      "expected": "Alpha",
+      "complexity": 390,
+      "hint": "where filters by stock=true, then processes the result chain.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_nested_objects",
+      "template": "{{ orders | map: 'items' | flatten | map: 'price' | sum }}",
+      "environment": {
+        "__keys__": [
+          "orders"
+        ],
+        "orders": [
+          {
+            "__keys__": [
+              "items"
+            ],
+            "items": [
+              {
+                "__keys__": [
+                  "price"
+                ],
+                "price": 10
+              },
+              {
+                "__keys__": [
+                  "price"
+                ],
+                "price": 20
+              }
+            ]
+          },
+          {
+            "__keys__": [
+              "items"
+            ],
+            "items": [
+              {
+                "__keys__": [
+                  "price"
+                ],
+                "price": 30
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "60",
+      "complexity": 390,
+      "hint": "Flatten nested arrays before aggregating. Total: 10 + 20 + 30 = 60.\nflatten filter required.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_string_to_array_to_string",
+      "template": "{{ text | split: '' | reverse | join: '' }}",
+      "environment": {
+        "__keys__": [
+          "text"
+        ],
+        "text": "hello"
+      },
+      "expected": "olleh",
+      "complexity": 390,
+      "hint": "Split into characters, reverse array, join back. String reversal pattern.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "chain_complex_transformation",
+      "template": "{{ products | where: 'available' | sort: 'price' | map: 'name' | first | default: 'No products' | append: ' is cheapest' }}",
+      "environment": {
+        "__keys__": [
+          "products"
+        ],
+        "products": [
+          {
+            "__keys__": [
+              "name",
+              "price",
+              "available"
+            ],
+            "name": "Expensive",
+            "price": 100,
+            "available": true
+          },
+          {
+            "__keys__": [
+              "name",
+              "price",
+              "available"
+            ],
+            "name": "Cheap",
+            "price": 10,
+            "available": true
+          },
+          {
+            "__keys__": [
+              "name",
+              "price",
+              "available"
+            ],
+            "name": "Unavailable",
+            "price": 5,
+            "available": false
+          }
+        ]
+      },
+      "expected": "Cheap is cheapest",
+      "complexity": 390,
+      "hint": "Filter available, sort by price, get first name, append message.\nFull transformation pipeline.\n"
+    }
+  ]
+}

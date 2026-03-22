@@ -1,0 +1,19 @@
+{
+  "__keys__": [
+    "name",
+    "description",
+    "default",
+    "hint",
+    "defaults"
+  ],
+  "name": "Liquid Ruby",
+  "description": "Core Liquid template engine behavior from Shopify/liquid",
+  "default": true,
+  "hint": "These specs test core Liquid functionality from the reference implementation.\nFailures indicate missing or incorrect Liquid behavior.\n",
+  "defaults": {
+    "__keys__": [
+      "render_errors"
+    ],
+    "render_errors": false
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint",
+      "doc",
+      "required_features",
+      "data_files"
+    ],
+    "hint": "Real Shopify Dream theme benchmark — requires shopify_filters feature",
+    "doc": "implementers/shopify-theme-filters.md",
+    "required_features": [
+      "shopify_filters"
+    ],
+    "data_files": [
+      "_data/theme_database.yml"
+    ]
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "shopify_theme_search_page",
+      "template": "<div class=\"template-search\">\n  <div class=\"container\">\n    <h1 class=\"page-title\">Search Results</h1>\n\n    <div class=\"search-form\">\n      <form action=\"/search\" method=\"get\" role=\"search\">\n        <div class=\"search-form__field\">\n          <input type=\"search\" name=\"q\" class=\"search-form__input\" value=\"{{ search.terms | escape }}\" placeholder=\"Search our store\">\n          <button type=\"submit\" class=\"search-form__button\">Search</button>\n        </div>\n      </form>\n    </div>\n\n    {% if search.performed %}\n      <div class=\"search-results\">\n        <p class=\"search-results__count\">\n          {% if search.results_count == 0 %}\n            No results found for \"{{ search.terms | escape }}\".\n          {% else %}\n            {{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for \"{{ search.terms | escape }}\".\n          {% endif %}\n        </p>\n\n        {% if search.results_count > 0 %}\n          {% assign _results = search.results %}\n          {% paginate _results by 12 %}\n            <div class=\"search-results__items product-grid\">\n              {% for item in _results %}\n                {% if item.object_type == 'product' %}\n                  {% assign product = item %}\n                  {% include 'product-card' %}\n                {% else %}\n                  <div class=\"search-item\">\n                    <h3 class=\"search-item__title\">\n                      <a href=\"{{ item.url }}\">{{ item.title }}</a>\n                    </h3>\n                    <div class=\"search-item__type\">{{ item.object_type | capitalize }}</div>\n                    <div class=\"search-item__excerpt\">\n                      {{ item.content | strip_html | truncatewords: 50 }}\n                    </div>\n                  </div>\n                {% endif %}\n              {% endfor %}\n            </div>\n\n            {% if paginate.pages > 1 %}\n              <div class=\"pagination\">\n                {{ paginate | default_pagination }}\n              </div>\n            {% endif %}\n          {% endpaginate %}\n        {% endif %}\n      </div>\n    {% endif %}\n  </div>\n</div>\n",
+      "filesystem": {
+        "__keys__": [
+          "product-card.liquid"
+        ],
+        "product-card.liquid": "{% comment %}\n  Reusable product card for collection grids and featured products\n{% endcomment %}\n<div class=\"product-card\">\n  <a href=\"{{ product.url }}\" class=\"product-card__link\">\n    <div class=\"product-card__image\">\n      <img src=\"{{ product.featured_image | product_img_url: 'medium' }}\" alt=\"{{ product.title | escape }}\">\n    </div>\n    <div class=\"product-card__info\">\n      <h3 class=\"product-card__title\">{{ product.title }}</h3>\n      <div class=\"product-card__price\">\n        {% if product.compare_at_price > product.price %}\n          <span class=\"product-card__price--sale\">{{ product.price | money }}</span>\n          <span class=\"product-card__price--compare\">{{ product.compare_at_price | money }}</span>\n        {% else %}\n          <span class=\"product-card__price--regular\">{{ product.price | money }}</span>\n        {% endif %}\n      </div>\n    </div>\n  </a>\n  <form action=\"/cart/add\" method=\"post\" class=\"product-card__form\">\n    <input type=\"hidden\" name=\"id\" value=\"{{ product.variants.first.id }}\">\n    <button type=\"submit\" class=\"product-card__button\">Add to Cart</button>\n  </form>\n</div>\n"
+      },
+      "environment": {
+        "__keys__": [
+
+        ]
+      },
+      "expected_pattern": "(?m)template-search.*Search Results.*25 results.*snowboard.*product-card.*\\$.*pagination"
+    }
+  ]
+}

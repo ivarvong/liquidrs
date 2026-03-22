@@ -1,0 +1,26 @@
+{
+  "__keys__": [
+    "name",
+    "description",
+    "default",
+    "hint",
+    "required_features",
+    "defaults"
+  ],
+  "name": "Shopify Theme Dawn",
+  "description": "Real-world Liquid templates from Shopify's Dawn starter theme",
+  "default": true,
+  "hint": "These specs require Shopify-specific Liquid tags and objects that are not part\nof the core Liquid library (e.g., {% schema %}, {% style %}, {% section %}, \nsection.blocks, content_for_header).\n\nTo run these specs, your Liquid implementation must support Shopify theme tags.\n",
+  "required_features": [
+    "core",
+    "shopify_tags",
+    "shopify_objects",
+    "shopify_filters"
+  ],
+  "defaults": {
+    "__keys__": [
+      "render_errors"
+    ],
+    "render_errors": false
+  }
+}

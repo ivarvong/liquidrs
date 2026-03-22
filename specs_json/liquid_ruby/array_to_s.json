@@ -1,0 +1,31 @@
+[
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name"
+    ],
+    "template": "{{ array }}",
+    "environment": {
+      "__keys__": [
+        "array"
+      ],
+      "array": [
+        "hello",
+        "hel\nlo",
+        {
+          "__keys__": [
+            "nested"
+          ],
+          "nested": [
+            "foo",
+            "bar"
+          ]
+        }
+      ]
+    },
+    "expected": "hellohel\nlo{\"nested\"=>[\"foo\", \"bar\"]}",
+    "name": "Array to_s handles escape sequences"
+  }
+]

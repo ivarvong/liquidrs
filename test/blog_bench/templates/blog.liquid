@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ blog.name }} — {{ blog.tagline }}</title>
+  <meta name="description" content="{{ blog.description }}">
+  {% if page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
+  <link rel="stylesheet" href="/assets/css/main.css?v={{ site.asset_version }}">
+</head>
+<body class="blog-index{% if page.featured_post %} has-hero{% endif %}">
+
+  {% render 'nav', site: site, page: page %}
+
+  <main class="layout-main">
+
+    {% if page.featured_post %}
+    {% assign hero = page.featured_post %}
+    <section class="hero-post">
+      <div class="hero-post__image" style="background-image:url({{ hero.cover_image }})"></div>
+      <div class="hero-post__content">
+        <div class="hero-post__meta">
+          {% for tag in hero.tags limit:3 %}
+          <a class="tag tag--{{ tag.slug }}" href="/tag/{{ tag.slug }}">{{ tag.name }}</a>
+          {% endfor %}
+          <time datetime="{{ hero.published_at }}">{{ hero.published_at | date: "%B %-d, %Y" }}</time>
+        </div>
+        <h1 class="hero-post__title">
+          <a href="{{ hero.url }}">{{ hero.title }}</a>
+        </h1>
+        <p class="hero-post__excerpt">{{ hero.excerpt }}</p>
+        <div class="hero-post__author">
+          <img src="{{ hero.author.avatar }}" alt="{{ hero.author.name }}" class="avatar avatar--sm">
+          <span>By <a href="/author/{{ hero.author.slug }}">{{ hero.author.name }}</a></span>
+          <span class="sep">·</span>
+          <span>{{ hero.reading_time }} min read</span>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <div class="content-grid">
+      <section class="post-list">
+        <h2 class="section-title">
+          {% if page.current_tag %}
+            Posts tagged &ldquo;{{ page.current_tag.name }}&rdquo;
+          {% elsif page.current_author %}
+            Posts by {{ page.current_author.name }}
+          {% else %}
+            Latest Articles
+          {% endif %}
+        </h2>
+
+        {% if posts.size == 0 %}
+        <div class="empty-state">
+          <p>No posts found. <a href="/">Back to home</a>.</p>
+        </div>
+        {% else %}
+
+        <div class="post-grid">
+          {% for post in posts %}
+          {% assign card_class = "post-card" %}
+          {% if forloop.first %}{% assign card_class = "post-card post-card--lead" %}{% endif %}
+          {% if post.sponsored %}{% assign card_class = card_class | append: " post-card--sponsored" %}{% endif %}
+          <article class="{{ card_class }}" data-post-id="{{ post.id }}">
+            {% if post.cover_image %}
+            <a class="post-card__image-link" href="{{ post.url }}">
+              <img
+                src="{{ post.cover_image }}"
+                alt="{{ post.title | escape }}"
+                loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
+                width="800" height="450">
+            </a>
+            {% endif %}
+            <div class="post-card__body">
+              <div class="post-card__meta">
+                {% for tag in post.tags limit:2 %}
+                <a class="tag" href="/tag/{{ tag.slug }}">{{ tag.name }}</a>
+                {% endfor %}
+                {% if post.sponsored %}<span class="badge badge--sponsored">Sponsored</span>{% endif %}
+              </div>
+              <h2 class="post-card__title">
+                <a href="{{ post.url }}">{{ post.title }}</a>
+              </h2>
+              <p class="post-card__excerpt">{{ post.excerpt | truncate: 140 }}</p>
+              <footer class="post-card__footer">
+                <div class="post-card__author">
+                  <img src="{{ post.author.avatar }}" alt="{{ post.author.name }}" class="avatar avatar--xs" loading="lazy">
+                  <a href="/author/{{ post.author.slug }}">{{ post.author.name }}</a>
+                </div>
+                <div class="post-card__stats">
+                  <time datetime="{{ post.published_at }}">{{ post.published_at | date: "%b %-d" }}</time>
+                  <span>·</span>
+                  <span>{{ post.reading_time }} min</span>
+                  {% if post.comment_count > 0 %}
+                  <span>·</span>
+                  <span>{{ post.comment_count }} comment{% if post.comment_count != 1 %}s{% endif %}</span>
+                  {% endif %}
+                </div>
+              </footer>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        {% endif %}
+
+        {% render 'pagination', pagination: pagination, base_url: page.base_url %}
+      </section>
+
+      <aside class="sidebar">
+        {% render 'sidebar_about', blog: blog %}
+        {% render 'sidebar_popular', popular_posts: popular_posts %}
+        {% render 'sidebar_tags', tags: all_tags %}
+        {% render 'sidebar_newsletter', blog: blog %}
+      </aside>
+    </div>
+
+  </main>
+
+  {% render 'footer', site: site, blog: blog %}
+
+</body>
+</html>

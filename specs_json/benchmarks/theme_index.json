@@ -1,0 +1,47 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint",
+      "doc",
+      "required_features",
+      "data_files"
+    ],
+    "hint": "Real Shopify Dream theme benchmark — requires shopify_filters feature",
+    "doc": "implementers/shopify-theme-filters.md",
+    "required_features": [
+      "shopify_filters"
+    ],
+    "data_files": [
+      "_data/theme_database.yml"
+    ]
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "shopify_theme_index_page",
+      "template": "<div class=\"template-index\">\n  <!-- Hero Banner -->\n  <div class=\"hero\">\n    <div class=\"hero__content\">\n      <h1 class=\"hero__title\">Welcome to {{ shop.name }}</h1>\n      <p class=\"hero__text\">Shop our latest collection of premium products</p>\n      <a href=\"/collections/all\" class=\"button button--primary\">Shop Now</a>\n    </div>\n  </div>\n\n  <!-- Featured Collection -->\n  <div class=\"section\">\n    <div class=\"container\">\n      <div class=\"section__header\">\n        <h2 class=\"section__title\">Featured Collection</h2>\n      </div>\n      <div class=\"product-grid\">\n        {% for product in collections.frontpage.products limit: 4 %}\n          {% include 'product-card' %}\n        {% endfor %}\n      </div>\n      <div class=\"section__footer\">\n        <a href=\"{{ collections.frontpage.url }}\" class=\"button\">View All</a>\n      </div>\n    </div>\n  </div>\n\n  <!-- Promotional Banner -->\n  <div class=\"promo-banner\">\n    <div class=\"container\">\n      <div class=\"promo-banner__content\">\n        <h2 class=\"promo-banner__title\">Special Offer</h2>\n        <p class=\"promo-banner__text\">Use code WELCOME15 for 15% off your first order</p>\n        <a href=\"/collections/sale\" class=\"button button--secondary\">Shop Sale</a>\n      </div>\n    </div>\n  </div>\n\n  <!-- Latest Products -->\n  <div class=\"section\">\n    <div class=\"container\">\n      <div class=\"section__header\">\n        <h2 class=\"section__title\">New Arrivals</h2>\n      </div>\n      <div class=\"product-grid\">\n        {% for product in collections.all.products limit: 8 %}\n          {% include 'product-card' %}\n        {% endfor %}\n      </div>\n    </div>\n  </div>\n\n  <!-- Testimonials -->\n  <div class=\"section section--alt\">\n    <div class=\"container\">\n      <div class=\"section__header\">\n        <h2 class=\"section__title\">What Our Customers Say</h2>\n      </div>\n      <div class=\"testimonials\">\n        <div class=\"testimonial\">\n          <div class=\"testimonial__content\">\n            <p>\"Amazing quality products and fast shipping. Will definitely shop here again!\"</p>\n          </div>\n          <div class=\"testimonial__author\">- Sarah M.</div>\n        </div>\n        <div class=\"testimonial\">\n          <div class=\"testimonial__content\">\n            <p>\"The customer service was outstanding. They went above and beyond to help me.\"</p>\n          </div>\n          <div class=\"testimonial__author\">- John D.</div>\n        </div>\n        <div class=\"testimonial\">\n          <div class=\"testimonial__content\">\n            <p>\"Best online shopping experience I've ever had. The products exceeded my expectations.\"</p>\n          </div>\n          <div class=\"testimonial__author\">- Emily R.</div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "filesystem": {
+        "__keys__": [
+          "product-card.liquid"
+        ],
+        "product-card.liquid": "{% comment %}\n  Reusable product card for collection grids and featured products\n{% endcomment %}\n<div class=\"product-card\">\n  <a href=\"{{ product.url }}\" class=\"product-card__link\">\n    <div class=\"product-card__image\">\n      <img src=\"{{ product.featured_image | product_img_url: 'medium' }}\" alt=\"{{ product.title | escape }}\">\n    </div>\n    <div class=\"product-card__info\">\n      <h3 class=\"product-card__title\">{{ product.title }}</h3>\n      <div class=\"product-card__price\">\n        {% if product.compare_at_price > product.price %}\n          <span class=\"product-card__price--sale\">{{ product.price | money }}</span>\n          <span class=\"product-card__price--compare\">{{ product.compare_at_price | money }}</span>\n        {% else %}\n          <span class=\"product-card__price--regular\">{{ product.price | money }}</span>\n        {% endif %}\n      </div>\n    </div>\n  </a>\n  <form action=\"/cart/add\" method=\"post\" class=\"product-card__form\">\n    <input type=\"hidden\" name=\"id\" value=\"{{ product.variants.first.id }}\">\n    <button type=\"submit\" class=\"product-card__button\">Add to Cart</button>\n  </form>\n</div>\n"
+      },
+      "environment": {
+        "__keys__": [
+
+        ]
+      },
+      "expected_pattern": "(?m)template-index.*Welcome to.*Featured Collection.*product-card.*\\$.*New Arrivals.*product-card.*Testimonials"
+    }
+  ]
+}

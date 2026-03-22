@@ -1,0 +1,68 @@
+{
+  "customer": {
+    "first_name": "Iris",
+    "last_name": "Navarro",
+    "email": "iris@example.com",
+    "loyalty_tier": "gold"
+  },
+  "order": {
+    "name": "#10428",
+    "processed_at": "2026-03-16 08:41 UTC",
+    "financial_status": "paid",
+    "fulfillment_status": "partially_fulfilled",
+    "cancelled": false,
+    "cancelled_at": "",
+    "subtotal_price": "$612.44",
+    "total_price": "$645.62",
+    "note": "Leave at front desk if concierge is available.",
+    "gift_message": "Happy birthday, Sam. Open the navy box first.",
+    "tags": ["email", "vip", "international"],
+    "discounts": [
+      {"title": "VIP15", "amount": "$48.23"},
+      {"title": "Spring Bundle", "amount": "$12.00"}
+    ],
+    "shipping_lines": [
+      {"title": "Express International", "price": "$21.00"},
+      {"title": "Carbon Neutral Upgrade", "price": "$2.50"}
+    ],
+    "tax_lines": [
+      {"title": "State tax", "rate_label": "6.25%", "price": "$24.11"},
+      {"title": "City tax", "rate_label": "1.75%", "price": "$6.80"},
+      {"title": "Import fee", "rate_label": "0.85%", "price": "$3.00"}
+    ],
+    "transactions": [
+      {"kind": "sale", "gateway": "Shop Pay", "amount": "$645.62", "status": "success"},
+      {"kind": "authorization", "gateway": "Gift Card", "amount": "$40.00", "status": "success"}
+    ],
+    "line_items": [
+      {"title": "Wool Overshirt", "variant_title": "Charcoal / M", "sku": "OUT-WS-CH-M", "quantity": 1, "price": "$118.00", "final_line_price": "$118.00", "discounts": [], "properties": [{"name": "Warehouse", "value": "Berlin"}]},
+      {"title": "Merino Crew Tee", "variant_title": "Bone / L", "sku": "TOP-MC-BN-L", "quantity": 2, "price": "$42.00", "final_line_price": "$75.60", "discounts": [{"title": "VIP15", "amount": "$8.40"}], "properties": [{"name": "Bundle", "value": "Travel Capsule"}]},
+      {"title": "Japanese Selvedge Denim", "variant_title": "Rinse / 31", "sku": "DEN-SD-RI-31", "quantity": 1, "price": "$132.00", "final_line_price": "$118.80", "discounts": [{"title": "VIP15", "amount": "$13.20"}], "properties": [{"name": "Hem", "value": "No hem"}]},
+      {"title": "Trail Sock Set", "variant_title": "Mixed / 3 Pack", "sku": "ACC-TS-MX-3", "quantity": 1, "price": "$28.00", "final_line_price": "$23.80", "discounts": [{"title": "VIP15", "amount": "$4.20"}], "properties": []},
+      {"title": "Leather Weekender", "variant_title": "Navy", "sku": "BAG-LW-NV", "quantity": 1, "price": "$210.00", "final_line_price": "$178.50", "discounts": [{"title": "VIP15", "amount": "$31.50"}], "properties": [{"name": "Monogram", "value": "S.N."}]},
+      {"title": "Travel Pouch", "variant_title": "Navy", "sku": "ACC-TP-NV", "quantity": 1, "price": "$24.00", "final_line_price": "$12.00", "discounts": [{"title": "Spring Bundle", "amount": "$12.00"}], "properties": []},
+      {"title": "Waterproof Field Cap", "variant_title": "Olive", "sku": "ACC-FC-OL", "quantity": 1, "price": "$36.00", "final_line_price": "$30.60", "discounts": [{"title": "VIP15", "amount": "$5.40"}], "properties": []},
+      {"title": "Canvas Sneaker", "variant_title": "White / 43", "sku": "SHO-CS-WH-43", "quantity": 1, "price": "$64.00", "final_line_price": "$54.40", "discounts": [{"title": "VIP15", "amount": "$9.60"}], "properties": [{"name": "Extra laces", "value": "Yes"}]},
+      {"title": "Tech Organizer", "variant_title": "Black", "sku": "ACC-TO-BK", "quantity": 1, "price": "$31.00", "final_line_price": "$26.35", "discounts": [{"title": "VIP15", "amount": "$4.65"}], "properties": [{"name": "Packing note", "value": "Gift wrap"}]}
+    ]
+  },
+  "shipping_address": {
+    "name": "Iris Navarro",
+    "address1": "89 Rue de Rennes",
+    "address2": "Apt 12B",
+    "city": "Paris",
+    "province_code": "IDF",
+    "zip": "75006",
+    "country": "France"
+  },
+  "billing_address": {
+    "name": "Iris Navarro",
+    "address1": "89 Rue de Rennes",
+    "address2": "Apt 12B",
+    "city": "Paris",
+    "province_code": "IDF",
+    "zip": "75006",
+    "country": "France"
+  },
+  "support_url": "https://example.test/help/orders/10428"
+}

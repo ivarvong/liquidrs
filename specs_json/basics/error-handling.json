@@ -1,0 +1,832 @@
+[
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "division_by_zero_lax",
+    "template": "{{ 10 | divided_by: 0 }}",
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "divided by 0"
+      ]
+    },
+    "complexity": 200,
+    "error_mode": "lax",
+    "hint": "Division by zero should raise a render error in lax mode.\nThe error message should contain \"divided by 0\" (case-insensitive).\nWe check for the error being raised, not the exact message format.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "division_by_zero_with_float_lax",
+    "template": "{{ 10.0 | divided_by: 0.0 }}",
+    "expected": "Infinity",
+    "complexity": 210,
+    "error_mode": "lax",
+    "hint": "Float division by zero in Liquid returns \"Infinity\" following standard\nfloating-point arithmetic behavior. This differs from integer division by zero\nwhich returns an error message. The implementation respects IEEE 754 floating-point\nstandards where dividing by 0.0 produces infinity rather than an error.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "modulo_by_zero_lax",
+    "template": "{{ 10 | modulo: 0 }}",
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "divided by 0"
+      ]
+    },
+    "complexity": 215,
+    "error_mode": "lax",
+    "hint": "Modulo by zero should raise a render error in lax mode.\nThe error message should contain \"divided by 0\" (case-insensitive).\nWe check for the error being raised, not the exact message format.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "undefined_variable_lax",
+    "template": "{{ missing_var }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 205,
+    "error_mode": "lax",
+    "hint": "In lax mode, undefined variables render as empty strings (nil output).\nThe variable lookup system should return nil for variables not found\nin the context. This is fundamental to Liquid's forgiving error handling.\nDo not throw errors or warnings for missing variables in lax mode.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "undefined_variable_strict_in_liquid_ruby",
+    "template": "{{ missing_var }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 230,
+    "error_mode": "strict",
+    "hint": "In liquid-ruby, strict mode only affects parsing, not runtime variable\nlookup. Undefined variables still render as empty strings. Other\nimplementations may raise errors for undefined variables in strict mode.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "property_access_on_nil_lax",
+    "template": "{{ missing.property }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 220,
+    "error_mode": "lax",
+    "hint": "Accessing properties on nil/undefined values should fail gracefully in lax mode.\nWhen 'missing' resolves to nil, .property access should also return nil\n(empty string output). This is nil-safe navigation - each property access\nchecks if the base is nil before attempting to access. Prevents null\npointer exceptions in templates.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "property_access_on_nil_strict_in_liquid_ruby",
+    "template": "{{ missing.property }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 245,
+    "error_mode": "strict",
+    "hint": "In liquid-ruby, strict mode only affects parsing. Property access on\nundefined variables still returns nil (empty output). Other implementations\nmay raise errors for property access on undefined variables in strict mode.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "property_access_on_non_object_lax",
+    "template": "{{ number.property }}",
+    "environment": {
+      "__keys__": [
+        "number"
+      ],
+      "number": 42
+    },
+    "expected": "",
+    "complexity": 235,
+    "error_mode": "lax",
+    "hint": "Attempting to access properties on primitive types (numbers, strings)\nshould return nil in lax mode. The number 42 doesn't have a 'property'\nattribute, so gracefully return nil. Some implementations may have\nspecial handling for string methods (like .size), but unknown properties\nshould always return nil on primitives.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "array_access_on_non_array_lax",
+    "template": "{{ string[0] }}",
+    "environment": {
+      "__keys__": [
+        "string"
+      ],
+      "string": "hello"
+    },
+    "expected": "",
+    "complexity": 240,
+    "error_mode": "lax",
+    "hint": "Bracket notation on non-indexable types should return nil in lax mode.\nWhile strings might support indexing in some implementations, attempting\nto index a string as an array should fail gracefully. Only proper arrays\nand hashes should support bracket notation. Return nil for incompatible\ntype access.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "unknown_filter_lax",
+    "template": "{{ 'hello' | nonexistent_filter }}",
+    "expected": "hello",
+    "complexity": 250,
+    "error_mode": "lax",
+    "hint": "In lax mode, unknown filters should be silently ignored, passing through\nthe input value unchanged. This allows templates to degrade gracefully\nwhen filters are removed or unavailable. The filter chain continues with\nthe original value as if the unknown filter wasn't there. This is critical\nfor backward compatibility.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "unknown_filter_strict_in_liquid_ruby",
+    "template": "{{ 'hello' | nonexistent_filter }}",
+    "expected": "hello",
+    "complexity": 270,
+    "error_mode": "strict",
+    "hint": "In liquid-ruby, unknown filters are ignored even in strict mode.\nThe filter passes through its input unchanged, like lax mode.\nOther implementations may raise errors for unknown filters in strict mode.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "filter_with_invalid_argument_lax",
+    "template": "{{ 'hello' | slice: 'not a number' }}",
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "invalid integer"
+      ]
+    },
+    "complexity": 255,
+    "error_mode": "lax",
+    "hint": "Filters that expect numeric arguments should raise a render error when\ngiven invalid input. The slice filter expects an integer index but gets\na string. The error message should contain \"invalid integer\" (case-insensitive).\nWe check for the error being raised, not the exact message format.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "chained_filter_error_propagation_lax",
+    "template": "{{ 'test' | nonexistent | upcase }}",
+    "expected": "TEST",
+    "complexity": 100,
+    "error_mode": "lax",
+    "hint": "When an unknown filter appears in a chain in lax mode, it passes through\nits input unchanged, and the chain continues. Here 'nonexistent' passes\n'test' through unchanged, then upcase converts it to 'TEST'. Error\npropagation in filter chains should not break subsequent filters in\nlax mode. Each filter processes what it receives.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "complexity",
+      "error_mode",
+      "errors",
+      "hint"
+    ],
+    "name": "unknown_tag_lax",
+    "template": "{% nonexistent_tag %}content{% endnonexistent_tag %}",
+    "complexity": 280,
+    "error_mode": "lax",
+    "errors": {
+      "__keys__": [
+        "parse_error"
+      ],
+      "parse_error": [
+        "Unknown tag"
+      ]
+    },
+    "hint": "In Liquid, unknown tags cause a parse error even in lax mode, rather than\nbeing rendered as raw text. The parser detects unknown tags and raises a\nSyntaxError with \"Unknown tag 'nonexistent_tag'\". This provides immediate\nfeedback about invalid template syntax rather than silently outputting\nthe tag syntax as text.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "complexity",
+      "error_mode",
+      "errors",
+      "hint"
+    ],
+    "name": "unknown_tag_strict_parse_error",
+    "template": "{% nonexistent_tag %}content{% endnonexistent_tag %}",
+    "complexity": 300,
+    "error_mode": "strict",
+    "errors": {
+      "__keys__": [
+        "parse_error"
+      ],
+      "parse_error": [
+        "Unknown tag"
+      ]
+    },
+    "hint": "In liquid-ruby strict mode, unknown tags cause a parse error rather than\na render error. The template fails to parse with \"Unknown tag 'nonexistent_tag'\".\nThis is stricter than lax mode which outputs tags as raw text.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "complexity",
+      "error_mode",
+      "errors",
+      "hint"
+    ],
+    "name": "malformed_syntax_unclosed_tag_lax",
+    "template": "{% if true %}hello",
+    "complexity": 320,
+    "error_mode": "lax",
+    "errors": {
+      "__keys__": [
+        "parse_error"
+      ],
+      "parse_error": [
+        "'if' tag was never closed"
+      ]
+    },
+    "hint": "Syntax errors should always raise errors even in lax mode, because the\ntemplate cannot be parsed correctly. An unclosed 'if' tag makes the\ntemplate structure ambiguous. The parser should detect when block tags\n(if, for, case, etc.) are not properly closed before end-of-template.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "complexity",
+      "error_mode",
+      "expected",
+      "hint"
+    ],
+    "name": "malformed_syntax_invalid_filter_separator",
+    "template": "{{ 'hello' || upcase }}",
+    "complexity": 100,
+    "error_mode": "lax",
+    "expected": "HELLO",
+    "hint": "QUIRK: Double pipes (||) in lax mode are treated as a single pipe followed\nby a blank token, then another filter. The lexer interprets '||' as '|'\nfollowed by '|upcase'. This quirky behavior is specific to lax mode.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "very_long_string_filter",
+    "template": "{{ long_string | size }}",
+    "environment": {
+      "__keys__": [
+        "long_string"
+      ],
+      "long_string": {
+        "__keys__": [
+          "instantiate:LongString"
+        ],
+        "instantiate:LongString": {
+          "__keys__": [
+            "length"
+          ],
+          "length": 100000
+        }
+      }
+    },
+    "expected": "100000",
+    "complexity": 100,
+    "error_mode": "lax",
+    "hint": "Filters should handle very long strings without crashing. The size filter\nshould work on strings of any length. While there may be practical limits\n(memory, timeout), the filter logic itself should not have hardcoded\nlength restrictions. This tests that filters properly handle edge cases\nin input size. The data field here uses Ruby syntax to generate a long\nstring; adapt based on your spec processing system.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "deeply_nested_property_access_lax",
+    "template": "{{ a.b.c.d.e.f.g.h.i.j }}",
+    "environment": {
+      "__keys__": [
+        "a"
+      ],
+      "a": {
+        "__keys__": [
+          "b"
+        ],
+        "b": {
+          "__keys__": [
+            "c"
+          ],
+          "c": {
+            "__keys__": [
+              "d"
+            ],
+            "d": {
+              "__keys__": [
+                "e"
+              ],
+              "e": {
+                "__keys__": [
+                  "f"
+                ],
+                "f": {
+                  "__keys__": [
+                    "g"
+                  ],
+                  "g": {
+                    "__keys__": [
+                      "h"
+                    ],
+                    "h": {
+                      "__keys__": [
+                        "i"
+                      ],
+                      "i": {
+                        "__keys__": [
+
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected": "",
+    "complexity": 310,
+    "error_mode": "lax",
+    "hint": "Deep property access chains should work up to the point where a property\ndoesn't exist. Here the chain reaches 'i' (an empty object), then accessing\n.j returns nil. The system should handle arbitrary nesting depth without\nstack overflow or recursion limits. Each property access should be\nnil-safe, returning nil as soon as any intermediate value is nil or\ndoesn't have the requested property.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "filter_on_nil_value_lax",
+    "template": "{{ missing | upcase }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 225,
+    "error_mode": "lax",
+    "hint": "Filters applied to nil/undefined variables should handle nil input gracefully.\nThe upcase filter receives nil as input (since 'missing' is undefined).\nFilters should check for nil input and either return nil or handle it\nappropriately. Most filters return nil when given nil input. This prevents\nerrors when applying filters in filter chains where earlier values might\nbe nil.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "negative_array_index_out_of_bounds_lax",
+    "template": "{{ items[-10] }}",
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": "",
+    "complexity": 100,
+    "error_mode": "lax",
+    "hint": "Negative array indices that go beyond the array bounds should return nil.\nThe array has 3 elements, so [-10] would be index -7 when adjusted,\nwhich is out of bounds. Array access should validate indices (both positive\nand negative) and return nil for out-of-bounds access in lax mode. Never\nthrow exceptions for array index errors in lax mode.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "undefined_variable_in_filter_argument_lax",
+    "template": "{{ 'hello' | slice: missing_index }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "invalid integer"
+      ]
+    },
+    "complexity": 275,
+    "error_mode": "lax",
+    "hint": "When a filter argument references an undefined variable (nil), the slice\nfilter should raise a render error since it expects an integer.\nThe error message should contain \"invalid integer\" (case-insensitive).\nWe check for the error being raised, not the exact message format.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "error_in_nested_block_lax",
+    "template": "{% for item in items %}{{ item.missing }}{% endfor %}",
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        {
+          "__keys__": [
+            "name"
+          ],
+          "name": "a"
+        },
+        {
+          "__keys__": [
+            "name"
+          ],
+          "name": "b"
+        }
+      ]
+    },
+    "expected": "",
+    "complexity": 100,
+    "error_mode": "lax",
+    "hint": "Errors inside loops or other block structures should be handled per-iteration\nin lax mode. Each iteration tries to access .missing on an item, which\ndoesn't exist. Each access returns nil (empty string). The loop continues\nnormally. Errors inside blocks should not break the block execution in\nlax mode. Each iteration is independent in terms of error handling.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "strict_mode_with_nil_safe_access",
+    "template": "{{ user.profile.name | default: 'Anonymous' }}",
+    "environment": {
+      "__keys__": [
+        "user"
+      ],
+      "user": {
+        "__keys__": [
+          "profile"
+        ],
+        "profile": null
+      }
+    },
+    "expected": "Anonymous",
+    "complexity": 295,
+    "error_mode": "strict",
+    "hint": "Even in strict mode, nil-safe property access should work when the value\nis explicitly nil (not undefined). Here 'profile' exists but is nil, so\n.name returns nil, which is passed to the default filter. Strict mode\nerrors on undefined variables, but explicit nil values should be handled\ngracefully. The default filter provides a fallback for nil values.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "complexity",
+      "error_mode",
+      "expected",
+      "hint"
+    ],
+    "name": "empty_filter_chain_lax",
+    "template": "{{ 'hello' | }}",
+    "complexity": 100,
+    "error_mode": "lax",
+    "expected": "hello",
+    "hint": "QUIRK: A trailing pipe with no filter name is silently ignored in lax mode.\nThe parser treats the empty filter chain as a no-op, passing through the\noriginal value unchanged.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "recursive_variable_reference",
+    "template": "{{ a }}",
+    "environment": {
+      "__keys__": [
+        "a",
+        "b"
+      ],
+      "a": "{{ b }}",
+      "b": "{{ a }}"
+    },
+    "expected": "{{ b }}",
+    "complexity": 100,
+    "error_mode": "lax",
+    "hint": "Variable values should not be recursively parsed as Liquid templates.\nWhen 'a' contains \"{{ b }}\", it should be output literally, not parsed\nas a nested template. Liquid does not support recursive template expansion\nin variable values. The string \"{{ b }}\" is just text data. This prevents\ninfinite recursion and keeps the parser simple. Only the original template\nis parsed, not variable contents.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "error_on_line_5_precise",
+    "template": "line 1\nline 2\nline 3\nline 4\n{{ 10 | divided_by: 0 }}\n",
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "line 5",
+        "divided by 0"
+      ]
+    },
+    "complexity": 500,
+    "error_mode": "lax",
+    "hint": "HIGH COMPLEXITY: This spec checks that the error message includes the\nprecise line number \"line 5\". Implementations must track line numbers\naccurately through multi-line templates. Only implement this if your\nerror messages include line number information.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "error_on_line_10_precise",
+    "template": "1\n2\n3\n4\n5\n6\n7\n8\n9\n{{ x | modulo: 0 }}\n",
+    "environment": {
+      "__keys__": [
+        "x"
+      ],
+      "x": 100
+    },
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "line 10",
+        "divided by 0"
+      ]
+    },
+    "complexity": 510,
+    "error_mode": "lax",
+    "hint": "HIGH COMPLEXITY: Verifies line 10 appears in the error. Tests that\nline counting works correctly for deeper templates. The modulo error\noccurs on line 10 of the template.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "error_in_partial_shows_partial_name_precise",
+    "template": "{% render 'math_helper' %}",
+    "filesystem": {
+      "__keys__": [
+        "math_helper.liquid"
+      ],
+      "math_helper.liquid": "{{ n | divided_by: 0 }}"
+    },
+    "environment": {
+      "__keys__": [
+        "n"
+      ],
+      "n": 42
+    },
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "math_helper",
+        "divided by 0"
+      ]
+    },
+    "complexity": 520,
+    "error_mode": "lax",
+    "hint": "HIGH COMPLEXITY: Verifies the partial name \"math_helper\" appears in\nthe exception message. Implementations should identify which partial\ncaused the error to help with debugging. The exception should include\nboth the partial name and the error description.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "error_in_partial_line_3_precise",
+    "template": "{% render 'multiline' %}",
+    "filesystem": {
+      "__keys__": [
+        "multiline.liquid"
+      ],
+      "multiline.liquid": "first line\nsecond line\n{{ bad | divided_by: 0 }}\n"
+    },
+    "environment": {
+      "__keys__": [
+        "bad"
+      ],
+      "bad": 99
+    },
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "multiline",
+        "line 3",
+        "divided by 0"
+      ]
+    },
+    "complexity": 550,
+    "error_mode": "lax",
+    "hint": "HIGH COMPLEXITY: Verifies both partial name AND line number within\nthe partial appear in the error. The error occurs on line 3 of the\n\"multiline\" partial. This tests comprehensive error location tracking.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "filesystem",
+      "environment",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "error_in_nested_partial_precise",
+    "template": "{% render 'outer_wrapper' %}",
+    "filesystem": {
+      "__keys__": [
+        "outer_wrapper.liquid",
+        "inner_math.liquid"
+      ],
+      "outer_wrapper.liquid": "wrapper start\n{% render 'inner_math' %}\nwrapper end\n",
+      "inner_math.liquid": "{{ x | divided_by: 0 }}"
+    },
+    "environment": {
+      "__keys__": [
+        "x"
+      ],
+      "x": 7
+    },
+    "errors": {
+      "__keys__": [
+        "render_error"
+      ],
+      "render_error": [
+        "inner_math",
+        "divided by 0"
+      ]
+    },
+    "complexity": 580,
+    "error_mode": "lax",
+    "hint": "HIGH COMPLEXITY: When an error occurs in a nested partial, the\ninnermost partial name should appear in the exception. Here\n\"outer_wrapper\" renders \"inner_math\" which has the error. The\nexception should identify \"inner_math\" as the error source.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "errors",
+      "complexity",
+      "error_mode",
+      "hint"
+    ],
+    "name": "parse_error_shows_line_number_precise",
+    "template": "valid line\nvalid line\n{% if true\n",
+    "errors": {
+      "__keys__": [
+        "parse_error"
+      ],
+      "parse_error": [
+        "line 3"
+      ]
+    },
+    "complexity": 530,
+    "error_mode": "lax",
+    "hint": "HIGH COMPLEXITY: Parse errors should also include precise line numbers.\nThe malformed {% if tag is on line 3. The parse error message should\nindicate where the syntax problem was detected.\n"
+  }
+]

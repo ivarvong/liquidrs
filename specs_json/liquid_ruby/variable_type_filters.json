@@ -1,0 +1,844 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint",
+      "minimum_complexity"
+    ],
+    "hint": "These specs test Ruby-specific behavior of first, last, and size filters.\nSee docs/implementers/ruby-quirks.md for the complete type reference tables.\n\nKey quirks:\n- int | size returns 8 (Ruby Integer#size = byte representation)\n- float | size returns 0 (Float has no size method)\n- hash | first returns key+value concatenated\n- hash | last returns empty\n",
+    "minimum_complexity": 300
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected",
+        "hint"
+      ],
+      "name": "filter_float_global_first_last_size",
+      "complexity": 300,
+      "template": "float, first:{{- f | first }}\nfloat, last:{{- f | last }}\nfloat, size:{{- f | size }}\n",
+      "environment": {
+        "__keys__": [
+          "f"
+        ],
+        "f": 3.14
+      },
+      "expected": "float, first:\nfloat, last:\nfloat, size:0\n",
+      "hint": "Ruby quirk: float | size returns 0, float.size returns empty.\nSee docs/implementers/ruby-quirks.md for details.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_int_global_first_last_size",
+      "complexity": 300,
+      "hint": "Ruby quirk: int | size returns 8 (byte representation on 64-bit).\nSee docs/implementers/ruby-quirks.md for details.\n",
+      "template": "int, first:{{- i | first }}\nint, last:{{- i | last }}\nint, size:{{- i | size }}\n",
+      "environment": {
+        "__keys__": [
+          "i"
+        ],
+        "i": 42
+      },
+      "expected": "int, first:\nint, last:\nint, size:8\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected",
+        "hint"
+      ],
+      "name": "filter_bool_true_global_first_last_size",
+      "complexity": 300,
+      "template": "bool, first:{{- b | first }}\nbool, last:{{- b | last }}\nbool, size:{{- b | size }}\n",
+      "environment": {
+        "__keys__": [
+          "b"
+        ],
+        "b": true
+      },
+      "expected": "bool, first:\nbool, last:\nbool, size:0\n",
+      "hint": "Ruby quirk: bool | size returns 0.\nSee docs/implementers/ruby-quirks.md for details.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected",
+        "hint"
+      ],
+      "name": "filter_bool_false_global_first_last_size",
+      "complexity": 300,
+      "template": "bool, first:{{- b | first }}\nbool, last:{{- b | last }}\nbool, size:{{- b | size }}\n",
+      "environment": {
+        "__keys__": [
+          "b"
+        ],
+        "b": false
+      },
+      "expected": "bool, first:\nbool, last:\nbool, size:0\n",
+      "hint": "Ruby quirk: bool | size returns 0.\nSee docs/implementers/ruby-quirks.md for details.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_string_global_first_last_size",
+      "complexity": 300,
+      "hint": "first/last filters work on strings and return the first/last character.\nsize returns the string length.\n",
+      "template": "string, first:{{- s | first }}\nstring, last:{{- s | last }}\nstring, size:{{- s | size }}\n",
+      "environment": {
+        "__keys__": [
+          "s"
+        ],
+        "s": "hello"
+      },
+      "expected": "string, first:h\nstring, last:o\nstring, size:5\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_nil_global_first_last_size",
+      "complexity": 300,
+      "template": "nil, first:{{- n | first }}\nnil, last:{{- n | last }}\nnil, size:{{- n | size }}\n",
+      "environment": {
+        "__keys__": [
+          "n"
+        ],
+        "n": null
+      },
+      "expected": "nil, first:\nnil, last:\nnil, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_array_global_first_last_size",
+      "complexity": 300,
+      "template": "array, first:{{- arr | first }}\narray, last:{{- arr | last }}\narray, size:{{- arr | size }}\n",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": "array, first:1\narray, last:5\narray, size:5\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_empty_array_global_first_last_size",
+      "complexity": 300,
+      "template": "empty_array, first:{{- arr | first }}\nempty_array, last:{{- arr | last }}\nempty_array, size:{{- arr | size }}\n",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+
+        ]
+      },
+      "expected": "empty_array, first:\nempty_array, last:\nempty_array, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_hash_global_first_last_size",
+      "complexity": 300,
+      "hint": "hash | first returns first key+value concatenated, hash | last returns empty",
+      "template": "hash, first:{{- h | first }}\nhash, last:{{- h | last }}\nhash, size:{{- h | size }}\n",
+      "environment": {
+        "__keys__": [
+          "h"
+        ],
+        "h": {
+          "__keys__": [
+            "a",
+            "b"
+          ],
+          "a": 1,
+          "b": 2
+        }
+      },
+      "expected": "hash, first:a1\nhash, last:\nhash, size:2\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected",
+        "hint"
+      ],
+      "name": "filter_empty_hash_global_first_last_size",
+      "complexity": 300,
+      "template": "empty_hash, first:{{- h | first }}\nempty_hash, last:{{- h | last }}\nempty_hash, size:{{- h | size }}\n",
+      "environment": {
+        "__keys__": [
+          "h"
+        ],
+        "h": {
+          "__keys__": [
+
+          ]
+        }
+      },
+      "expected": "empty_hash, first:\nempty_hash, last:\nempty_hash, size:0\n",
+      "hint": "Ruby quirk: hash | first returns key+value concatenated, hash | last returns empty.\nSee docs/implementers/ruby-quirks.md for details.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_drop_global_first_last_size",
+      "complexity": 300,
+      "template": "drop, first:{{- d | first }}\ndrop, last:{{- d | last }}\ndrop, size:{{- d | size }}\n",
+      "environment": {
+        "__keys__": [
+          "d"
+        ],
+        "d": {
+          "__keys__": [
+            "instantiate:IntegerDrop"
+          ],
+          "instantiate:IntegerDrop": {
+            "__keys__": [
+              "value"
+            ],
+            "value": 42
+          }
+        }
+      },
+      "expected": "drop, first:\ndrop, last:\ndrop, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_hash_properties_first_last_size",
+      "complexity": 300,
+      "hint": "Tests first/last/size on various types as hash properties.\nfirst/last work on strings and return first/last character.\n",
+      "template": "hash.f, first:{{- hash.f | first }}\nhash.f, last:{{- hash.f | last }}\nhash.f, size:{{- hash.f | size }}\nhash.i, first:{{- hash.i | first }}\nhash.i, last:{{- hash.i | last }}\nhash.i, size:{{- hash.i | size }}\nhash.b, first:{{- hash.b | first }}\nhash.b, last:{{- hash.b | last }}\nhash.b, size:{{- hash.b | size }}\nhash.s, first:{{- hash.s | first }}\nhash.s, last:{{- hash.s | last }}\nhash.s, size:{{- hash.s | size }}\nhash.arr, first:{{- hash.arr | first }}\nhash.arr, last:{{- hash.arr | last }}\nhash.arr, size:{{- hash.arr | size }}\nhash.nested, first:{{- hash.nested | first }}\nhash.nested, last:{{- hash.nested | last }}\nhash.nested, size:{{- hash.nested | size }}\n",
+      "environment": {
+        "__keys__": [
+          "hash"
+        ],
+        "hash": {
+          "__keys__": [
+            "f",
+            "i",
+            "b",
+            "s",
+            "arr",
+            "nested"
+          ],
+          "f": 3.14,
+          "i": 42,
+          "b": true,
+          "s": "hello",
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "nested": {
+            "__keys__": [
+              "x"
+            ],
+            "x": 10
+          }
+        }
+      },
+      "expected": "hash.f, first:\nhash.f, last:\nhash.f, size:0\nhash.i, first:\nhash.i, last:\nhash.i, size:8\nhash.b, first:\nhash.b, last:\nhash.b, size:0\nhash.s, first:h\nhash.s, last:o\nhash.s, size:5\nhash.arr, first:1\nhash.arr, last:3\nhash.arr, size:3\nhash.nested, first:x10\nhash.nested, last:\nhash.nested, size:1\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_array_containing_types_first",
+      "complexity": 300,
+      "hint": "Array containing float, int, bool, string, array, hash - test first",
+      "template": "{{ arr | first }}",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+          3.14,
+          42,
+          true,
+          "hello",
+          [
+            1,
+            2
+          ],
+          {
+            "__keys__": [
+              "a"
+            ],
+            "a": 1
+          }
+        ]
+      },
+      "expected": "3.14"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_array_containing_types_last",
+      "complexity": 300,
+      "hint": "Array containing various types - last returns hash's inspect string",
+      "template": "{{ arr | last }}",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+          3.14,
+          42,
+          true,
+          "hello",
+          [
+            1,
+            2
+          ],
+          {
+            "__keys__": [
+              "a"
+            ],
+            "a": 1
+          }
+        ]
+      },
+      "expected": "{\"a\"=>1}"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_array_containing_types_size",
+      "complexity": 300,
+      "template": "{{ arr | size }}",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+          3.14,
+          42,
+          true,
+          "hello",
+          [
+            1,
+            2
+          ],
+          {
+            "__keys__": [
+              "a"
+            ],
+            "a": 1
+          }
+        ]
+      },
+      "expected": "6"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_hash_containing_types_first_last_size",
+      "complexity": 300,
+      "hint": "Hash containing all types as values",
+      "template": "hash, first:{{- hash | first }}\nhash, size:{{- hash | size }}\n",
+      "environment": {
+        "__keys__": [
+          "hash"
+        ],
+        "hash": {
+          "__keys__": [
+            "float_val",
+            "int_val",
+            "bool_val",
+            "string_val",
+            "array_val",
+            "hash_val"
+          ],
+          "float_val": 3.14,
+          "int_val": 42,
+          "bool_val": true,
+          "string_val": "hello",
+          "array_val": [
+            1,
+            2
+          ],
+          "hash_val": {
+            "__keys__": [
+              "nested"
+            ],
+            "nested": true
+          }
+        }
+      },
+      "expected": "hash, first:float_val3.14\nhash, size:6\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "property_access_array_first_last_size",
+      "complexity": 300,
+      "hint": "Using .first, .last, .size property access on arrays",
+      "template": "arr.first:{{- arr.first }}\narr.last:{{- arr.last }}\narr.size:{{- arr.size }}\n",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+          10,
+          20,
+          30
+        ]
+      },
+      "expected": "arr.first:10\narr.last:30\narr.size:3\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "property_access_hash_first_last_size",
+      "complexity": 300,
+      "hint": "Using .first, .last, .size property access on hashes",
+      "template": "h.first:{{- h.first }}\nh.last:{{- h.last }}\nh.size:{{- h.size }}\n",
+      "environment": {
+        "__keys__": [
+          "h"
+        ],
+        "h": {
+          "__keys__": [
+            "a",
+            "b"
+          ],
+          "a": 1,
+          "b": 2
+        }
+      },
+      "expected": "h.first:a1\nh.last:\nh.size:2\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "property_access_string_size",
+      "complexity": 300,
+      "hint": "Strings support .size property access",
+      "template": "{{ s.size }}",
+      "environment": {
+        "__keys__": [
+          "s"
+        ],
+        "s": "hello"
+      },
+      "expected": "5"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "expected"
+      ],
+      "name": "filter_range_first_last_size",
+      "complexity": 300,
+      "template": "{%- assign r = (1..5) -%}\nrange, first:{{- r | first }}\nrange, last:{{- r | last }}\nrange, size:{{- r | size }}\n",
+      "expected": "range, first:1\nrange, last:5\nrange, size:5\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "expected"
+      ],
+      "name": "property_access_range_first_last_size",
+      "complexity": 300,
+      "template": "{%- assign r = (1..5) -%}\nrange.first:{{- r.first }}\nrange.last:{{- r.last }}\nrange.size:{{- r.size }}\n",
+      "expected": "range.first:1\nrange.last:5\nrange.size:5\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_undefined_first_last_size",
+      "complexity": 300,
+      "template": "undefined, first:{{- undefined | first }}\nundefined, last:{{- undefined | last }}\nundefined, size:{{- undefined | size }}\n",
+      "environment": {
+        "__keys__": [
+
+        ]
+      },
+      "expected": "undefined, first:\nundefined, last:\nundefined, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_integerdrop_first_last_size",
+      "complexity": 300,
+      "hint": "Ruby quirk: int | size returns 8 (byte representation on 64-bit).\nSee docs/implementers/ruby-quirks.md for details.\n",
+      "template": "drop value:{{- d }}\ndrop, first:{{- d | first }}\ndrop, last:{{- d | last }}\ndrop, size:{{- d | size }}\n",
+      "environment": {
+        "__keys__": [
+          "d"
+        ],
+        "d": {
+          "__keys__": [
+            "instantiate:IntegerDrop"
+          ],
+          "instantiate:IntegerDrop": {
+            "__keys__": [
+              "value"
+            ],
+            "value": 99
+          }
+        }
+      },
+      "expected": "drop value:99\ndrop, first:\ndrop, last:\ndrop, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_booleandrop_first_last_size",
+      "complexity": 300,
+      "hint": "Ruby quirk: bool | size returns 0.\nSee docs/implementers/ruby-quirks.md for details.\n",
+      "template": "drop value:{{- d }}\ndrop, first:{{- d | first }}\ndrop, last:{{- d | last }}\ndrop, size:{{- d | size }}\n",
+      "environment": {
+        "__keys__": [
+          "d"
+        ],
+        "d": {
+          "__keys__": [
+            "instantiate:BooleanDrop"
+          ],
+          "instantiate:BooleanDrop": {
+            "__keys__": [
+              "value"
+            ],
+            "value": true
+          }
+        }
+      },
+      "expected": "drop value:Yay\ndrop, first:\ndrop, last:\ndrop, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_negative_int_size",
+      "complexity": 300,
+      "hint": "Ruby quirk: int | size returns 8 (byte representation on 64-bit).\nSee docs/implementers/ruby-quirks.md for details.\n",
+      "template": "{{ i | size }}",
+      "environment": {
+        "__keys__": [
+          "i"
+        ],
+        "i": -999999
+      },
+      "expected": "8"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_zero_values_first_last_size",
+      "complexity": 300,
+      "hint": "Ruby quirks: int | size = 8 (byte size), float | size = 0.\nSee docs/implementers/ruby-quirks.md for complete type reference.\n",
+      "template": "zero_int, first:{{- i | first }}\nzero_int, size:{{- i | size }}\nzero_float, first:{{- f | first }}\nzero_float, size:{{- f | size }}\nempty_string, size:{{- s | size }}\n",
+      "environment": {
+        "__keys__": [
+          "i",
+          "f",
+          "s"
+        ],
+        "i": 0,
+        "f": 0.0,
+        "s": ""
+      },
+      "expected": "zero_int, first:\nzero_int, size:8\nzero_float, first:\nzero_float, size:0\nempty_string, size:0\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_vs_property_array_equivalence",
+      "complexity": 300,
+      "hint": "Verify filter and property access return identical results for arrays",
+      "template": "filter first:{{- arr | first }}, property first:{{- arr.first }}\nfilter last:{{- arr | last }}, property last:{{- arr.last }}\nfilter size:{{- arr | size }}, property size:{{- arr.size }}\n",
+      "environment": {
+        "__keys__": [
+          "arr"
+        ],
+        "arr": [
+          10,
+          20,
+          30
+        ]
+      },
+      "expected": "filter first:10, property first:10\nfilter last:30, property last:30\nfilter size:3, property size:3\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_vs_property_hash_equivalence",
+      "complexity": 300,
+      "hint": "Verify filter and property access return identical results for hashes",
+      "template": "filter first:{{- h | first }}, property first:{{- h.first }}\nfilter last:{{- h | last }}, property last:{{- h.last }}\nfilter size:{{- h | size }}, property size:{{- h.size }}\n",
+      "environment": {
+        "__keys__": [
+          "h"
+        ],
+        "h": {
+          "__keys__": [
+            "a",
+            "b"
+          ],
+          "a": 1,
+          "b": 2
+        }
+      },
+      "expected": "filter first:a1, property first:a1\nfilter last:, property last:\nfilter size:2, property size:2\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_vs_property_string_equivalence",
+      "complexity": 300,
+      "hint": "first/last work on strings and return first/last character.\nsize returns string length. Both filter and property access work.\n",
+      "template": "filter first:{{- s | first }}, property first:{{- s.first }}\nfilter last:{{- s | last }}, property last:{{- s.last }}\nfilter size:{{- s | size }}, property size:{{- s.size }}\n",
+      "environment": {
+        "__keys__": [
+          "s"
+        ],
+        "s": "hello"
+      },
+      "expected": "filter first:h, property first:h\nfilter last:o, property last:o\nfilter size:5, property size:5\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_vs_property_int_equivalence",
+      "complexity": 300,
+      "hint": "int | size returns Ruby Integer#size (byte size = 8 on 64-bit), not digit count",
+      "template": "filter first:{{- i | first }}, property first:{{- i.first }}\nfilter last:{{- i | last }}, property last:{{- i.last }}\nfilter size:{{- i | size }}, property size:{{- i.size }}\n",
+      "environment": {
+        "__keys__": [
+          "i"
+        ],
+        "i": 42
+      },
+      "expected": "filter first:, property first:\nfilter last:, property last:\nfilter size:8, property size:8\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_vs_property_float_equivalence",
+      "complexity": 300,
+      "hint": "Float.size differs between filter and property access:\n- filter: f | size returns 0 (filter handles missing .size method)\n- property: f.size returns empty (Float doesn't have .size in Ruby)\n",
+      "template": "filter first:{{- f | first }}, property first:{{- f.first }}\nfilter last:{{- f | last }}, property last:{{- f.last }}\nfilter size:{{- f | size }}, property size:{{- f.size }}\n",
+      "environment": {
+        "__keys__": [
+          "f"
+        ],
+        "f": 3.14
+      },
+      "expected": "filter first:, property first:\nfilter last:, property last:\nfilter size:0, property size:\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "template",
+        "expected"
+      ],
+      "name": "filter_vs_property_range_equivalence",
+      "complexity": 300,
+      "template": "{%- assign r = (1..5) -%}\nfilter first:{{- r | first }}, property first:{{- r.first }}\nfilter last:{{- r | last }}, property last:{{- r.last }}\nfilter size:{{- r | size }}, property size:{{- r.size }}\n",
+      "expected": "filter first:1, property first:1\nfilter last:5, property last:5\nfilter size:5, property size:5\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "complexity",
+        "hint",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "filter_int_size_is_byte_size",
+      "complexity": 300,
+      "hint": "Ruby quirk: int | size returns 8 (byte representation on 64-bit).\nSee docs/implementers/ruby-quirks.md for details.\n",
+      "template": "size of 0:{{- i0 | size }}\nsize of 1:{{- i1 | size }}\nsize of 42:{{- i42 | size }}\nsize of 999999999:{{- i_big | size }}\nsize of -1:{{- i_neg | size }}\n",
+      "environment": {
+        "__keys__": [
+          "i0",
+          "i1",
+          "i42",
+          "i_big",
+          "i_neg"
+        ],
+        "i0": 0,
+        "i1": 1,
+        "i42": 42,
+        "i_big": 999999999,
+        "i_neg": -1
+      },
+      "expected": "size of 0:8\nsize of 1:8\nsize of 42:8\nsize of 999999999:8\nsize of -1:8\n"
+    }
+  ]
+}

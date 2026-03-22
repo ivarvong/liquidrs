@@ -1,0 +1,755 @@
+[
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "upcase_on_nil",
+    "template": "{{ missing | upcase }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 40,
+    "hint": "String filters on nil should return empty string. When the input\nis nil (from undefined variable 'missing'), the upcase filter\nshould gracefully return \"\" instead of erroring. Check if input\nis nil before applying string operations. This is Liquid's\nfundamental nil-safety guarantee for string filters.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "downcase_on_nil",
+    "template": "{{ missing | downcase }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 40,
+    "hint": "The downcase filter should handle nil input by returning empty string.\nWhen input is nil, don't attempt to call downcase operations on it.\nInstead, detect nil early and return \"\". All string transformation\nfilters follow this pattern for nil-safety.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "strip_on_nil",
+    "template": "{{ missing | strip }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 45,
+    "hint": "The strip filter removes whitespace from strings, but on nil input\nshould return empty string. Check if input is nil before attempting\nto trim whitespace. Nil has no whitespace to strip, so the sensible\nresult is \"\". This prevents errors when variables are undefined.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "capitalize_on_nil",
+    "template": "{{ missing | capitalize }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 45,
+    "hint": "The capitalize filter uppercases the first character of a string.\nWhen input is nil, return empty string instead of attempting to\naccess the first character of nothing. Nil-safe string filters\nalways check for nil before string manipulation.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "first_on_nil",
+    "template": "{{ missing | first }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 50,
+    "hint": "Array filters on nil should return empty string. The first filter\ngets the first element of an array. When input is nil (not an array),\nreturn \"\". Check if input is nil or not an array before attempting\nto access elements. Nil has no first element.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "last_on_nil",
+    "template": "{{ missing | last }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 50,
+    "hint": "The last filter gets the last element of an array. When input is\nnil, return empty string. Nil is not a collection with a last element,\nso gracefully return \"\". This prevents errors when iterating or\naccessing undefined array variables.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "size_on_nil",
+    "template": "{{ missing | size }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "0",
+    "complexity": 55,
+    "hint": "The size filter returns the length of a collection. When input is\nnil, return 0 (as a number, which becomes \"0\" string in output).\nNil has no elements, so its size is 0. This is different from\nstring filters that return empty string - size returns a numeric 0.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "sort_on_nil",
+    "template": "{{ missing | sort }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 60,
+    "hint": "The sort filter arranges array elements in order. When input is\nnil, return empty string. Nil is not an array to sort, so return \"\".\nCheck for nil input before attempting to sort elements. This prevents\nerrors when sorting undefined variables.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "reverse_on_nil",
+    "template": "{{ missing | reverse }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 60,
+    "hint": "The reverse filter reverses array order. When input is nil, return\nempty string. Nil has no elements to reverse, so gracefully return \"\".\nArray manipulation filters should all check for nil input and return\nempty string to maintain nil-safety.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "join_on_nil",
+    "template": "{{ missing | join: ',' }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 65,
+    "hint": "The join filter combines array elements with a separator. When input\nis nil, return empty string regardless of separator. Nil is not an\narray with elements to join, so return \"\". The separator argument\nis irrelevant when there's nothing to join.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "plus_on_nil",
+    "template": "{{ missing | plus: 5 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "5",
+    "complexity": 70,
+    "hint": "Math filters treat nil as 0. When input is nil, coerce it to 0\nbefore performing arithmetic. Nil + 5 = 0 + 5 = 5. This allows\ngraceful math operations on undefined variables without errors.\nCheck for nil and convert to 0 before addition.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "minus_on_nil",
+    "template": "{{ missing | minus: 3 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "-3",
+    "complexity": 70,
+    "hint": "The minus filter treats nil input as 0. Compute nil - 3 = 0 - 3 = -3.\nCoerce nil to 0 before subtraction. This enables math operations\nto work even when variables are undefined, treating absence as\nnumeric zero.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "times_on_nil",
+    "template": "{{ missing | times: 4 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "0",
+    "complexity": 75,
+    "hint": "The times filter treats nil as 0. Compute nil * 4 = 0 * 4 = 0.\nAny number multiplied by 0 (nil) is 0. Coerce nil input to 0\nbefore multiplication. This maintains nil-safety in multiplication\noperations.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "divided_by_on_nil",
+    "template": "{{ missing | divided_by: 2 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "0",
+    "complexity": 75,
+    "hint": "The divided_by filter treats nil as 0. Compute nil / 2 = 0 / 2 = 0.\nZero divided by any non-zero number is 0. Coerce nil input to 0\nbefore division. This prevents division errors on undefined variables.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "date_filter_on_nil",
+    "template": "{{ missing | date: '%Y-%m-%d' }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 80,
+    "hint": "The date filter formats dates. When input is nil, return empty string.\nNil is not a valid date to format, so gracefully return \"\". Check\nif input is nil before attempting date formatting operations. The\nformat string is irrelevant when there's no date to format.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "default_filter_nil_escape",
+    "template": "{{ missing | default: 'N/A' }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "N/A",
+    "complexity": 85,
+    "hint": "The default filter is the primary nil-safety escape hatch. When\ninput is nil (or empty), return the default value instead. This\nallows you to provide fallbacks for undefined variables. Check\nif input is nil/false/empty, and if so, return the argument.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "chained_filters_intermediate_nil",
+    "template": "{{ user.name | upcase | append: '!' }}",
+    "environment": {
+      "__keys__": [
+        "user"
+      ],
+      "user": {
+        "__keys__": [
+
+        ]
+      }
+    },
+    "expected": "!",
+    "complexity": 90,
+    "hint": "When chaining filters, intermediate nil values should propagate safely.\nuser.name is nil (missing property), upcase on nil returns \"\",\nthen append '!' to \"\" gives \"!\". Each filter in the chain handles\nnil safely, passing empty string to the next filter.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "map_with_nil_property",
+    "template": "{{ users | map: 'email' | first }}",
+    "environment": {
+      "__keys__": [
+        "users"
+      ],
+      "users": [
+        {
+          "__keys__": [
+            "name"
+          ],
+          "name": "Alice"
+        },
+        {
+          "__keys__": [
+            "name"
+          ],
+          "name": "Bob"
+        }
+      ]
+    },
+    "expected": "",
+    "complexity": 95,
+    "hint": "The map filter extracts a property from each object. When objects\ndon't have the property, map produces nil values. Accessing 'email'\non objects without that property yields nil. The first filter on\nan array of nils returns the first element (nil), which outputs\nas empty string.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "compact_filter_removes_nils",
+    "template": "{{ items | compact | join: ',' }}",
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        "a",
+        null,
+        "b",
+        null,
+        "c"
+      ]
+    },
+    "expected": "a,b,c",
+    "complexity": 100,
+    "hint": "The compact filter removes nil values from arrays. Iterate through\nthe input array and filter out any nil elements. From ['a', nil, 'b',\nnil, 'c'], remove nils to get ['a', 'b', 'c'], then join with ','\nto get \"a,b,c\". This is useful for cleaning data before processing.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "append_with_nil_argument",
+    "template": "{{ 'hello' | append: missing }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "hello",
+    "complexity": 105,
+    "hint": "When a filter argument is nil, treat it appropriately. The append\nfilter concatenates strings. When the argument is nil (undefined\nvariable 'missing'), convert nil to empty string, then append \"\"\nto 'hello' to get \"hello\". Nil arguments should be coerced to empty\nstrings in string operations.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "split_then_compact",
+    "template": "{{ text | split: ',' | compact | size }}",
+    "environment": {
+      "__keys__": [
+        "text"
+      ],
+      "text": "a,,b,c"
+    },
+    "expected": "4",
+    "complexity": 110,
+    "hint": "Split 'a,,b,c' by ',' gives ['a', '', 'b', 'c']. Split creates\nempty strings for consecutive delimiters, not nils. Compact only\nremoves nil values, not empty strings. So the array stays\n['a', '', 'b', 'c'], and size is 4. This tests the distinction\nbetween nil and empty string - compact doesn't affect empty strings.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "where_filter_with_nil_values",
+    "template": "{{ products | where: 'available' | size }}",
+    "environment": {
+      "__keys__": [
+        "products"
+      ],
+      "products": [
+        {
+          "__keys__": [
+            "available"
+          ],
+          "available": true
+        },
+        {
+          "__keys__": [
+            "available"
+          ],
+          "available": null
+        },
+        {
+          "__keys__": [
+            "available"
+          ],
+          "available": true
+        }
+      ]
+    },
+    "expected": "2",
+    "complexity": 115,
+    "hint": "The where filter selects objects where a property is truthy. Check\neach object's 'available' property. True is truthy (include), nil\nis falsy (exclude), true is truthy (include). Result is 2 objects.\nNil properties fail the truthiness test, so objects with nil values\nare filtered out.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "default_with_chained_filters",
+    "template": "{{ missing | upcase | default: 'NONE' }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "NONE",
+    "complexity": 120,
+    "hint": "Chain default after other filters to provide fallback. missing is nil,\nupcase on nil returns \"\", then default checks if \"\" is empty (it is),\nso return the default 'NONE'. This pattern safely handles undefined\nvariables by applying transformations first, then providing fallback.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "replace_with_nil_in_string",
+    "template": "{{ 'hello' | replace: 'l', missing }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "heo",
+    "complexity": 125,
+    "hint": "The replace filter substitutes text. When the replacement argument\nis nil, treat it as empty string. Replace 'l' with \"\" (nil coerced),\nso 'hello' becomes 'heo'. Nil in replacement context means \"replace\nwith nothing\" (deletion). Coerce nil arguments to empty strings.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "slice_on_nil",
+    "template": "{{ missing | slice: 0, 3 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 130,
+    "hint": "The slice filter extracts a substring or subarray. When input is\nnil, return empty string. Nil has no characters or elements to\nslice, so gracefully return \"\". Check for nil input before attempting\nto extract substrings. Slice arguments are irrelevant for nil input.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "uniq_with_nils",
+    "template": "{{ items | uniq | size }}",
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        1,
+        null,
+        2,
+        null,
+        3
+      ]
+    },
+    "expected": "4",
+    "complexity": 135,
+    "hint": "The uniq filter removes duplicate values. Multiple nils count as\nduplicates. From [1, nil, 2, nil, 3], uniq produces [1, nil, 2, 3]\n(one nil kept, one removed). Size is 4. Treat nil as a value that\ncan be duplicated; keep only one instance of nil when deduplicating.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "complex_nil_chain",
+    "template": "{{ users | map: 'profile' | map: 'bio' | compact | first | upcase | default: 'NO BIO' }}",
+    "environment": {
+      "__keys__": [
+        "users"
+      ],
+      "users": [
+        {
+          "__keys__": [
+            "profile"
+          ],
+          "profile": {
+            "__keys__": [
+
+            ]
+          }
+        },
+        {
+          "__keys__": [
+            "profile"
+          ],
+          "profile": {
+            "__keys__": [
+              "bio"
+            ],
+            "bio": "hello"
+          }
+        }
+      ]
+    },
+    "expected": "HELLO",
+    "complexity": 145,
+    "hint": "Complex chain with multiple nil-handling steps. Map 'profile' then\nmap 'bio' gives [nil, 'hello']. Compact removes nils to get ['hello'].\nFirst gets 'hello'. Upcase gives 'HELLO'. Default not triggered because\n'HELLO' is not empty. This tests that compact successfully removes\nnils from mapped results before further processing. Note: liquid-ruby\nrequires separate map calls for nested properties.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "nil_in_comparison_filters",
+    "template": "{{ missing | at_least: 10 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "10",
+    "complexity": 140,
+    "hint": "The at_least filter returns the maximum of input and argument.\nWhen input is nil, coerce to 0. Then at_least(0, 10) returns 10.\nMath comparison filters treat nil as 0, just like arithmetic filters.\nThis maintains consistent nil-handling across all numeric filters.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "truncate_on_nil",
+    "template": "{{ missing | truncate: 10 }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 130,
+    "hint": "The truncate filter shortens strings. When input is nil, return\nempty string. Nil has no characters to truncate, so return \"\".\nCheck for nil input before attempting to measure length or extract\nsubstrings. String manipulation filters universally return empty\nstring for nil input.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "url_encode_on_nil",
+    "template": "{{ missing | url_encode }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 135,
+    "hint": "The url_encode filter escapes strings for URLs. When input is nil,\nreturn empty string. Nil has no characters to encode, so return \"\".\nString transformation filters, including encoding filters, handle\nnil by returning empty string to maintain nil-safety.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "abs_on_nil",
+    "template": "{{ missing | abs }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "0",
+    "complexity": 140,
+    "hint": "The abs filter computes absolute value. When input is nil, treat\nas 0. abs(nil) = abs(0) = 0. Math filters consistently treat nil\nas 0, allowing graceful numeric operations on undefined variables.\nThis prevents errors and provides sensible default behavior.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "strip_html_on_nil",
+    "template": "{{ missing | strip_html }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 145,
+    "hint": "The strip_html filter removes HTML tags from strings. When input\nis nil, return empty string. Nil has no HTML to strip, so return \"\".\nAll string processing filters (transformation, extraction, stripping)\nhandle nil input by returning empty string for consistency.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "map_compact_size_pattern",
+    "template": "{{ users | map: 'age' | compact | size }}",
+    "environment": {
+      "__keys__": [
+        "users"
+      ],
+      "users": [
+        {
+          "__keys__": [
+            "name",
+            "age"
+          ],
+          "name": "Alice",
+          "age": 30
+        },
+        {
+          "__keys__": [
+            "name"
+          ],
+          "name": "Bob"
+        }
+      ]
+    },
+    "expected": "1",
+    "complexity": 150,
+    "hint": "Common pattern for counting objects with a property. Map 'age'\nproduces [30, nil] (Bob has no age). Compact removes nils to get [30].\nSize is 1. This pattern counts how many objects have the specified\nproperty. Map+compact+size is idiomatic for counting defined values.\n"
+  }
+]

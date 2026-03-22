@@ -1,0 +1,40 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint",
+      "doc",
+      "required_features",
+      "data_files"
+    ],
+    "hint": "Real Shopify Dream theme benchmark — requires shopify_filters feature",
+    "doc": "implementers/shopify-theme-filters.md",
+    "required_features": [
+      "shopify_filters"
+    ],
+    "data_files": [
+      "_data/theme_database.yml"
+    ]
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "shopify_theme_blog_page",
+      "template": "<div class=\"template-blog\">\n  <div class=\"container\">\n    <h1 class=\"page-title\">{{ blog.title }}</h1>\n\n    <div class=\"blog-articles\">\n      {% assign _articles = blog.articles %}\n      {% paginate _articles by 6 %}\n        {% for article in _articles %}\n          <div class=\"article-card\">\n            {% if article.image %}\n              <div class=\"article-card__image\">\n                <a href=\"{{ article.url }}\">\n                  <img src=\"{{ article.image.src | img_url: 'medium' }}\" alt=\"{{ article.title | escape }}\">\n                </a>\n              </div>\n            {% endif %}\n            <div class=\"article-card__content\">\n              <h2 class=\"article-card__title\">\n                <a href=\"{{ article.url }}\">{{ article.title }}</a>\n              </h2>\n              <div class=\"article-card__meta\">\n                <span class=\"article-card__date\">{{ article.published_at | date: \"%B %d, %Y\" }}</span>\n                {% if article.author %}\n                  <span class=\"article-card__author\">by {{ article.author }}</span>\n                {% endif %}\n              </div>\n              <div class=\"article-card__excerpt\">\n                {% if article.excerpt != blank %}\n                  {{ article.excerpt }}\n                {% else %}\n                  {{ article.content | strip_html | truncatewords: 30 }}\n                {% endif %}\n              </div>\n              <div class=\"article-card__action\">\n                <a href=\"{{ article.url }}\" class=\"button button--text\">Read More</a>\n              </div>\n            </div>\n          </div>\n        {% endfor %}\n\n        {% if paginate.pages > 1 %}\n          <div class=\"pagination\">\n            {{ paginate | default_pagination }}\n          </div>\n        {% endif %}\n      {% endpaginate %}\n    </div>\n  </div>\n</div>\n",
+      "environment": {
+        "__keys__": [
+
+        ]
+      },
+      "expected_pattern": "(?m)template-blog.*News.*article-card.*Welcome.*Our New Store.*Top 10 Snowboards.*pagination"
+    }
+  ]
+}

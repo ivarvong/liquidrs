@@ -1,0 +1,14 @@
+<div class="sidebar-widget sidebar-widget--popular">
+  <h3 class="sidebar-widget__title">Popular This Week</h3>
+  <ol class="popular-list">
+    {% for post in popular_posts limit:5 %}
+    <li class="popular-list__item">
+      <span class="popular-list__rank">{{ forloop.index }}</span>
+      <div class="popular-list__body">
+        <a class="popular-list__title" href="{{ post.url }}">{{ post.title }}</a>
+        <span class="popular-list__meta">{{ post.view_count | divided_by: 1000 }}K views &middot; {{ post.reading_time }} min</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

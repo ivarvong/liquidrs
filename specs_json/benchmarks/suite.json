@@ -1,0 +1,27 @@
+{
+  "__keys__": [
+    "name",
+    "description",
+    "default",
+    "timings",
+    "default_iteration_seconds",
+    "hint",
+    "required_features",
+    "defaults"
+  ],
+  "name": "Benchmarks",
+  "description": "Performance benchmarks for Liquid implementations",
+  "default": false,
+  "timings": true,
+  "default_iteration_seconds": 5,
+  "hint": "These specs are designed for performance measurement.\nRun with: liquid-spec my_adapter.rb -s benchmarks --bench\n",
+  "required_features": [
+    "core"
+  ],
+  "defaults": {
+    "__keys__": [
+      "render_errors"
+    ],
+    "render_errors": false
+  }
+}
