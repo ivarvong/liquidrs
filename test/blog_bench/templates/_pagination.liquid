@@ -1,0 +1,11 @@
+{% if pagination.total_pages > 1 %}
+<nav class="pagination" aria-label="Page navigation">
+  {% if pagination.prev_page %}
+  <a class="pagination__prev" href="{{ base_url }}?page={{ pagination.prev_page }}">&larr; Newer</a>
+  {% endif %}
+  <span class="pagination__info">Page {{ pagination.current_page }} of {{ pagination.total_pages }}</span>
+  {% if pagination.next_page %}
+  <a class="pagination__next" href="{{ base_url }}?page={{ pagination.next_page }}">Older &rarr;</a>
+  {% endif %}
+</nav>
+{% endif %}

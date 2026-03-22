@@ -1,0 +1,10 @@
+<div class="sidebar-widget sidebar-widget--tags">
+  <h3 class="sidebar-widget__title">Browse Topics</h3>
+  <div class="tag-cloud">
+    {% for tag in tags %}
+    <a class="tag-cloud__tag tag-cloud__tag--size-{{ tag.post_count | divided_by: 10 | plus: 1 }}" href="/tag/{{ tag.slug }}">
+      {{ tag.name }} <span class="tag-cloud__count">{{ tag.post_count }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>

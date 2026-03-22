@@ -1,0 +1,40 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint",
+      "doc",
+      "required_features",
+      "data_files"
+    ],
+    "hint": "Real Shopify Dream theme benchmark — requires shopify_filters feature",
+    "doc": "implementers/shopify-theme-filters.md",
+    "required_features": [
+      "shopify_filters"
+    ],
+    "data_files": [
+      "_data/theme_database.yml"
+    ]
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "shopify_theme_cart_page",
+      "template": "<div class=\"template-cart\">\n  <div class=\"container\">\n    <h1 class=\"page-title\">Your Cart</h1>\n\n    {% if cart.item_count > 0 %}\n      <form action=\"/cart\" method=\"post\" novalidate class=\"cart-form\">\n        <div class=\"cart-table\">\n          <div class=\"cart-header\">\n            <div class=\"cart-header__col cart-header__col--product\">Product</div>\n            <div class=\"cart-header__col cart-header__col--price\">Price</div>\n            <div class=\"cart-header__col cart-header__col--quantity\">Quantity</div>\n            <div class=\"cart-header__col cart-header__col--total\">Total</div>\n          </div>\n\n          <div class=\"cart-items\">\n            {% for item in cart.items %}\n              <div class=\"cart-item\" data-cart-item-key=\"{{ item.key }}\">\n                <div class=\"cart-item__col cart-item__col--product\">\n                  <div class=\"cart-item__image\">\n                    <a href=\"{{ item.url }}\">\n                      <img src=\"{{ item.image | product_img_url: 'small' }}\" alt=\"{{ item.title | escape }}\">\n                    </a>\n                  </div>\n                  <div class=\"cart-item__details\">\n                    <h3 class=\"cart-item__title\">\n                      <a href=\"{{ item.url }}\">{{ item.product.title }}</a>\n                    </h3>\n                    <div class=\"cart-item__variant\">\n                      {{ item.variant.title }}\n                    </div>\n                    <div class=\"cart-item__remove\">\n                      <a href=\"/cart/change?line={{ forloop.index }}&quantity=0\" class=\"cart-item__remove-button\">Remove</a>\n                    </div>\n                  </div>\n                </div>\n\n                <div class=\"cart-item__col cart-item__col--price\">\n                  {{ item.price | money }}\n                </div>\n\n                <div class=\"cart-item__col cart-item__col--quantity\">\n                  <div class=\"quantity-input\">\n                    <button type=\"button\" class=\"quantity-input__button quantity-input__button--minus\">-</button>\n                    <input type=\"number\" name=\"updates[]\" id=\"updates_{{ item.key }}\" class=\"quantity-input__field\" value=\"{{ item.quantity }}\" min=\"0\" pattern=\"[0-9]*\">\n                    <button type=\"button\" class=\"quantity-input__button quantity-input__button--plus\">+</button>\n                  </div>\n                </div>\n\n                <div class=\"cart-item__col cart-item__col--total\">\n                  {{ item.line_price | money }}\n                </div>\n              </div>\n            {% endfor %}\n          </div>\n        </div>\n\n        <div class=\"cart-footer\">\n          <div class=\"cart-footer__actions\">\n            <div class=\"cart-footer__update\">\n              <button type=\"submit\" name=\"update\" class=\"button button--secondary\">Update Cart</button>\n            </div>\n            <div class=\"cart-footer__continue\">\n              <a href=\"/collections/all\" class=\"button button--text\">Continue Shopping</a>\n            </div>\n          </div>\n\n          <div class=\"cart-footer__summary\">\n            <div class=\"cart-summary\">\n              <div class=\"cart-summary__row\">\n                <span class=\"cart-summary__label\">Subtotal</span>\n                <span class=\"cart-summary__value\">{{ cart.total_price | money }}</span>\n              </div>\n              <div class=\"cart-summary__row\">\n                <span class=\"cart-summary__label\">Shipping</span>\n                <span class=\"cart-summary__value\">Calculated at checkout</span>\n              </div>\n              <div class=\"cart-summary__row cart-summary__row--total\">\n                <span class=\"cart-summary__label\">Total</span>\n                <span class=\"cart-summary__value\">{{ cart.total_price | money }}</span>\n              </div>\n              <div class=\"cart-summary__checkout\">\n                <button type=\"submit\" name=\"checkout\" class=\"button button--primary button--full\">Checkout</button>\n              </div>\n            </div>\n          </div>\n        </div>\n      </form>\n    {% else %}\n      <div class=\"cart-empty\">\n        <p>Your cart is currently empty.</p>\n        <div class=\"cart-empty__button\">\n          <a href=\"/collections/all\" class=\"button button--primary\">Continue Shopping</a>\n        </div>\n      </div>\n    {% endif %}\n  </div>\n</div>\n",
+      "environment": {
+        "__keys__": [
+
+        ]
+      },
+      "expected_pattern": "(?m)template-cart.*Your Cart.*cart-item.*Arbor Pro Draft.*\\$.*Subtotal.*\\$.*Checkout"
+    }
+  ]
+}

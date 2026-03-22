@@ -1,0 +1,545 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint"
+    ],
+    "hint": "Realistic template benchmarks combining multiple features"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "bench_invoice_template",
+      "template": "INVOICE #{{ invoice.number }}\nDate: {{ invoice.date }}\n\nBill To:\n{{ customer.name }}\n{{ customer.address | newline_to_br }}\n\n{% for item in items %}\n{{ item.name | truncate: 30 }} x{{ item.quantity }} @ ${{ item.price }} = ${{ item.quantity | times: item.price }}\n{% endfor %}\n\n{% assign subtotal = 0 %}\n{% for item in items %}\n  {% assign line_total = item.quantity | times: item.price %}\n  {% assign subtotal = subtotal | plus: line_total %}\n{% endfor %}\n\nSubtotal: ${{ subtotal }}\n{% if discount > 0 %}\nDiscount: -${{ discount }}\n{% assign subtotal = subtotal | minus: discount %}\n{% endif %}\nTax ({{ tax_rate }}%): ${{ subtotal | times: tax_rate | divided_by: 100 }}\n{% assign tax = subtotal | times: tax_rate | divided_by: 100 %}\nTOTAL: ${{ subtotal | plus: tax }}\n",
+      "environment": {
+        "__keys__": [
+          "invoice",
+          "customer",
+          "items",
+          "discount",
+          "tax_rate"
+        ],
+        "invoice": {
+          "__keys__": [
+            "number",
+            "date"
+          ],
+          "number": "INV-2024-001",
+          "date": "2024-01-15"
+        },
+        "customer": {
+          "__keys__": [
+            "name",
+            "address"
+          ],
+          "name": "Acme Corporation",
+          "address": "123 Main Street\nSuite 456\nNew York, NY 10001"
+        },
+        "items": [
+          {
+            "__keys__": [
+              "name",
+              "quantity",
+              "price"
+            ],
+            "name": "Widget Pro Extended Edition",
+            "quantity": 5,
+            "price": 99
+          },
+          {
+            "__keys__": [
+              "name",
+              "quantity",
+              "price"
+            ],
+            "name": "Gadget Basic",
+            "quantity": 10,
+            "price": 49
+          },
+          {
+            "__keys__": [
+              "name",
+              "quantity",
+              "price"
+            ],
+            "name": "Service Package Premium",
+            "quantity": 1,
+            "price": 299
+          },
+          {
+            "__keys__": [
+              "name",
+              "quantity",
+              "price"
+            ],
+            "name": "Accessory Bundle",
+            "quantity": 3,
+            "price": 29
+          }
+        ],
+        "discount": 50,
+        "tax_rate": 8
+      },
+      "expected": "INVOICE #INV-2024-001\nDate: 2024-01-15\n\nBill To:\nAcme Corporation\n123 Main Street<br />\nSuite 456<br />\nNew York, NY 10001\n\n\nWidget Pro Extended Edition x5 @ $99 = $495\n\nGadget Basic x10 @ $49 = $490\n\nService Package Premium x1 @ $299 = $299\n\nAccessory Bundle x3 @ $29 = $87\n\n\n\n\n\nSubtotal: $1371\n\nDiscount: -$50\n\n\nTax (8%): $105\n\nTOTAL: $1426\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "bench_blog_listing",
+      "template": "<div class=\"blog\">\n  <h1>{{ blog.title | upcase }}</h1>\n  <p>{{ blog.description | truncate: 200 }}</p>\n\n  {% for post in posts %}\n    <article class=\"post {% if forloop.first %}featured{% endif %}\">\n      <h2>{{ post.title | escape }}</h2>\n      <div class=\"meta\">\n        By {{ post.author }} | {{ post.date }}\n        {% if post.tags.size > 0 %}\n          | Tags: {{ post.tags | join: \", \" }}\n        {% endif %}\n      </div>\n      <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>\n      {% if post.featured %}\n        <span class=\"badge\">Featured</span>\n      {% endif %}\n      {% unless forloop.last %}\n        <hr>\n      {% endunless %}\n    </article>\n  {% endfor %}\n\n  <nav class=\"pagination\">\n    {% if page > 1 %}\n      <a href=\"?page={{ page | minus: 1 }}\">Previous</a>\n    {% endif %}\n    Page {{ page }} of {{ total_pages }}\n    {% if page < total_pages %}\n      <a href=\"?page={{ page | plus: 1 }}\">Next</a>\n    {% endif %}\n  </nav>\n</div>\n",
+      "environment": {
+        "__keys__": [
+          "blog",
+          "posts",
+          "page",
+          "total_pages"
+        ],
+        "blog": {
+          "__keys__": [
+            "title",
+            "description"
+          ],
+          "title": "Tech Insights",
+          "description": "A blog about the latest technology trends and innovations in software development"
+        },
+        "posts": [
+          {
+            "__keys__": [
+              "title",
+              "author",
+              "date",
+              "excerpt",
+              "tags",
+              "featured"
+            ],
+            "title": "Getting Started with Liquid Templates",
+            "author": "Jane Smith",
+            "date": "2024-01-10",
+            "excerpt": "<p>Learn the basics of Liquid templating and start building dynamic content today.</p>",
+            "tags": [
+              "liquid",
+              "templates",
+              "beginner"
+            ],
+            "featured": true
+          },
+          {
+            "__keys__": [
+              "title",
+              "author",
+              "date",
+              "excerpt",
+              "tags",
+              "featured"
+            ],
+            "title": "Advanced Filter Techniques",
+            "author": "Bob Wilson",
+            "date": "2024-01-08",
+            "excerpt": "<p>Discover powerful filter combinations for complex data transformations.</p>",
+            "tags": [
+              "filters",
+              "advanced"
+            ],
+            "featured": false
+          },
+          {
+            "__keys__": [
+              "title",
+              "author",
+              "date",
+              "excerpt",
+              "tags",
+              "featured"
+            ],
+            "title": "Performance Optimization Tips",
+            "author": "Jane Smith",
+            "date": "2024-01-05",
+            "excerpt": "<p>Make your templates faster with these proven optimization strategies.</p>",
+            "tags": [
+              "performance",
+              "optimization"
+            ],
+            "featured": true
+          },
+          {
+            "__keys__": [
+              "title",
+              "author",
+              "date",
+              "excerpt",
+              "tags",
+              "featured"
+            ],
+            "title": "Template Design Patterns",
+            "author": "Alice Chen",
+            "date": "2024-01-03",
+            "excerpt": "<p>Common patterns for organizing and structuring your Liquid templates.</p>",
+            "tags": [
+              "patterns",
+              "architecture"
+            ],
+            "featured": false
+          }
+        ],
+        "page": 2,
+        "total_pages": 5
+      },
+      "expected": "<div class=\"blog\">\n  <h1>TECH INSIGHTS</h1>\n  <p>A blog about the latest technology trends and innovations in software development</p>\n\n  \n    <article class=\"post featured\">\n      <h2>Getting Started with Liquid Templates</h2>\n      <div class=\"meta\">\n        By Jane Smith | 2024-01-10\n        \n          | Tags: liquid, templates, beginner\n        \n      </div>\n      <p>Learn the basics of Liquid templating and start building dynamic content today.</p>\n      \n        <span class=\"badge\">Featured</span>\n      \n      \n        <hr>\n      \n    </article>\n  \n    <article class=\"post \">\n      <h2>Advanced Filter Techniques</h2>\n      <div class=\"meta\">\n        By Bob Wilson | 2024-01-08\n        \n          | Tags: filters, advanced\n        \n      </div>\n      <p>Discover powerful filter combinations for complex data transformations.</p>\n      \n      \n        <hr>\n      \n    </article>\n  \n    <article class=\"post \">\n      <h2>Performance Optimization Tips</h2>\n      <div class=\"meta\">\n        By Jane Smith | 2024-01-05\n        \n          | Tags: performance, optimization\n        \n      </div>\n      <p>Make your templates faster with these proven optimization strategies.</p>\n      \n        <span class=\"badge\">Featured</span>\n      \n      \n        <hr>\n      \n    </article>\n  \n    <article class=\"post \">\n      <h2>Template Design Patterns</h2>\n      <div class=\"meta\">\n        By Alice Chen | 2024-01-03\n        \n          | Tags: patterns, architecture\n        \n      </div>\n      <p>Common patterns for organizing and structuring your Liquid templates.</p>\n      \n      \n    </article>\n  \n\n  <nav class=\"pagination\">\n    \n      <a href=\"?page=1\">Previous</a>\n    \n    Page 2 of 5\n    \n      <a href=\"?page=3\">Next</a>\n    \n  </nav>\n</div>\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "bench_shopping_cart",
+      "template": "{% assign item_count = 0 %}\n{% assign cart_total = 0 %}\n{% for item in cart.items %}\n  {% assign item_count = item_count | plus: item.quantity %}\n  {% assign line_total = item.price | times: item.quantity %}\n  {% assign cart_total = cart_total | plus: line_total %}\n{% endfor %}\n\n<div class=\"cart\">\n  <h2>Shopping Cart ({{ item_count }} items)</h2>\n\n  {% if cart.items.size == 0 %}\n    <p>Your cart is empty</p>\n  {% else %}\n    <table>\n      <thead>\n        <tr>\n          <th>Product</th>\n          <th>Price</th>\n          <th>Qty</th>\n          <th>Total</th>\n        </tr>\n      </thead>\n      <tbody>\n      {% for item in cart.items %}\n        <tr>\n          <td>\n            {{ item.name }}\n            {% if item.variant %}\n              <small>({{ item.variant }})</small>\n            {% endif %}\n            {% if item.on_sale %}\n              <span class=\"sale\">SALE</span>\n            {% endif %}\n          </td>\n          <td>${{ item.price }}</td>\n          <td>{{ item.quantity }}</td>\n          <td>${{ item.price | times: item.quantity }}</td>\n        </tr>\n      {% endfor %}\n      </tbody>\n    </table>\n\n    <div class=\"totals\">\n      <p>Subtotal: ${{ cart_total }}</p>\n      {% if cart.discount_code %}\n        {% assign discount_amount = cart_total | times: cart.discount_percent | divided_by: 100 %}\n        <p>Discount ({{ cart.discount_code }}): -${{ discount_amount }}</p>\n        {% assign cart_total = cart_total | minus: discount_amount %}\n      {% endif %}\n      {% assign shipping = 0 %}\n      {% if cart_total < 50 %}\n        {% assign shipping = 10 %}\n      {% endif %}\n      <p>Shipping: {% if shipping == 0 %}FREE{% else %}${{ shipping }}{% endif %}</p>\n      <p><strong>Total: ${{ cart_total | plus: shipping }}</strong></p>\n    </div>\n  {% endif %}\n</div>\n",
+      "environment": {
+        "__keys__": [
+          "cart"
+        ],
+        "cart": {
+          "__keys__": [
+            "discount_code",
+            "discount_percent",
+            "items"
+          ],
+          "discount_code": "SAVE20",
+          "discount_percent": 20,
+          "items": [
+            {
+              "__keys__": [
+                "name",
+                "price",
+                "quantity",
+                "variant",
+                "on_sale"
+              ],
+              "name": "Wireless Headphones",
+              "price": 79,
+              "quantity": 1,
+              "variant": "Black",
+              "on_sale": false
+            },
+            {
+              "__keys__": [
+                "name",
+                "price",
+                "quantity",
+                "variant",
+                "on_sale"
+              ],
+              "name": "USB-C Cable",
+              "price": 15,
+              "quantity": 3,
+              "variant": null,
+              "on_sale": true
+            },
+            {
+              "__keys__": [
+                "name",
+                "price",
+                "quantity",
+                "variant",
+                "on_sale"
+              ],
+              "name": "Phone Case",
+              "price": 25,
+              "quantity": 2,
+              "variant": "Clear",
+              "on_sale": false
+            },
+            {
+              "__keys__": [
+                "name",
+                "price",
+                "quantity",
+                "variant",
+                "on_sale"
+              ],
+              "name": "Screen Protector",
+              "price": 12,
+              "quantity": 2,
+              "variant": null,
+              "on_sale": true
+            }
+          ]
+        }
+      },
+      "expected": "\n\n\n\n<div class=\"cart\">\n  <h2>Shopping Cart (8 items)</h2>\n\n  \n    <table>\n      <thead>\n        <tr>\n          <th>Product</th>\n          <th>Price</th>\n          <th>Qty</th>\n          <th>Total</th>\n        </tr>\n      </thead>\n      <tbody>\n      \n        <tr>\n          <td>\n            Wireless Headphones\n            \n              <small>(Black)</small>\n            \n            \n          </td>\n          <td>$79</td>\n          <td>1</td>\n          <td>$79</td>\n        </tr>\n      \n        <tr>\n          <td>\n            USB-C Cable\n            \n            \n              <span class=\"sale\">SALE</span>\n            \n          </td>\n          <td>$15</td>\n          <td>3</td>\n          <td>$45</td>\n        </tr>\n      \n        <tr>\n          <td>\n            Phone Case\n            \n              <small>(Clear)</small>\n            \n            \n          </td>\n          <td>$25</td>\n          <td>2</td>\n          <td>$50</td>\n        </tr>\n      \n        <tr>\n          <td>\n            Screen Protector\n            \n            \n              <span class=\"sale\">SALE</span>\n            \n          </td>\n          <td>$12</td>\n          <td>2</td>\n          <td>$24</td>\n        </tr>\n      \n      </tbody>\n    </table>\n\n    <div class=\"totals\">\n      <p>Subtotal: $198</p>\n      \n        \n        <p>Discount (SAVE20): -$39</p>\n        \n      \n      \n      \n      <p>Shipping: FREE</p>\n      <p><strong>Total: $159</strong></p>\n    </div>\n  \n</div>\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "bench_user_directory",
+      "template": "<div class=\"directory\">\n  <h1>Team Directory</h1>\n\n  {% assign sorted_users = users | sort: \"name\" %}\n  {% assign departments = sorted_users | map: \"department\" | uniq %}\n\n  {% for dept in departments %}\n    <section class=\"department\">\n      <h2>{{ dept | capitalize }}</h2>\n      {% assign dept_users = sorted_users | where: \"department\", dept %}\n      <ul>\n      {% for user in dept_users %}\n        <li class=\"{% if user.status == 'active' %}active{% else %}inactive{% endif %}\">\n          <strong>{{ user.name }}</strong>\n          {% if user.title %} - {{ user.title }}{% endif %}\n          <br>\n          <a href=\"mailto:{{ user.email | downcase }}\">{{ user.email | downcase }}</a>\n          {% if user.phone %}\n            | {{ user.phone }}\n          {% endif %}\n          {% if user.skills.size > 0 %}\n            <br>\n            <small>Skills: {{ user.skills | join: \", \" | truncate: 50 }}</small>\n          {% endif %}\n        </li>\n      {% endfor %}\n      </ul>\n      <p class=\"count\">{{ dept_users.size }} member{% if dept_users.size != 1 %}s{% endif %}</p>\n    </section>\n  {% endfor %}\n\n  <footer>\n    <p>Total: {{ users.size }} team members across {{ departments.size }} departments</p>\n  </footer>\n</div>\n",
+      "environment": {
+        "__keys__": [
+          "users"
+        ],
+        "users": [
+          {
+            "__keys__": [
+              "name",
+              "email",
+              "department",
+              "title",
+              "status",
+              "phone",
+              "skills"
+            ],
+            "name": "Alice Johnson",
+            "email": "Alice@Example.com",
+            "department": "engineering",
+            "title": "Senior Engineer",
+            "status": "active",
+            "phone": "555-0101",
+            "skills": [
+              "Python",
+              "JavaScript",
+              "Docker",
+              "Kubernetes"
+            ]
+          },
+          {
+            "__keys__": [
+              "name",
+              "email",
+              "department",
+              "title",
+              "status",
+              "phone",
+              "skills"
+            ],
+            "name": "Bob Smith",
+            "email": "Bob@Example.com",
+            "department": "engineering",
+            "title": "Tech Lead",
+            "status": "active",
+            "phone": "555-0102",
+            "skills": [
+              "Ruby",
+              "Go",
+              "AWS"
+            ]
+          },
+          {
+            "__keys__": [
+              "name",
+              "email",
+              "department",
+              "title",
+              "status",
+              "phone",
+              "skills"
+            ],
+            "name": "Carol White",
+            "email": "Carol@Example.com",
+            "department": "design",
+            "title": "UX Designer",
+            "status": "active",
+            "phone": null,
+            "skills": [
+              "Figma",
+              "CSS",
+              "User Research"
+            ]
+          },
+          {
+            "__keys__": [
+              "name",
+              "email",
+              "department",
+              "title",
+              "status",
+              "phone",
+              "skills"
+            ],
+            "name": "David Brown",
+            "email": "David@Example.com",
+            "department": "engineering",
+            "title": "Junior Developer",
+            "status": "inactive",
+            "phone": "555-0104",
+            "skills": [
+              "JavaScript",
+              "React"
+            ]
+          },
+          {
+            "__keys__": [
+              "name",
+              "email",
+              "department",
+              "title",
+              "status",
+              "phone",
+              "skills"
+            ],
+            "name": "Eve Davis",
+            "email": "Eve@Example.com",
+            "department": "design",
+            "title": "Design Lead",
+            "status": "active",
+            "phone": "555-0105",
+            "skills": [
+              "Sketch",
+              "Illustrator",
+              "Branding",
+              "Typography",
+              "Motion Design"
+            ]
+          },
+          {
+            "__keys__": [
+              "name",
+              "email",
+              "department",
+              "title",
+              "status",
+              "phone",
+              "skills"
+            ],
+            "name": "Frank Miller",
+            "email": "Frank@Example.com",
+            "department": "marketing",
+            "title": "Marketing Manager",
+            "status": "active",
+            "phone": "555-0106",
+            "skills": [
+              "SEO",
+              "Content Strategy",
+              "Analytics"
+            ]
+          }
+        ]
+      },
+      "expected": "<div class=\"directory\">\n  <h1>Team Directory</h1>\n\n  \n  \n\n  \n    <section class=\"department\">\n      <h2>Engineering</h2>\n      \n      <ul>\n      \n        <li class=\"active\">\n          <strong>Alice Johnson</strong>\n           - Senior Engineer\n          <br>\n          <a href=\"mailto:alice@example.com\">alice@example.com</a>\n          \n            | 555-0101\n          \n          \n            <br>\n            <small>Skills: Python, JavaScript, Docker, Kubernetes</small>\n          \n        </li>\n      \n        <li class=\"active\">\n          <strong>Bob Smith</strong>\n           - Tech Lead\n          <br>\n          <a href=\"mailto:bob@example.com\">bob@example.com</a>\n          \n            | 555-0102\n          \n          \n            <br>\n            <small>Skills: Ruby, Go, AWS</small>\n          \n        </li>\n      \n        <li class=\"inactive\">\n          <strong>David Brown</strong>\n           - Junior Developer\n          <br>\n          <a href=\"mailto:david@example.com\">david@example.com</a>\n          \n            | 555-0104\n          \n          \n            <br>\n            <small>Skills: JavaScript, React</small>\n          \n        </li>\n      \n      </ul>\n      <p class=\"count\">3 members</p>\n    </section>\n  \n    <section class=\"department\">\n      <h2>Design</h2>\n      \n      <ul>\n      \n        <li class=\"active\">\n          <strong>Carol White</strong>\n           - UX Designer\n          <br>\n          <a href=\"mailto:carol@example.com\">carol@example.com</a>\n          \n          \n            <br>\n            <small>Skills: Figma, CSS, User Research</small>\n          \n        </li>\n      \n        <li class=\"active\">\n          <strong>Eve Davis</strong>\n           - Design Lead\n          <br>\n          <a href=\"mailto:eve@example.com\">eve@example.com</a>\n          \n            | 555-0105\n          \n          \n            <br>\n            <small>Skills: Sketch, Illustrator, Branding, Typography, Moti...</small>\n          \n        </li>\n      \n      </ul>\n      <p class=\"count\">2 members</p>\n    </section>\n  \n    <section class=\"department\">\n      <h2>Marketing</h2>\n      \n      <ul>\n      \n        <li class=\"active\">\n          <strong>Frank Miller</strong>\n           - Marketing Manager\n          <br>\n          <a href=\"mailto:frank@example.com\">frank@example.com</a>\n          \n            | 555-0106\n          \n          \n            <br>\n            <small>Skills: SEO, Content Strategy, Analytics</small>\n          \n        </li>\n      \n      </ul>\n      <p class=\"count\">1 member</p>\n    </section>\n  \n\n  <footer>\n    <p>Total: 6 team members across 3 departments</p>\n  </footer>\n</div>\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected"
+      ],
+      "name": "bench_email_template",
+      "template": "{% capture greeting %}\n{% case time_of_day %}\n  {% when 'morning' %}Good morning{% when 'afternoon' %}Good afternoon{% when 'evening' %}Good evening{% else %}Hello{% endcase %}\n{% endcapture %}\n{{ greeting | strip }}, {{ recipient.name | split: ' ' | first }}!\n\n{% if order %}\nYour order #{{ order.id }} has been {{ order.status | downcase }}.\n\nOrder Summary:\n{% for item in order.items %}\n- {{ item.name }} (x{{ item.qty }}): ${{ item.price | times: item.qty }}\n{% endfor %}\n\n{% assign order_total = 0 %}\n{% for item in order.items %}{% assign line = item.price | times: item.qty %}{% assign order_total = order_total | plus: line %}{% endfor %}\nTotal: ${{ order_total }}\n\n{% if order.status == 'shipped' %}\nTracking: {{ order.tracking_number }}\nExpected delivery: {{ order.delivery_date }}\n{% endif %}\n{% endif %}\n\n{% if promotions.size > 0 %}\nSpecial Offers for You:\n{% for promo in promotions %}\n* {{ promo.title | upcase }}: {{ promo.description | truncate: 60 }}\n  Use code: {{ promo.code }} (expires {{ promo.expires }})\n{% endfor %}\n{% endif %}\n\nBest regards,\n{{ sender.name }}\n{{ sender.title }}\n",
+      "environment": {
+        "__keys__": [
+          "time_of_day",
+          "recipient",
+          "order",
+          "promotions",
+          "sender"
+        ],
+        "time_of_day": "morning",
+        "recipient": {
+          "__keys__": [
+            "name",
+            "email"
+          ],
+          "name": "John Doe",
+          "email": "john@example.com"
+        },
+        "order": {
+          "__keys__": [
+            "id",
+            "status",
+            "tracking_number",
+            "delivery_date",
+            "items"
+          ],
+          "id": "ORD-12345",
+          "status": "Shipped",
+          "tracking_number": "1Z999AA10123456784",
+          "delivery_date": "January 20, 2024",
+          "items": [
+            {
+              "__keys__": [
+                "name",
+                "qty",
+                "price"
+              ],
+              "name": "Wireless Mouse",
+              "qty": 1,
+              "price": 45
+            },
+            {
+              "__keys__": [
+                "name",
+                "qty",
+                "price"
+              ],
+              "name": "Keyboard",
+              "qty": 1,
+              "price": 89
+            },
+            {
+              "__keys__": [
+                "name",
+                "qty",
+                "price"
+              ],
+              "name": "Mouse Pad",
+              "qty": 2,
+              "price": 15
+            }
+          ]
+        },
+        "promotions": [
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "code",
+              "expires"
+            ],
+            "title": "Winter Sale",
+            "description": "Get 25% off all accessories this week only - limited time offer!",
+            "code": "WINTER25",
+            "expires": "Jan 31"
+          },
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "code",
+              "expires"
+            ],
+            "title": "Free Shipping",
+            "description": "Free shipping on orders over $50 for loyalty members",
+            "code": "FREESHIP",
+            "expires": "Feb 15"
+          }
+        ],
+        "sender": {
+          "__keys__": [
+            "name",
+            "title"
+          ],
+          "name": "Customer Service Team",
+          "title": "TechStore Inc."
+        }
+      },
+      "expected": "\nGood morning, John!\n\n\nYour order #ORD-12345 has been shipped.\n\nOrder Summary:\n\n- Wireless Mouse (x1): $45\n\n- Keyboard (x1): $89\n\n- Mouse Pad (x2): $30\n\n\n\n\nTotal: $164\n\n\n\n\n\nSpecial Offers for You:\n\n* WINTER SALE: Get 25% off all accessories this week only - limited time...\n  Use code: WINTER25 (expires Jan 31)\n\n* FREE SHIPPING: Free shipping on orders over $50 for loyalty members\n  Use code: FREESHIP (expires Feb 15)\n\n\n\nBest regards,\nCustomer Service Team\nTechStore Inc.\n"
+    }
+  ]
+}

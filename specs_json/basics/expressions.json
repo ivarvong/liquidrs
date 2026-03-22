@@ -1,0 +1,791 @@
+[
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "literal_string",
+    "template": "{{ 'hello' }}",
+    "expected": "hello",
+    "complexity": 25,
+    "hint": "Parse a simple string literal enclosed in single quotes.\nThe lexer should recognize the string token and the parser\nshould create a StringLiteral node. During evaluation,\nreturn the string value without the quotes.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "literal_number",
+    "template": "{{ 42 }}",
+    "expected": "42",
+    "complexity": 25,
+    "hint": "Parse a numeric literal and output it as a string.\nThe lexer should recognize integer tokens. The parser\ncreates a NumberLiteral node. During rendering, convert\nthe number to its string representation.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "literal_float",
+    "template": "{{ 3.14 }}",
+    "expected": "3.14",
+    "complexity": 30,
+    "hint": "Parse a floating-point literal. The lexer needs to handle\nthe decimal point as part of the number token. Create a\nNumberLiteral node that stores the float value. Convert\nto string during output.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "literal_boolean_true",
+    "template": "{{ true }}",
+    "expected": "true",
+    "complexity": 30,
+    "hint": "Recognize 'true' as a keyword token, not an identifier.\nCreate a BooleanLiteral node. During evaluation, return\nthe boolean value and convert it to the string \"true\"\nwhen rendering.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "literal_boolean_false",
+    "template": "{{ false }}",
+    "expected": "false",
+    "complexity": 30,
+    "hint": "Similar to true, recognize 'false' as a keyword token.\nCreate a BooleanLiteral node with false value. Output\nthe string \"false\" during rendering.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "literal_nil",
+    "template": "{{ nil }}",
+    "expected": "",
+    "complexity": 35,
+    "hint": "Recognize 'nil' as a keyword representing null/nothing.\nCreate a NilLiteral node. Important: nil renders as an\nempty string, not the word \"nil\". This matches Ruby\nLiquid behavior.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "simple_variable",
+    "template": "{{ name }}",
+    "environment": {
+      "__keys__": [
+        "name"
+      ],
+      "name": "Alice"
+    },
+    "expected": "Alice",
+    "complexity": 40,
+    "hint": "Parse an identifier as a variable reference. Create a\nVariableLookup node. During evaluation, look up the\nidentifier in the current context/scope and return its\nvalue. If undefined, return nil (empty string).\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "undefined_variable",
+    "template": "{{ missing }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 45,
+    "hint": "Handle variables that don't exist in the context.\nWhen a variable is undefined, Liquid returns nil,\nwhich renders as empty string. Don't throw errors\nfor missing variables - fail gracefully.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "dot_property_access",
+    "template": "{{ user.name }}",
+    "environment": {
+      "__keys__": [
+        "user"
+      ],
+      "user": {
+        "__keys__": [
+          "name"
+        ],
+        "name": "Bob"
+      }
+    },
+    "expected": "Bob",
+    "complexity": 55,
+    "hint": "Parse dot notation for property access. Create a\nPropertyAccess node with base (user) and property (name).\nDuring evaluation, first resolve 'user', then access its\n'name' property. Handle nested object lookup.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "chained_property_access",
+    "template": "{{ user.address.city }}",
+    "environment": {
+      "__keys__": [
+        "user"
+      ],
+      "user": {
+        "__keys__": [
+          "address"
+        ],
+        "address": {
+          "__keys__": [
+            "city"
+          ],
+          "city": "Vancouver"
+        }
+      }
+    },
+    "expected": "Vancouver",
+    "complexity": 65,
+    "hint": "Parse multiple chained dot accesses. Build a nested\nPropertyAccess structure (user -> address -> city).\nEvaluate left-to-right: resolve user, then access address,\nthen access city. Each step returns an object for the next.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "bracket_notation_string_literal",
+    "template": "{{ user['name'] }}",
+    "environment": {
+      "__keys__": [
+        "user"
+      ],
+      "user": {
+        "__keys__": [
+          "name"
+        ],
+        "name": "Charlie"
+      }
+    },
+    "expected": "Charlie",
+    "complexity": 70,
+    "hint": "Parse bracket notation with a string literal key.\nCreate a BracketAccess node with base (user) and key ('name').\nThe key is evaluated as a literal string. This is equivalent\nto dot notation but allows keys with special characters.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "bracket_notation_variable_key",
+    "template": "{{ user[prop] }}",
+    "environment": {
+      "__keys__": [
+        "user",
+        "prop"
+      ],
+      "user": {
+        "__keys__": [
+          "name",
+          "age"
+        ],
+        "name": "Diana",
+        "age": 30
+      },
+      "prop": "name"
+    },
+    "expected": "Diana",
+    "complexity": 80,
+    "hint": "Parse bracket notation with a variable as the key.\nFirst evaluate 'prop' to get \"name\", then use that\nvalue to access user[\"name\"]. This enables dynamic\nproperty access where the key is determined at runtime.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "mixed_dot_and_bracket",
+    "template": "{{ data.users[0].name }}",
+    "environment": {
+      "__keys__": [
+        "data"
+      ],
+      "data": {
+        "__keys__": [
+          "users"
+        ],
+        "users": [
+          {
+            "__keys__": [
+              "name"
+            ],
+            "name": "Eve"
+          }
+        ]
+      }
+    },
+    "expected": "Eve",
+    "complexity": 90,
+    "hint": "Combine dot notation and bracket notation in one expression.\nParse as: data.users -> [0] -> .name. The bracket access\nwith numeric literal 0 retrieves the first array element.\nThen access the name property on that object.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "array_index_access",
+    "template": "{{ colors[1] }}",
+    "environment": {
+      "__keys__": [
+        "colors"
+      ],
+      "colors": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    "expected": "green",
+    "complexity": 75,
+    "hint": "Access array elements using bracket notation with numeric\nindex. Arrays are zero-indexed, so [1] returns the second\nelement. Evaluate the base (colors) to get the array, then\nuse the index to retrieve the element.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "negative_array_index",
+    "template": "{{ colors[-1] }}",
+    "environment": {
+      "__keys__": [
+        "colors"
+      ],
+      "colors": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    "expected": "blue",
+    "complexity": 85,
+    "hint": "Support negative indexing like Ruby/Python. Negative indices\ncount from the end: -1 is the last element, -2 is second-to-last.\nImplement by converting negative index: array[length + index].\ncolors[-1] with length 3 becomes colors[2].\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "nested_bracket_access",
+    "template": "{{ matrix[0][1] }}",
+    "environment": {
+      "__keys__": [
+        "matrix"
+      ],
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    "expected": "2",
+    "complexity": 95,
+    "hint": "Parse chained bracket notation. First access matrix[0] to\nget [1, 2, 3], then access [1] on that result to get 2.\nBuild nested BracketAccess nodes. Evaluate inside-out or\nleft-to-right, passing results forward.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "simple_range",
+    "template": "{{ (1..5) }}",
+    "expected": "1..5",
+    "complexity": 100,
+    "hint": "Range literals render as their string representation.\nThe range (1..5) outputs \"1..5\", not expanded values.\nRanges are primarily used in for loops, not direct output.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "variable_range",
+    "template": "{{ (start..finish) }}",
+    "environment": {
+      "__keys__": [
+        "start",
+        "finish"
+      ],
+      "start": 3,
+      "finish": 7
+    },
+    "expected": "3..7",
+    "complexity": 110,
+    "hint": "Variable ranges also render as string representation.\nEvaluate bounds (start=3, finish=7), render as \"3..7\".\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "range_with_negative_numbers",
+    "template": "{{ (-2..2) }}",
+    "expected": "-2..2",
+    "complexity": 115,
+    "hint": "Negative numbers in ranges render as expected string.\nThe range (-2..2) outputs \"-2..2\".\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "property_on_array_element",
+    "template": "{{ products[0].title }}",
+    "environment": {
+      "__keys__": [
+        "products"
+      ],
+      "products": [
+        {
+          "__keys__": [
+            "title",
+            "price"
+          ],
+          "title": "Widget",
+          "price": 9.99
+        }
+      ]
+    },
+    "expected": "Widget",
+    "complexity": 100,
+    "hint": "Chain bracket access with dot notation. Parse as:\nproducts -> [0] -> .title. First get the array, then\nget element at index 0 (an object), then access the\ntitle property of that object.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "deep_nested_access",
+    "template": "{{ site.data.users[1].profile.bio }}",
+    "environment": {
+      "__keys__": [
+        "site"
+      ],
+      "site": {
+        "__keys__": [
+          "data"
+        ],
+        "data": {
+          "__keys__": [
+            "users"
+          ],
+          "users": [
+            {
+              "__keys__": [
+                "profile"
+              ],
+              "profile": {
+                "__keys__": [
+                  "bio"
+                ],
+                "bio": "A"
+              }
+            },
+            {
+              "__keys__": [
+                "profile"
+              ],
+              "profile": {
+                "__keys__": [
+                  "bio"
+                ],
+                "bio": "B"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": "B",
+    "complexity": 130,
+    "hint": "Parse deeply nested mixed access patterns. Build the\naccess chain: site.data.users[1].profile.bio. Evaluate\nstep by step, ensuring each intermediate result is valid\nbefore accessing the next level. Handle the mixed notation.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "variable_as_array_index",
+    "template": "{{ items[idx] }}",
+    "environment": {
+      "__keys__": [
+        "items",
+        "idx"
+      ],
+      "items": [
+        "a",
+        "b",
+        "c"
+      ],
+      "idx": 2
+    },
+    "expected": "c",
+    "complexity": 90,
+    "hint": "Use a variable to determine the array index dynamically.\nFirst evaluate 'idx' to get the number 2, then use that\nvalue to access items[2]. The bracket expression can be\nany expression that evaluates to a number or string.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "string_key_from_variable",
+    "template": "{{ person[field] }}",
+    "environment": {
+      "__keys__": [
+        "person",
+        "field"
+      ],
+      "person": {
+        "__keys__": [
+          "first",
+          "last"
+        ],
+        "first": "John",
+        "last": "Doe"
+      },
+      "field": "last"
+    },
+    "expected": "Doe",
+    "complexity": 95,
+    "hint": "Dynamically access object properties using a variable key.\nEvaluate 'field' to get \"last\", then use that string to\naccess person[\"last\"]. This is the dynamic equivalent of\nperson.last, enabling programmatic property access.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "complex_nested_expression",
+    "template": "{{ data[key].items[0].value }}",
+    "environment": {
+      "__keys__": [
+        "data",
+        "key"
+      ],
+      "data": {
+        "__keys__": [
+          "prod"
+        ],
+        "prod": {
+          "__keys__": [
+            "items"
+          ],
+          "items": [
+            {
+              "__keys__": [
+                "value"
+              ],
+              "value": 42
+            }
+          ]
+        }
+      },
+      "key": "prod"
+    },
+    "expected": "42",
+    "complexity": 140,
+    "hint": "Parse a complex expression combining variable keys, array\naccess, and property access. Evaluate left-to-right: resolve\n'key' to \"prod\", access data[\"prod\"], access .items property,\nget [0] element, access .value property. Each step feeds the next.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "bracket_access_with_spaces",
+    "template": "{{ user[ 'full name' ] }}",
+    "environment": {
+      "__keys__": [
+        "user"
+      ],
+      "user": {
+        "__keys__": [
+          "full name"
+        ],
+        "full name": "Alice Smith"
+      }
+    },
+    "expected": "Alice Smith",
+    "complexity": 85,
+    "hint": "Handle whitespace inside bracket notation. The lexer should\nskip spaces around the key expression. Keys with spaces or\nspecial characters require bracket notation (can't use dots).\nParse [ 'full name' ] as a single bracket access.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "range_in_bracket",
+    "template": "{{ numbers[(1..3)] }}",
+    "environment": {
+      "__keys__": [
+        "numbers"
+      ],
+      "numbers": {
+        "__keys__": [
+          "1..3"
+        ],
+        "1..3": "range"
+      }
+    },
+    "expected": "",
+    "complexity": 150,
+    "hint": "In liquid-ruby, a range expression in bracket access is not\nstringified for key lookup. The range object (1..3) is used\ndirectly, which doesn't match the string key \"1..3\". This\nresults in nil (empty output). Other implementations may\nstringify the range for hash key lookup.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "nil_safe_navigation",
+    "template": "{{ missing.property }}",
+    "environment": {
+      "__keys__": [
+
+      ]
+    },
+    "expected": "",
+    "complexity": 105,
+    "hint": "Handle property access on nil values gracefully. When 'missing'\nevaluates to nil, accessing .property should not error. Instead,\nreturn nil (empty string). Implement nil-safe navigation where\nany property access on nil returns nil.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "zero_index_vs_first",
+    "template": "{{ list[0] }}",
+    "environment": {
+      "__keys__": [
+        "list"
+      ],
+      "list": [
+        "first",
+        "second"
+      ]
+    },
+    "expected": "first",
+    "complexity": 60,
+    "hint": "Ensure arrays are zero-indexed. The [0] index accesses the\nfirst element, not the second. This is consistent with most\nprogramming languages. Liquid follows Ruby conventions where\narrays start at index 0.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "negative_index_out_of_bounds",
+    "template": "{{ items[-10] }}",
+    "environment": {
+      "__keys__": [
+        "items"
+      ],
+      "items": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": "",
+    "complexity": 120,
+    "hint": "Handle negative indices that exceed array bounds. When\n-10 is used on a 2-element array, the calculated index\nwould be negative. Return nil (empty string) for out-of-bounds\naccess instead of throwing an error.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "range_with_expression_bounds",
+    "template": "{{ (x..y) }}",
+    "environment": {
+      "__keys__": [
+        "x",
+        "y"
+      ],
+      "x": 2,
+      "y": 4
+    },
+    "expected": "2..4",
+    "complexity": 120,
+    "hint": "Ranges with variable bounds render as string representation.\nEvaluate bounds to get (2..4), render as \"2..4\".\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "multiple_bracket_lookups",
+    "template": "{{ a[b][c] }}",
+    "environment": {
+      "__keys__": [
+        "a",
+        "b",
+        "c"
+      ],
+      "a": {
+        "__keys__": [
+          "key1"
+        ],
+        "key1": {
+          "__keys__": [
+            "key2"
+          ],
+          "key2": "found"
+        }
+      },
+      "b": "key1",
+      "c": "key2"
+    },
+    "expected": "found",
+    "complexity": 160,
+    "hint": "Chain multiple dynamic bracket lookups. First evaluate 'b'\nto get \"key1\", access a[\"key1\"] to get an object. Then evaluate\n'c' to get \"key2\", access that object[\"key2\"]. This demonstrates\nfully dynamic nested access where all keys are runtime values.\n"
+  },
+  {
+    "__keys__": [
+      "name",
+      "template",
+      "environment",
+      "expected",
+      "complexity",
+      "hint"
+    ],
+    "name": "keyword_as_variable_with_property",
+    "template": "{{ blank.foo }}",
+    "environment": {
+      "__keys__": [
+        "blank"
+      ],
+      "blank": {
+        "__keys__": [
+          "foo"
+        ],
+        "foo": "bar"
+      }
+    },
+    "expected": "bar",
+    "complexity": 165,
+    "hint": "Parse a keyword like 'blank' as an identifier when followed\nby a property access. Normally 'blank' is a literal, but\nif followed by a dot or bracket, it must be treated as a\nvariable name. Find variable \"blank\" and access \"foo\"."
+  }
+]

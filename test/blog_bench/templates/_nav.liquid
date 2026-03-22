@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-logo" href="/">
+      <img src="{{ site.logo }}" alt="{{ site.name }}" width="140" height="40">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul class="site-nav__list">
+        {% for item in site.nav_items %}
+        <li class="site-nav__item{% if item.url == page.url %} is-active{% endif %}">
+          <a href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>
+            {{ item.label }}
+          </a>
+          {% if item.children.size > 0 %}
+          <ul class="site-nav__dropdown">
+            {% for child in item.children %}
+            <li><a href="{{ child.url }}">{{ child.label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--ghost btn--sm" href="/search" aria-label="Search">Search</a>
+      <a class="btn btn--primary btn--sm" href="/subscribe">Subscribe</a>
+    </div>
+  </div>
+</header>

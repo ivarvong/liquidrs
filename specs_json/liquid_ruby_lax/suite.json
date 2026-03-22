@@ -1,0 +1,27 @@
+{
+  "__keys__": [
+    "name",
+    "description",
+    "default",
+    "hint",
+    "required_features",
+    "minimum_complexity",
+    "defaults"
+  ],
+  "name": "Liquid Ruby (Lax Mode)",
+  "description": "Specs requiring error_mode: :lax for lenient parsing of invalid syntax",
+  "default": true,
+  "hint": "These specs require error_mode: :lax to pass.\nLax mode is a deprecated backwards-compatible parsing mode that tolerates invalid syntax.\nIt exists for legacy Shopify templates but can be safely ignored by new implementations.\n",
+  "required_features": [
+    "lax_parsing"
+  ],
+  "minimum_complexity": 500,
+  "defaults": {
+    "__keys__": [
+      "error_mode",
+      "render_errors"
+    ],
+    "error_mode": ":lax",
+    "render_errors": false
+  }
+}

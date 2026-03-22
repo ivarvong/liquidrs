@@ -1,0 +1,14 @@
+[
+  {
+    "__keys__": [
+      "template",
+      "environment",
+      "expected",
+      "name"
+    ],
+    "template": "{% assign str = \"foo © bar\" %}{% assign bar = \"pass\" %}{{ str }} {{ bar }}",
+    "environment": null,
+    "expected": "foo © bar pass",
+    "name": "Handles multi-byte characters"
+  }
+]

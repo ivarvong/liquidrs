@@ -1,0 +1,79 @@
+{% assign status_label = order.financial_status | upcase %}
+{% capture customer_name %}{{ customer.first_name | default: 'Customer' }} {{ customer.last_name | default: '' }}{% endcapture %}
+Receipt for {{ order.name }}
+
+Hello {{ customer_name | strip }},
+
+{% if order.cancelled %}
+Your order was cancelled on {{ order.cancelled_at }}.
+{% else %}
+Thanks for your purchase. This email confirms your order placed on {{ order.processed_at }}.
+{% endif %}
+
+Order: {{ order.name }}
+Payment status: {{ status_label }}
+{% if order.fulfillment_status %}Fulfillment status: {{ order.fulfillment_status | upcase }}{% endif %}
+{% if order.tags.size > 0 %}Tags: {% for tag in order.tags %}{{ tag }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}
+
+Items
+{% for line in order.line_items %}
+- {{ line.quantity }} x {{ line.title }}
+  {% if line.variant_title and line.variant_title != 'Default Title' %}Variant: {{ line.variant_title }}{% endif %}
+  {% if line.sku %}SKU: {{ line.sku }}{% endif %}
+  Unit price: {{ line.price }}
+  Line total: {{ line.final_line_price }}
+  {% if line.discounts.size > 0 %}
+  Line discounts:
+  {% for discount in line.discounts %}
+    * {{ discount.title }} (-{{ discount.amount }})
+  {% endfor %}
+  {% endif %}
+  {% if line.properties.size > 0 %}
+  Details:
+  {% for property in line.properties %}
+    {% if property.value != blank %}- {{ property.name }}: {{ property.value }}{% endif %}
+  {% endfor %}
+  {% endif %}
+{% endfor %}
+
+Summary
+Subtotal: {{ order.subtotal_price }}
+{% if order.discounts.size > 0 %}
+Discounts:
+{% for discount in order.discounts %}
+- {{ discount.title }}: -{{ discount.amount }}
+{% endfor %}
+{% endif %}
+Shipping:
+{% for shipping_line in order.shipping_lines %}
+- {{ shipping_line.title }}: {{ shipping_line.price }}
+{% endfor %}
+Taxes:
+{% for tax_line in order.tax_lines %}
+- {{ tax_line.title }} ({{ tax_line.rate_label }}): {{ tax_line.price }}
+{% endfor %}
+Total: {{ order.total_price }}
+
+Transactions
+{% for transaction in order.transactions %}
+- {{ transaction.kind | upcase }} via {{ transaction.gateway }}: {{ transaction.amount }}{% if transaction.status %} ({{ transaction.status | upcase }}){% endif %}
+{% endfor %}
+
+Shipping address
+{{ shipping_address.name }}
+{{ shipping_address.address1 }}
+{% if shipping_address.address2 %}{{ shipping_address.address2 }}{% endif %}
+{{ shipping_address.city }}, {{ shipping_address.province_code }} {{ shipping_address.zip }}
+{{ shipping_address.country }}
+
+Billing address
+{{ billing_address.name }}
+{{ billing_address.address1 }}
+{% if billing_address.address2 %}{{ billing_address.address2 }}{% endif %}
+{{ billing_address.city }}, {{ billing_address.province_code }} {{ billing_address.zip }}
+{{ billing_address.country }}
+
+{% if order.note %}Order note: {{ order.note }}{% endif %}
+{% if order.gift_message %}Gift message: {{ order.gift_message }}{% endif %}
+
+Need help? Visit {{ support_url }}

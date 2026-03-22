@@ -1,0 +1,42 @@
+[package]
+name = "liquid_nif"
+version = "0.1.0"
+edition = "2021"
+authors = ["LiquidRs Contributors"]
+description = "Shopify Liquid template engine in Rust, exposed via Rustler NIF"
+license = "MIT"
+repository = "https://github.com/ivarvong/liquidrs"
+keywords = ["liquid", "template", "shopify", "nif", "elixir"]
+categories = ["template-engine", "text-processing"]
+
+[lib]
+name = "liquid_nif"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bench]]
+name = "render"
+harness = false
+
+[dependencies]
+rustler = { version = "0.37", features = ["big_integer"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+indexmap = { version = "2", features = ["serde"] }
+rustc-hash = "2"
+simdutf8 = "0.1"
+smallvec = "1"
+itoa = "1.0.18"
+ryu = "1"
+chrono = "0.4"
+base64 = "0.22"
+percent-encoding = "2"
+regex = "1"
+num-bigint = "0.4"
+num-traits = "0.2"
+rust_decimal = "1"
+hmac = "0.12"
+sha2 = "0.10"
+
+[dev-dependencies]
+criterion = { version = "0.8", features = ["html_reports"] }

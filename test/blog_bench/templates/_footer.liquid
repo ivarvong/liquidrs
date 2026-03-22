@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="/">{{ blog.name }}</a>
+      <p>{{ blog.tagline }}</p>
+    </div>
+    <nav class="site-footer__nav">
+      {% for section in site.footer_sections %}
+      <div class="site-footer__nav-section">
+        <h4>{{ section.title }}</h4>
+        <ul>
+          {% for link in section.links %}
+          <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </nav>
+    <div class="site-footer__social">
+      {% for account in site.social_accounts %}
+      <a class="social-link social-link--{{ account.platform }}" href="{{ account.url }}" target="_blank" rel="noopener" aria-label="{{ account.platform | capitalize }} profile">
+        {{ account.platform | capitalize }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>&copy; {{ "now" | date: "%Y" }} {{ blog.name }}. All rights reserved.</p>
+    <p>Built with love &amp; coffee.</p>
+  </div>
+</footer>

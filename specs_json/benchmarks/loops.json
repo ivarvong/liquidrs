@@ -1,0 +1,333 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint"
+    ],
+    "hint": "Loop performance benchmarks with realistic data"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "bench_product_grid",
+      "template": "{% comment %}Realistic loop: product grid with nested variants, pagination{% endcomment %}\n<div class=\"product-grid\">\n  {% for product in products %}\n    <div class=\"product-card{% if forloop.first %} featured{% endif %}{% cycle ' odd', ' even' %}\">\n      <h3>{{ product.title | escape }}</h3>\n      <p class=\"description\">{{ product.description | truncate: 80 }}</p>\n      <div class=\"pricing\">\n        {% if product.compare_at_price > product.price %}\n          <span class=\"original\">${{ product.compare_at_price }}</span>\n          <span class=\"sale\">${{ product.price }}</span>\n          {% assign savings = product.compare_at_price | minus: product.price %}\n          <span class=\"savings\">Save ${{ savings }}</span>\n        {% else %}\n          <span class=\"price\">${{ product.price }}</span>\n        {% endif %}\n      </div>\n      {% if product.variants.size > 1 %}\n        <div class=\"variants\">\n          {% for variant in product.variants %}\n            <button class=\"variant{% if variant.available %} available{% else %} sold-out{% endif %}\"\n                    data-sku=\"{{ variant.sku }}\">\n              {{ variant.title }}\n              {% if variant.price != product.price %} (+${{ variant.price | minus: product.price }}){% endif %}\n            </button>\n          {% endfor %}\n        </div>\n      {% endif %}\n      <div class=\"tags\">\n        {% for tag in product.tags limit:3 %}\n          <span class=\"tag\">{{ tag | downcase | replace: \" \", \"-\" }}</span>\n        {% endfor %}\n        {% if product.tags.size > 3 %}\n          <span class=\"more\">+{{ product.tags.size | minus: 3 }} more</span>\n        {% endif %}\n      </div>\n    </div>\n  {% endfor %}\n</div>\n<nav class=\"pagination\">\n  {% if current_page > 1 %}\n    <a href=\"?page={{ current_page | minus: 1 }}\">&laquo; Prev</a>\n  {% endif %}\n  {% for i in (1..total_pages) %}\n    {% if i == current_page %}\n      <span class=\"current\">{{ i }}</span>\n    {% else %}\n      <a href=\"?page={{ i }}\">{{ i }}</a>\n    {% endif %}\n  {% endfor %}\n  {% if current_page < total_pages %}\n    <a href=\"?page={{ current_page | plus: 1 }}\">Next &raquo;</a>\n  {% endif %}\n</nav>\n",
+      "environment": {
+        "__keys__": [
+          "current_page",
+          "total_pages",
+          "products"
+        ],
+        "current_page": 2,
+        "total_pages": 5,
+        "products": [
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "price",
+              "compare_at_price",
+              "variants",
+              "tags"
+            ],
+            "title": "Wireless Bluetooth Headphones Pro",
+            "description": "Premium noise-cancelling headphones with 40-hour battery life and crystal clear audio",
+            "price": 199,
+            "compare_at_price": 249,
+            "variants": [
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Black",
+                "sku": "WBH-BLK",
+                "price": 199,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "White",
+                "sku": "WBH-WHT",
+                "price": 199,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Rose Gold",
+                "sku": "WBH-RG",
+                "price": 219,
+                "available": false
+              }
+            ],
+            "tags": [
+              "electronics",
+              "audio",
+              "wireless",
+              "noise-cancelling",
+              "premium"
+            ]
+          },
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "price",
+              "compare_at_price",
+              "variants",
+              "tags"
+            ],
+            "title": "Smart Watch Series 5",
+            "description": "Track your fitness, receive notifications, and stay connected with our latest smartwatch",
+            "price": 399,
+            "compare_at_price": 399,
+            "variants": [
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "40mm Silver",
+                "sku": "SW5-40S",
+                "price": 399,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "44mm Silver",
+                "sku": "SW5-44S",
+                "price": 429,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "40mm Space Gray",
+                "sku": "SW5-40G",
+                "price": 399,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "44mm Space Gray",
+                "sku": "SW5-44G",
+                "price": 429,
+                "available": false
+              }
+            ],
+            "tags": [
+              "electronics",
+              "wearable",
+              "fitness"
+            ]
+          },
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "price",
+              "compare_at_price",
+              "variants",
+              "tags"
+            ],
+            "title": "Ergonomic Office Chair",
+            "description": "Adjustable lumbar support, breathable mesh, perfect for long work sessions",
+            "price": 349,
+            "compare_at_price": 449,
+            "variants": [
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Standard",
+                "sku": "EOC-STD",
+                "price": 349,
+                "available": true
+              }
+            ],
+            "tags": [
+              "furniture",
+              "office",
+              "ergonomic"
+            ]
+          },
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "price",
+              "compare_at_price",
+              "variants",
+              "tags"
+            ],
+            "title": "Mechanical Keyboard RGB",
+            "description": "Cherry MX switches, full RGB backlighting, programmable macros",
+            "price": 149,
+            "compare_at_price": 149,
+            "variants": [
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Blue Switches",
+                "sku": "MK-BLUE",
+                "price": 149,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Brown Switches",
+                "sku": "MK-BROWN",
+                "price": 149,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Red Switches",
+                "sku": "MK-RED",
+                "price": 149,
+                "available": true
+              }
+            ],
+            "tags": [
+              "electronics",
+              "gaming",
+              "keyboard",
+              "rgb"
+            ]
+          },
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "price",
+              "compare_at_price",
+              "variants",
+              "tags"
+            ],
+            "title": "4K Webcam Pro",
+            "description": "Crystal clear video calls with autofocus and low-light correction",
+            "price": 129,
+            "compare_at_price": 179,
+            "variants": [
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Standard",
+                "sku": "WC4K-STD",
+                "price": 129,
+                "available": true
+              }
+            ],
+            "tags": [
+              "electronics",
+              "video",
+              "streaming"
+            ]
+          },
+          {
+            "__keys__": [
+              "title",
+              "description",
+              "price",
+              "compare_at_price",
+              "variants",
+              "tags"
+            ],
+            "title": "USB-C Hub 7-in-1",
+            "description": "HDMI, USB 3.0, SD card reader, ethernet - all in one compact hub",
+            "price": 59,
+            "compare_at_price": 79,
+            "variants": [
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Space Gray",
+                "sku": "HUB7-GRY",
+                "price": 59,
+                "available": true
+              },
+              {
+                "__keys__": [
+                  "title",
+                  "sku",
+                  "price",
+                  "available"
+                ],
+                "title": "Silver",
+                "sku": "HUB7-SLV",
+                "price": 59,
+                "available": true
+              }
+            ],
+            "tags": [
+              "electronics",
+              "accessories",
+              "usb-c"
+            ]
+          }
+        ]
+      },
+      "expected_pattern": "product-grid.*pagination"
+    }
+  ]
+}

@@ -1,0 +1,741 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "hint"
+    ],
+    "hint": "Complex template benchmarks with partials and chained filters"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "filesystem",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "bench_online_store_page",
+      "template": "{% comment %}Full online store product page with partials{% endcomment %}\n<!DOCTYPE html>\n<html>\n<head>\n  <title>{{ product.title | escape }} | {{ shop.name }}</title>\n  <meta name=\"description\" content=\"{{ product.description | strip_html | truncate: 160 }}\">\n</head>\n<body>\n  {% render 'header' %}\n\n  <main class=\"product-page\">\n    <nav class=\"breadcrumb\">\n      <a href=\"/\">Home</a> &rsaquo;\n      <a href=\"/collections/{{ product.collection | handleize }}\">{{ product.collection }}</a> &rsaquo;\n      <span>{{ product.title }}</span>\n    </nav>\n\n    <div class=\"product-detail\">\n      <div class=\"gallery\">\n        {% for image in product.images %}\n          <img src=\"{{ image.src }}\"\n               alt=\"{{ image.alt | default: product.title | escape }}\"\n               class=\"{% if forloop.first %}main{% else %}thumbnail{% endif %}\"\n               loading=\"{% if forloop.first %}eager{% else %}lazy{% endif %}\">\n        {% endfor %}\n      </div>\n\n      <div class=\"info\">\n        <h1>{{ product.title }}</h1>\n        {% if product.vendor %}\n          <p class=\"vendor\">By {{ product.vendor }}</p>\n        {% endif %}\n\n        <div class=\"price\">\n          {% if product.compare_at_price > product.price %}\n            <span class=\"original\">${{ product.compare_at_price | money }}</span>\n            <span class=\"sale\">${{ product.price | money }}</span>\n            {% assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}\n            <span class=\"badge\">{{ discount }}% OFF</span>\n          {% else %}\n            <span class=\"current\">${{ product.price | money }}</span>\n          {% endif %}\n        </div>\n\n        {% render 'product-options', product: product %}\n\n        <div class=\"description\">\n          {{ product.description }}\n        </div>\n\n        {% if product.tags.size > 0 %}\n          <div class=\"tags\">\n            {% for tag in product.tags %}\n              <a href=\"/collections/all/{{ tag | handleize }}\" class=\"tag\">{{ tag }}</a>\n            {% endfor %}\n          </div>\n        {% endif %}\n      </div>\n    </div>\n\n    {% if related_products.size > 0 %}\n      <section class=\"related\">\n        <h2>You May Also Like</h2>\n        <div class=\"products\">\n          {% for item in related_products limit:4 %}\n            {% render 'product-card', product: item %}\n          {% endfor %}\n        </div>\n      </section>\n    {% endif %}\n  </main>\n\n  {% render 'footer' %}\n</body>\n</html>\n",
+      "filesystem": {
+        "__keys__": [
+          "header.liquid",
+          "footer.liquid",
+          "product-options.liquid",
+          "product-card.liquid"
+        ],
+        "header.liquid": "<header class=\"site-header\">\n  <a href=\"/\" class=\"logo\">{{ shop.name }}</a>\n  <nav>\n    {% for link in navigation %}\n      <a href=\"{{ link.url }}\" {% if link.active %}class=\"active\"{% endif %}>{{ link.title }}</a>\n    {% endfor %}\n  </nav>\n  <div class=\"cart-icon\">Cart ({{ cart.item_count }})</div>\n</header>\n",
+        "footer.liquid": "<footer class=\"site-footer\">\n  <div class=\"footer-content\">\n    <div class=\"column\">\n      <h4>{{ shop.name }}</h4>\n      <p>{{ shop.description | truncate: 100 }}</p>\n    </div>\n    <div class=\"column\">\n      <h4>Quick Links</h4>\n      <ul>\n        {% for link in footer_links %}\n          <li><a href=\"{{ link.url }}\">{{ link.title }}</a></li>\n        {% endfor %}\n      </ul>\n    </div>\n    <div class=\"column\">\n      <h4>Contact</h4>\n      <p>{{ shop.email }}</p>\n      <p>{{ shop.phone }}</p>\n    </div>\n  </div>\n  <p class=\"copyright\">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>\n</footer>\n",
+        "product-options.liquid": "{% if product.variants.size > 1 %}\n  <div class=\"product-options\">\n    {% for option in product.options %}\n      <div class=\"option\">\n        <label>{{ option.name }}</label>\n        <select name=\"{{ option.name | handleize }}\">\n          {% for value in option.values %}\n            <option value=\"{{ value | handleize }}\">{{ value }}</option>\n          {% endfor %}\n        </select>\n      </div>\n    {% endfor %}\n  </div>\n  <button class=\"add-to-cart\">Add to Cart - ${{ product.price }}</button>\n{% else %}\n  <button class=\"add-to-cart\">Add to Cart - ${{ product.price }}</button>\n{% endif %}\n",
+        "product-card.liquid": "<div class=\"product-card\">\n  <a href=\"/products/{{ product.handle }}\">\n    <img src=\"{{ product.featured_image }}\" alt=\"{{ product.title | escape }}\">\n    <h3>{{ product.title | truncate: 40 }}</h3>\n    <p class=\"price\">${{ product.price }}</p>\n    {% if product.compare_at_price > product.price %}\n      <span class=\"sale-badge\">Sale</span>\n    {% endif %}\n  </a>\n</div>\n"
+      },
+      "environment": {
+        "__keys__": [
+          "shop",
+          "navigation",
+          "footer_links",
+          "cart",
+          "product",
+          "related_products"
+        ],
+        "shop": {
+          "__keys__": [
+            "name",
+            "description",
+            "email",
+            "phone"
+          ],
+          "name": "TechGear Store",
+          "description": "Your one-stop shop for premium technology accessories and gadgets",
+          "email": "support@techgear.example.com",
+          "phone": "1-800-TECH-GEAR"
+        },
+        "navigation": [
+          {
+            "__keys__": [
+              "title",
+              "url",
+              "active"
+            ],
+            "title": "Home",
+            "url": "/",
+            "active": false
+          },
+          {
+            "__keys__": [
+              "title",
+              "url",
+              "active"
+            ],
+            "title": "Products",
+            "url": "/collections/all",
+            "active": true
+          },
+          {
+            "__keys__": [
+              "title",
+              "url",
+              "active"
+            ],
+            "title": "About",
+            "url": "/about",
+            "active": false
+          },
+          {
+            "__keys__": [
+              "title",
+              "url",
+              "active"
+            ],
+            "title": "Contact",
+            "url": "/contact",
+            "active": false
+          }
+        ],
+        "footer_links": [
+          {
+            "__keys__": [
+              "title",
+              "url"
+            ],
+            "title": "Privacy Policy",
+            "url": "/privacy"
+          },
+          {
+            "__keys__": [
+              "title",
+              "url"
+            ],
+            "title": "Terms of Service",
+            "url": "/terms"
+          },
+          {
+            "__keys__": [
+              "title",
+              "url"
+            ],
+            "title": "Shipping",
+            "url": "/shipping"
+          },
+          {
+            "__keys__": [
+              "title",
+              "url"
+            ],
+            "title": "Returns",
+            "url": "/returns"
+          }
+        ],
+        "cart": {
+          "__keys__": [
+            "item_count"
+          ],
+          "item_count": 3
+        },
+        "product": {
+          "__keys__": [
+            "title",
+            "handle",
+            "description",
+            "vendor",
+            "collection",
+            "price",
+            "compare_at_price",
+            "tags",
+            "images",
+            "options",
+            "variants"
+          ],
+          "title": "Premium Wireless Earbuds Pro",
+          "handle": "premium-wireless-earbuds-pro",
+          "description": "<p>Experience crystal-clear sound with our Premium Wireless Earbuds Pro. Featuring active noise cancellation, 30-hour battery life, and seamless connectivity.</p><p>Perfect for commutes, workouts, and everyday listening.</p>",
+          "vendor": "AudioTech",
+          "collection": "Headphones",
+          "price": 149,
+          "compare_at_price": 199,
+          "tags": [
+            "wireless",
+            "earbuds",
+            "noise-cancelling",
+            "premium",
+            "bluetooth"
+          ],
+          "images": [
+            {
+              "__keys__": [
+                "src",
+                "alt"
+              ],
+              "src": "/images/earbuds-1.jpg",
+              "alt": "Premium Wireless Earbuds - Front View"
+            },
+            {
+              "__keys__": [
+                "src",
+                "alt"
+              ],
+              "src": "/images/earbuds-2.jpg",
+              "alt": "Premium Wireless Earbuds - Case"
+            },
+            {
+              "__keys__": [
+                "src",
+                "alt"
+              ],
+              "src": "/images/earbuds-3.jpg",
+              "alt": "Premium Wireless Earbuds - In Use"
+            }
+          ],
+          "options": [
+            {
+              "__keys__": [
+                "name",
+                "values"
+              ],
+              "name": "Color",
+              "values": [
+                "Black",
+                "White",
+                "Navy Blue"
+              ]
+            },
+            {
+              "__keys__": [
+                "name",
+                "values"
+              ],
+              "name": "Ear Tip Size",
+              "values": [
+                "Small",
+                "Medium",
+                "Large"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "__keys__": [
+                "title",
+                "price",
+                "available"
+              ],
+              "title": "Black / Medium",
+              "price": 149,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "title",
+                "price",
+                "available"
+              ],
+              "title": "White / Medium",
+              "price": 149,
+              "available": true
+            },
+            {
+              "__keys__": [
+                "title",
+                "price",
+                "available"
+              ],
+              "title": "Navy Blue / Medium",
+              "price": 159,
+              "available": false
+            }
+          ]
+        },
+        "related_products": [
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "featured_image",
+              "price",
+              "compare_at_price"
+            ],
+            "title": "Wireless Charging Pad",
+            "handle": "wireless-charging-pad",
+            "featured_image": "/images/charger.jpg",
+            "price": 39,
+            "compare_at_price": 39
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "featured_image",
+              "price",
+              "compare_at_price"
+            ],
+            "title": "Premium Headphone Stand",
+            "handle": "premium-headphone-stand",
+            "featured_image": "/images/stand.jpg",
+            "price": 49,
+            "compare_at_price": 59
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "featured_image",
+              "price",
+              "compare_at_price"
+            ],
+            "title": "USB-C Audio Adapter",
+            "handle": "usb-c-audio-adapter",
+            "featured_image": "/images/adapter.jpg",
+            "price": 19,
+            "compare_at_price": 19
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "featured_image",
+              "price",
+              "compare_at_price"
+            ],
+            "title": "Carrying Case",
+            "handle": "carrying-case",
+            "featured_image": "/images/case.jpg",
+            "price": 29,
+            "compare_at_price": 35
+          }
+        ]
+      },
+      "expected_pattern": "TechGear Store.*Premium Wireless Earbuds.*Add to Cart.*You May Also Like"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "bench_collection_with_filters",
+      "template": "{% comment %}Collection page with heavy filter usage{% endcomment %}\n{% assign sorted_products = products | sort: sort_by %}\n{% if sort_order == 'desc' %}\n  {% assign sorted_products = sorted_products | reverse %}\n{% endif %}\n\n{% if price_min %}\n  {% assign sorted_products = sorted_products | where_exp: \"p\", \"p.price >= price_min\" %}\n{% endif %}\n{% if price_max %}\n  {% assign sorted_products = sorted_products | where_exp: \"p\", \"p.price <= price_max\" %}\n{% endif %}\n\n{% assign total_count = sorted_products | size %}\n{% assign page_size = 12 %}\n{% assign total_pages = total_count | divided_by: page_size | ceil %}\n{% assign offset = current_page | minus: 1 | times: page_size %}\n\n<div class=\"collection\">\n  <header>\n    <h1>{{ collection.title }}</h1>\n    <p>{{ collection.description | strip_html | truncate: 200 }}</p>\n    <p class=\"count\">Showing {{ sorted_products | size }} products</p>\n  </header>\n\n  <div class=\"filters\">\n    <div class=\"filter-group\">\n      <label>Sort by:</label>\n      <select>\n        <option value=\"title\"{% if sort_by == 'title' %} selected{% endif %}>Name</option>\n        <option value=\"price\"{% if sort_by == 'price' %} selected{% endif %}>Price</option>\n        <option value=\"created_at\"{% if sort_by == 'created_at' %} selected{% endif %}>Newest</option>\n      </select>\n    </div>\n\n    <div class=\"filter-group\">\n      <label>Price:</label>\n      {% for range in price_ranges %}\n        <label>\n          <input type=\"checkbox\" name=\"price\" value=\"{{ range.min }}-{{ range.max }}\">\n          ${{ range.min }} - ${{ range.max }}\n        </label>\n      {% endfor %}\n    </div>\n\n    <div class=\"filter-group\">\n      <label>Tags:</label>\n      {% assign all_tags = products | map: 'tags' | flatten | uniq | sort %}\n      {% for tag in all_tags limit:10 %}\n        <a href=\"?tag={{ tag | url_encode }}\" class=\"tag-filter\">{{ tag | capitalize }}</a>\n      {% endfor %}\n    </div>\n  </div>\n\n  <div class=\"products\">\n    {% for product in sorted_products limit:page_size offset:offset %}\n      <article class=\"product\">\n        <a href=\"/products/{{ product.handle }}\">\n          <img src=\"{{ product.image }}\" alt=\"{{ product.title | escape }}\">\n          <h3>{{ product.title | truncate: 50 }}</h3>\n          <div class=\"meta\">\n            <span class=\"price\">${{ product.price }}</span>\n            {% if product.compare_at_price > product.price %}\n              <span class=\"compare\">${{ product.compare_at_price }}</span>\n              {% assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round %}\n              <span class=\"savings\">-{{ savings }}%</span>\n            {% endif %}\n          </div>\n          <div class=\"tags\">\n            {{ product.tags | join: ', ' | truncate: 30 }}\n          </div>\n        </a>\n      </article>\n    {% endfor %}\n  </div>\n\n  {% if total_pages > 1 %}\n    <nav class=\"pagination\">\n      {% if current_page > 1 %}\n        <a href=\"?page={{ current_page | minus: 1 }}\">&laquo;</a>\n      {% endif %}\n      {% for i in (1..total_pages) %}\n        {% if i == current_page %}\n          <span class=\"current\">{{ i }}</span>\n        {% else %}\n          <a href=\"?page={{ i }}\">{{ i }}</a>\n        {% endif %}\n      {% endfor %}\n      {% if current_page < total_pages %}\n        <a href=\"?page={{ current_page | plus: 1 }}\">&raquo;</a>\n      {% endif %}\n    </nav>\n  {% endif %}\n</div>\n",
+      "environment": {
+        "__keys__": [
+          "collection",
+          "sort_by",
+          "sort_order",
+          "current_page",
+          "price_min",
+          "price_max",
+          "price_ranges",
+          "products"
+        ],
+        "collection": {
+          "__keys__": [
+            "title",
+            "description"
+          ],
+          "title": "Electronics & Accessories",
+          "description": "<p>Browse our complete selection of electronics and accessories. From headphones to chargers, we have everything you need.</p>"
+        },
+        "sort_by": "price",
+        "sort_order": "asc",
+        "current_page": 1,
+        "price_min": 20,
+        "price_max": 500,
+        "price_ranges": [
+          {
+            "__keys__": [
+              "min",
+              "max"
+            ],
+            "min": 0,
+            "max": 50
+          },
+          {
+            "__keys__": [
+              "min",
+              "max"
+            ],
+            "min": 50,
+            "max": 100
+          },
+          {
+            "__keys__": [
+              "min",
+              "max"
+            ],
+            "min": 100,
+            "max": 200
+          },
+          {
+            "__keys__": [
+              "min",
+              "max"
+            ],
+            "min": 200,
+            "max": 500
+          }
+        ],
+        "products": [
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "USB-C Charging Cable 6ft",
+            "handle": "usb-c-cable-6ft",
+            "price": 15,
+            "compare_at_price": 15,
+            "image": "/images/cable.jpg",
+            "tags": [
+              "cables",
+              "usb-c",
+              "charging"
+            ],
+            "created_at": "2024-01-15"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "Wireless Mouse",
+            "handle": "wireless-mouse",
+            "price": 45,
+            "compare_at_price": 59,
+            "image": "/images/mouse.jpg",
+            "tags": [
+              "mouse",
+              "wireless",
+              "ergonomic"
+            ],
+            "created_at": "2024-01-10"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "Mechanical Keyboard",
+            "handle": "mechanical-keyboard",
+            "price": 129,
+            "compare_at_price": 149,
+            "image": "/images/keyboard.jpg",
+            "tags": [
+              "keyboard",
+              "mechanical",
+              "rgb"
+            ],
+            "created_at": "2024-01-05"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "4K Webcam",
+            "handle": "4k-webcam",
+            "price": 99,
+            "compare_at_price": 99,
+            "image": "/images/webcam.jpg",
+            "tags": [
+              "webcam",
+              "video",
+              "streaming"
+            ],
+            "created_at": "2024-01-12"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "USB Hub 7-Port",
+            "handle": "usb-hub-7port",
+            "price": 49,
+            "compare_at_price": 69,
+            "image": "/images/hub.jpg",
+            "tags": [
+              "hub",
+              "usb",
+              "accessories"
+            ],
+            "created_at": "2024-01-08"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "Laptop Stand Adjustable",
+            "handle": "laptop-stand",
+            "price": 79,
+            "compare_at_price": 79,
+            "image": "/images/stand.jpg",
+            "tags": [
+              "stand",
+              "laptop",
+              "ergonomic"
+            ],
+            "created_at": "2024-01-20"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "Noise Cancelling Headphones",
+            "handle": "nc-headphones",
+            "price": 249,
+            "compare_at_price": 299,
+            "image": "/images/headphones.jpg",
+            "tags": [
+              "headphones",
+              "audio",
+              "noise-cancelling"
+            ],
+            "created_at": "2024-01-02"
+          },
+          {
+            "__keys__": [
+              "title",
+              "handle",
+              "price",
+              "compare_at_price",
+              "image",
+              "tags",
+              "created_at"
+            ],
+            "title": "Portable SSD 1TB",
+            "handle": "portable-ssd-1tb",
+            "price": 119,
+            "compare_at_price": 139,
+            "image": "/images/ssd.jpg",
+            "tags": [
+              "storage",
+              "ssd",
+              "portable"
+            ],
+            "created_at": "2024-01-18"
+          }
+        ]
+      },
+      "expected_pattern": "Electronics.*Showing.*products.*pagination"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected_pattern"
+      ],
+      "name": "bench_order_confirmation",
+      "template": "{% comment %}Order confirmation email template{% endcomment %}\n<div class=\"email-container\" style=\"max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;\">\n  <header style=\"background: #333; color: white; padding: 20px; text-align: center;\">\n    <h1>{{ shop.name }}</h1>\n  </header>\n\n  <div class=\"content\" style=\"padding: 20px;\">\n    <h2>Order Confirmation</h2>\n    <p>Thank you for your order, {{ customer.first_name }}!</p>\n\n    <div class=\"order-info\" style=\"background: #f5f5f5; padding: 15px; margin: 20px 0;\">\n      <p><strong>Order Number:</strong> {{ order.name }}</p>\n      <p><strong>Order Date:</strong> {{ order.created_at | date: \"%B %d, %Y\" }}</p>\n      <p><strong>Payment Status:</strong> {{ order.financial_status | capitalize }}</p>\n    </div>\n\n    <h3>Items Ordered</h3>\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <thead>\n        <tr style=\"background: #eee;\">\n          <th style=\"padding: 10px; text-align: left;\">Product</th>\n          <th style=\"padding: 10px; text-align: center;\">Qty</th>\n          <th style=\"padding: 10px; text-align: right;\">Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        {% for item in order.line_items %}\n          <tr style=\"border-bottom: 1px solid #ddd;\">\n            <td style=\"padding: 10px;\">\n              {{ item.title }}\n              {% if item.variant_title %}\n                <br><small style=\"color: #666;\">{{ item.variant_title }}</small>\n              {% endif %}\n              {% if item.properties.size > 0 %}\n                <br>\n                {% for prop in item.properties %}\n                  <small style=\"color: #666;\">{{ prop.name }}: {{ prop.value }}</small>\n                {% endfor %}\n              {% endif %}\n            </td>\n            <td style=\"padding: 10px; text-align: center;\">{{ item.quantity }}</td>\n            <td style=\"padding: 10px; text-align: right;\">\n              ${{ item.price | times: item.quantity }}\n              {% if item.original_price > item.price %}\n                <br><small style=\"text-decoration: line-through; color: #999;\">${{ item.original_price | times: item.quantity }}</small>\n              {% endif %}\n            </td>\n          </tr>\n        {% endfor %}\n      </tbody>\n    </table>\n\n    <div class=\"totals\" style=\"margin-top: 20px; text-align: right;\">\n      <p>Subtotal: ${{ order.subtotal_price }}</p>\n      {% if order.total_discounts > 0 %}\n        <p style=\"color: green;\">Discount: -${{ order.total_discounts }}</p>\n      {% endif %}\n      <p>Shipping ({{ order.shipping_method }}): ${{ order.shipping_price }}</p>\n      <p>Tax: ${{ order.total_tax }}</p>\n      <p style=\"font-size: 1.2em; font-weight: bold;\">Total: ${{ order.total_price }}</p>\n    </div>\n\n    <div class=\"addresses\" style=\"display: flex; margin-top: 30px;\">\n      <div style=\"flex: 1;\">\n        <h4>Shipping Address</h4>\n        <p>\n          {{ order.shipping_address.name }}<br>\n          {{ order.shipping_address.address1 }}<br>\n          {% if order.shipping_address.address2 %}{{ order.shipping_address.address2 }}<br>{% endif %}\n          {{ order.shipping_address.city }}, {{ order.shipping_address.province_code }} {{ order.shipping_address.zip }}<br>\n          {{ order.shipping_address.country }}\n        </p>\n      </div>\n      <div style=\"flex: 1;\">\n        <h4>Billing Address</h4>\n        <p>\n          {{ order.billing_address.name }}<br>\n          {{ order.billing_address.address1 }}<br>\n          {% if order.billing_address.address2 %}{{ order.billing_address.address2 }}<br>{% endif %}\n          {{ order.billing_address.city }}, {{ order.billing_address.province_code }} {{ order.billing_address.zip }}<br>\n          {{ order.billing_address.country }}\n        </p>\n      </div>\n    </div>\n\n    {% if order.note %}\n      <div class=\"order-note\" style=\"margin-top: 20px; padding: 10px; background: #fffde7;\">\n        <strong>Order Note:</strong> {{ order.note }}\n      </div>\n    {% endif %}\n  </div>\n\n  <footer style=\"background: #f5f5f5; padding: 20px; text-align: center; font-size: 12px; color: #666;\">\n    <p>Questions? Contact us at {{ shop.email }}</p>\n    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>\n  </footer>\n</div>\n",
+      "environment": {
+        "__keys__": [
+          "shop",
+          "customer",
+          "order"
+        ],
+        "shop": {
+          "__keys__": [
+            "name",
+            "email"
+          ],
+          "name": "TechGear Store",
+          "email": "support@techgear.example.com"
+        },
+        "customer": {
+          "__keys__": [
+            "first_name",
+            "last_name",
+            "email"
+          ],
+          "first_name": "John",
+          "last_name": "Smith",
+          "email": "john.smith@example.com"
+        },
+        "order": {
+          "__keys__": [
+            "name",
+            "created_at",
+            "financial_status",
+            "subtotal_price",
+            "total_discounts",
+            "shipping_price",
+            "shipping_method",
+            "total_tax",
+            "total_price",
+            "note",
+            "line_items",
+            "shipping_address",
+            "billing_address"
+          ],
+          "name": "#TG-12345",
+          "created_at": "2024-01-15T10:30:00Z",
+          "financial_status": "paid",
+          "subtotal_price": 327,
+          "total_discounts": 32,
+          "shipping_price": 0,
+          "shipping_method": "Free Shipping",
+          "total_tax": 23,
+          "total_price": 318,
+          "note": "Please leave at the door",
+          "line_items": [
+            {
+              "__keys__": [
+                "title",
+                "variant_title",
+                "quantity",
+                "price",
+                "original_price",
+                "properties"
+              ],
+              "title": "Wireless Earbuds Pro",
+              "variant_title": "Black",
+              "quantity": 1,
+              "price": 149,
+              "original_price": 199,
+              "properties": [
+
+              ]
+            },
+            {
+              "__keys__": [
+                "title",
+                "variant_title",
+                "quantity",
+                "price",
+                "original_price",
+                "properties"
+              ],
+              "title": "USB-C Hub 7-in-1",
+              "variant_title": "Space Gray",
+              "quantity": 2,
+              "price": 49,
+              "original_price": 49,
+              "properties": [
+
+              ]
+            },
+            {
+              "__keys__": [
+                "title",
+                "variant_title",
+                "quantity",
+                "price",
+                "original_price",
+                "properties"
+              ],
+              "title": "Premium Charging Cable",
+              "variant_title": "6ft White",
+              "quantity": 2,
+              "price": 15,
+              "original_price": 15,
+              "properties": [
+                {
+                  "__keys__": [
+                    "name",
+                    "value"
+                  ],
+                  "name": "Engraving",
+                  "value": "JohnS"
+                }
+              ]
+            },
+            {
+              "__keys__": [
+                "title",
+                "variant_title",
+                "quantity",
+                "price",
+                "original_price",
+                "properties"
+              ],
+              "title": "Laptop Stand",
+              "variant_title": "",
+              "quantity": 1,
+              "price": 79,
+              "original_price": 89,
+              "properties": [
+
+              ]
+            }
+          ],
+          "shipping_address": {
+            "__keys__": [
+              "name",
+              "address1",
+              "address2",
+              "city",
+              "province_code",
+              "zip",
+              "country"
+            ],
+            "name": "John Smith",
+            "address1": "123 Tech Lane",
+            "address2": "Apt 4B",
+            "city": "San Francisco",
+            "province_code": "CA",
+            "zip": "94102",
+            "country": "United States"
+          },
+          "billing_address": {
+            "__keys__": [
+              "name",
+              "address1",
+              "address2",
+              "city",
+              "province_code",
+              "zip",
+              "country"
+            ],
+            "name": "John Smith",
+            "address1": "123 Tech Lane",
+            "address2": "Apt 4B",
+            "city": "San Francisco",
+            "province_code": "CA",
+            "zip": "94102",
+            "country": "United States"
+          }
+        }
+      },
+      "expected_pattern": "Order Confirmation.*TG-12345.*Wireless Earbuds.*Total.*318"
+    }
+  ]
+}

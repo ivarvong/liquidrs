@@ -1,0 +1,667 @@
+{
+  "__keys__": [
+    "_metadata",
+    "specs"
+  ],
+  "_metadata": {
+    "__keys__": [
+      "doc"
+    ],
+    "doc": "implementers/core-abstractions.md"
+  },
+  "specs": [
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_literal_outputs_nothing",
+      "template": "{{ nil }}",
+      "expected": "",
+      "complexity": 30,
+      "hint": "The nil literal outputs nothing (empty string). This is a fundamental\nbehavior of Liquid - nil is rendered as an empty string, not the word \"nil\".\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_variable_outputs_nothing",
+      "template": "{{ undefined_var }}",
+      "expected": "",
+      "complexity": 30,
+      "hint": "Accessing an undefined variable returns nil, which outputs nothing.\nThis is different from errors - Liquid treats missing variables as nil.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_between_text",
+      "template": "before{{ nil }}after",
+      "expected": "beforeafter",
+      "complexity": 30,
+      "hint": "Nil produces no output even when surrounded by text.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_variable_between_text",
+      "template": "start{{ missing }}end",
+      "expected": "startend",
+      "complexity": 30,
+      "hint": "Undefined variables produce no output, just like the nil literal.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_equals_nil",
+      "template": "{% if nil == nil %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 50,
+      "hint": "Nil equals nil. This is standard equality comparison.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_equals_undefined",
+      "template": "{% if nil == undefined_var %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 50,
+      "hint": "Undefined variables are nil, so nil == undefined_var is true.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_equals_undefined",
+      "template": "{% if missing_a == missing_b %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 50,
+      "hint": "Two undefined variables both evaluate to nil, so they're equal.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_not_equals_string",
+      "template": "{% if nil != 'hello' %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 50,
+      "hint": "Nil is not equal to any non-nil value, including strings.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_not_equals_number",
+      "template": "{% if nil != 42 %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 50,
+      "hint": "Nil is not equal to numbers.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_not_equals_false",
+      "template": "{% if nil != false %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 60,
+      "hint": "Nil and false are different values. This is important for truthiness:\nboth are falsy, but they're not equal to each other.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_not_equals_empty_string",
+      "template": "{% if nil != '' %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 60,
+      "hint": "Nil is not equal to empty string. Empty strings are truthy in Liquid,\nwhile nil is falsy.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_is_falsy",
+      "template": "{% if nil %}yes{% else %}no{% endif %}",
+      "expected": "no",
+      "complexity": 60,
+      "hint": "Nil is falsy in Liquid. Only nil and false are falsy; everything else\n(including 0, empty strings, and empty arrays) is truthy.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_is_falsy",
+      "template": "{% if undefined_var %}yes{% else %}no{% endif %}",
+      "expected": "no",
+      "complexity": 60,
+      "hint": "Undefined variables are nil, so they're falsy.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_or_operator",
+      "template": "{% if nil or true %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 60,
+      "hint": "Nil is falsy, so 'nil or true' returns true (second operand).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_and_operator",
+      "template": "{% if nil and true %}yes{% else %}no{% endif %}",
+      "expected": "no",
+      "complexity": 60,
+      "hint": "Nil is falsy, so 'nil and true' short-circuits and returns false.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_unless",
+      "template": "{% unless nil %}yes{% else %}no{% endunless %}",
+      "expected": "yes",
+      "complexity": 60,
+      "hint": "Unless is the opposite of if. Since nil is falsy, 'unless nil' passes.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_dot_property",
+      "template": "{{ nil.foo }}",
+      "expected": "",
+      "complexity": 70,
+      "hint": "Accessing a property on nil returns nil (which outputs nothing).\nLiquid doesn't raise errors for nil property access.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_dot_property",
+      "template": "{{ undefined_var.name }}",
+      "expected": "",
+      "complexity": 70,
+      "hint": "Undefined variables are nil, so accessing properties returns nil.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_bracket_property",
+      "template": "{{ nil['key'] }}",
+      "expected": "",
+      "complexity": 70,
+      "hint": "Bracket notation on nil also returns nil.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_nested_property",
+      "template": "{{ nil.foo.bar.baz }}",
+      "expected": "",
+      "complexity": 70,
+      "hint": "Chained property access on nil continues to return nil.\nnil.foo returns nil, nil.bar returns nil, etc.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_default_filter",
+      "template": "{{ nil | default: 'fallback' }}",
+      "expected": "fallback",
+      "complexity": 70,
+      "hint": "The default filter returns its argument when the input is nil or false.\nThis is the primary way to handle nil values in templates.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_with_default_filter",
+      "template": "{{ missing | default: 'value' }}",
+      "expected": "value",
+      "complexity": 70,
+      "hint": "Default filter works with undefined variables (which are nil).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_upcase_filter",
+      "template": "{{ nil | upcase }}",
+      "expected": "",
+      "complexity": 80,
+      "hint": "Most filters that expect strings return empty string when given nil.\nThe upcase filter returns nil (outputs nothing) for nil input.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_size_filter",
+      "template": "{{ nil | size }}",
+      "expected": "0",
+      "complexity": 80,
+      "hint": "The size filter returns 0 for nil. This is consistent with treating\nnil as an empty collection or string.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_plus_filter",
+      "template": "{{ nil | plus: 5 }}",
+      "expected": "5",
+      "complexity": 90,
+      "hint": "Math filters treat nil as 0. nil + 5 = 5.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_minus_filter",
+      "template": "{{ nil | minus: 3 }}",
+      "expected": "-3",
+      "complexity": 90,
+      "hint": "Nil is treated as 0 in math operations. nil - 3 = -3.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_with_times_filter",
+      "template": "{{ nil | times: 10 }}",
+      "expected": "0",
+      "complexity": 90,
+      "hint": "Nil * 10 = 0 (nil is treated as 0).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_in_for_loop",
+      "template": "{% for item in nil %}{{ item }}{% endfor %}done",
+      "expected": "done",
+      "complexity": 100,
+      "hint": "Iterating over nil produces no iterations. The loop body never executes.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "undefined_in_for_loop",
+      "template": "{% for item in missing %}{{ item }}{% endfor %}empty",
+      "expected": "empty",
+      "complexity": 100,
+      "hint": "Iterating over an undefined variable (nil) produces no iterations.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_for_loop_else",
+      "template": "{% for item in nil %}{{ item }}{% else %}empty{% endfor %}",
+      "expected": "empty",
+      "complexity": 100,
+      "hint": "The else block executes when iterating over nil (empty collection).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "array_with_nil_elements",
+      "template": "{% for item in items %}[{{ item }}]{% endfor %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          1,
+          null,
+          3
+        ]
+      },
+      "expected": "[1][][3]",
+      "complexity": 110,
+      "hint": "Arrays can contain nil elements. When output, nil produces nothing.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_in_array_iteration_with_if",
+      "template": "{% for item in items %}{% if item %}{{ item }}{% else %}X{% endif %}{% endfor %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          1,
+          null,
+          3
+        ]
+      },
+      "expected": "1X3",
+      "complexity": 110,
+      "hint": "Nil elements can be detected in conditionals. Nil is falsy.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_in_contains_check",
+      "template": "{% if items contains nil %}yes{% else %}no{% endif %}",
+      "environment": {
+        "__keys__": [
+          "items"
+        ],
+        "items": [
+          1,
+          null,
+          3
+        ]
+      },
+      "expected": "no",
+      "complexity": 120,
+      "hint": "In liquid-ruby, contains cannot find nil values in arrays.\nThe contains operator doesn't match nil elements.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_contains_check_on_undefined",
+      "template": "{% if nil contains 'x' %}yes{% else %}no{% endif %}",
+      "expected": "no",
+      "complexity": 120,
+      "hint": "Checking if nil contains something returns false.\nNil is not a collection.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "first_filter_on_nil",
+      "template": "{{ nil | first }}",
+      "expected": "",
+      "complexity": 140,
+      "hint": "The first filter returns nil when applied to nil.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "last_filter_on_nil",
+      "template": "{{ nil | last }}",
+      "expected": "",
+      "complexity": 140,
+      "hint": "The last filter returns nil when applied to nil.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "join_filter_on_nil",
+      "template": "{{ nil | join: ',' }}",
+      "expected": "",
+      "complexity": 140,
+      "hint": "The join filter returns empty string for nil input.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "sort_filter_on_nil",
+      "template": "{{ nil | sort }}",
+      "expected": "",
+      "complexity": 140,
+      "hint": "The sort filter returns nil (outputs nothing) for nil input.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "map_filter_on_nil",
+      "template": "{{ nil | map: 'name' }}",
+      "expected": "",
+      "complexity": 150,
+      "hint": "The map filter returns empty array/nil for nil input.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "where_filter_on_nil",
+      "template": "{{ nil | where: 'active', true }}",
+      "expected": "",
+      "complexity": 150,
+      "hint": "The where filter returns empty array for nil input.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_size_vs_empty_array_size",
+      "template": "{{ nil | size }} vs {{ empty_array | size }}",
+      "environment": {
+        "__keys__": [
+          "empty_array"
+        ],
+        "empty_array": [
+
+        ]
+      },
+      "expected": "0 vs 0",
+      "complexity": 100,
+      "hint": "Both nil and empty arrays have size 0. They're treated identically\nby the size filter, though they're not equal (nil != []).\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "environment",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_first_vs_empty_array_first",
+      "template": "[{{ nil | first }}] vs [{{ empty_array | first }}]",
+      "environment": {
+        "__keys__": [
+          "empty_array"
+        ],
+        "empty_array": [
+
+        ]
+      },
+      "expected": "[] vs []",
+      "complexity": 100,
+      "hint": "Both nil and empty arrays return nil for first/last filters.\n"
+    },
+    {
+      "__keys__": [
+        "name",
+        "template",
+        "expected",
+        "complexity",
+        "hint"
+      ],
+      "name": "nil_assignment_vs_undefined",
+      "template": "{% assign x = nil %}{% if x == undefined %}yes{% else %}no{% endif %}",
+      "expected": "yes",
+      "complexity": 170,
+      "hint": "Assigning nil to a variable makes it equal to undefined variables.\nBoth are nil values.\n"
+    }
+  ]
+}
