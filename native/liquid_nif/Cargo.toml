@@ -35,7 +35,7 @@ regex = "1"
 num-bigint = "0.4"
 num-traits = "0.2"
 rust_decimal = "1"
-hmac = "0.12"
+hmac = "0.13"
 sha2 = "0.10"
 
 [dev-dependencies]
