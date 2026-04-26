@@ -36,7 +36,7 @@ defmodule Liquidrs.MixProject do
       {:yaml_elixir, "~> 2.9", only: [:dev, :test]},
       {:jason, "~> 1.4"},
       {:benchee, "~> 1.5", only: :dev},
-      {:solid, "~> 1.2.3", only: :dev},
+      {:solid, "~> 1.3.0", only: :dev},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false}
     ]
   end
