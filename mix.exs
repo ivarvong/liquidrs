@@ -32,7 +32,7 @@ defmodule Liquidrs.MixProject do
 
   defp deps do
     [
-      {:rustler, "~> 0.37.3"},
+      {:rustler, "~> 0.38.0"},
       {:yaml_elixir, "~> 2.9", only: [:dev, :test]},
       {:jason, "~> 1.4"},
       {:benchee, "~> 1.5", only: :dev},
